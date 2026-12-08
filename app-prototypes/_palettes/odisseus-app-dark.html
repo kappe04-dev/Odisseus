@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Odisseus — Violet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* shadcn/ui "Violet" theme, dark mode — tokens as HSL triplets */
+:root{
+  --background:224 71% 4%;
+  --foreground:210 20% 98%;
+  --card:224 52% 6.5%;
+  --card-foreground:210 20% 98%;
+  --popover:224 52% 6.5%;
+  --popover-foreground:210 20% 98%;
+  --primary:263 70% 50%;
+  --primary-foreground:210 20% 98%;
+  --secondary:215 28% 17%;
+  --secondary-foreground:210 20% 98%;
+  --muted:215 28% 17%;
+  --muted-foreground:217 11% 65%;
+  --accent:215 28% 17%;
+  --accent-foreground:210 20% 98%;
+  --border:215 28% 17%;
+  --input:215 28% 17%;
+  --ring:258 90% 66%;            /* violet-500: ≥3:1 against the background for focus rings */
+  --radius:.625rem;
+  --violet-text:255 92% 76%;     /* violet-400 for links/text on dark */
+  --success:160 84% 39%;--success-text:158 64% 52%;
+  --warning:38 92% 50%;--warning-text:43 96% 56%;
+  --danger:0 84% 60%;--danger-text:0 91% 71%;
+  --font:"Geist",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border:0 solid hsl(var(--border));min-width:0}
+[hidden]{display:none!important}
+html{background:hsl(var(--background));-webkit-text-size-adjust:100%;color-scheme:dark}
+body{background:hsl(var(--background));color:hsl(var(--foreground));font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+body.lock{overflow:hidden}
+#app{display:flex;flex-direction:column;min-height:100vh}
+::selection{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+button,input,select{font:inherit;color:inherit;background:none}
+button{cursor:pointer;text-align:left}
+button:disabled{cursor:not-allowed}
+a{color:hsl(var(--violet-text));text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px;border-radius:4px}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muted{color:hsl(var(--muted-foreground))}
+.xs{font-size:12px;line-height:1.45}
+.mono{font-family:var(--mono)}
+.container{width:100%;max-width:1440px;margin:0 auto;padding:0 24px}
+@media(max-width:640px){.container{padding:0 16px}}
+
+/* ---------- Button ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:calc(var(--radius) - 2px);font-size:14px;font-weight:500;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s,opacity .15s;text-align:center;user-select:none;text-decoration:none}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn-default{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.btn-default:hover{background:hsl(var(--primary)/.9)}
+.btn-secondary{background:hsl(var(--secondary));color:hsl(var(--secondary-foreground))}
+.btn-secondary:hover{background:hsl(var(--secondary)/.8)}
+.btn-outline{border-width:1px;border-color:hsl(var(--input));background:hsl(var(--background));color:hsl(var(--foreground))}
+.btn-outline:hover{background:hsl(var(--accent));color:hsl(var(--accent-foreground))}
+.btn-ghost:hover{background:hsl(var(--accent))}
+.btn-sm{height:32px;padding:0 12px;font-size:13px}
+.btn-icon{width:36px;padding:0}
+
+/* ---------- Badge ---------- */
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:9999px;border-width:1px;border-color:transparent;padding:1px 10px;font-size:12px;font-weight:600;line-height:18px;white-space:nowrap;max-width:100%}
+.badge svg.i{width:12px;height:12px}
+.b-secondary{background:hsl(var(--secondary));color:hsl(var(--secondary-foreground))}
+.b-outline{border-color:hsl(var(--border));color:hsl(var(--foreground))}
+.b-muted{border-color:hsl(var(--border));color:hsl(var(--muted-foreground));font-weight:500}
+.b-green{background:hsl(var(--success)/.15);color:hsl(var(--success-text));border-color:hsl(var(--success)/.3)}
+.b-amber{background:hsl(var(--warning)/.12);color:hsl(var(--warning-text));border-color:hsl(var(--warning)/.3)}
+.b-red{background:hsl(var(--danger)/.14);color:hsl(var(--danger-text));border-color:hsl(var(--danger)/.35)}
+.b-violet{background:hsl(var(--primary)/.2);color:hsl(var(--violet-text));border-color:hsl(var(--primary)/.45)}
+.b-status{border-radius:4px;font:500 10.5px/16px var(--mono);letter-spacing:.04em;padding:1px 6px;text-transform:uppercase}
+
+/* ---------- Card / Progress / Input ---------- */
+.card-d{color:hsl(var(--muted-foreground));font-size:14px}
+.progress{position:relative;height:6px;width:100%;overflow:hidden;border-radius:9999px;background:hsl(var(--secondary))}
+.progress>i{position:absolute;inset:0 auto 0 0;background:hsl(var(--primary));border-radius:inherit;transition:width .3s ease}
+.input{display:flex;width:100%;height:36px;padding:0 12px;border-width:1px;border-color:hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:transparent;font-size:14px;color-scheme:dark}
+.input:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
+.label{display:block;font-size:12px;font-weight:500;color:hsl(var(--muted-foreground));margin-bottom:4px}
+select.input{appearance:none;-webkit-appearance:none;padding-right:30px;background:hsl(var(--background)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;cursor:pointer}
+
+/* ---------- Header ---------- */
+.hdr{position:sticky;top:0;z-index:40;border-bottom-width:1px;background:hsl(var(--background)/.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hdr-in{min-height:56px;display:flex;align-items:center;gap:8px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:-.02em}
+.logo .mark{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:hsl(var(--primary));color:#fff}
+.hdr-sp{flex:1}
+.pwrap{position:relative}
+#btnProfile{max-width:340px}
+#btnProfile .hide-sm{overflow:hidden;text-overflow:ellipsis}
+#btnProfile[aria-expanded=true]{background:hsl(var(--accent))}
+.pop{position:absolute;top:calc(100% + 8px);right:0;z-index:45;width:320px;padding:16px;border-width:1px;border-radius:var(--radius);background:hsl(var(--popover));box-shadow:0 10px 30px rgb(0 0 0/.5);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pop h2{grid-column:1/-1;font-size:14px;font-weight:600}
+.pop p{grid-column:1/-1;margin-top:-8px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:up .15s ease-out}}
+@media(max-width:700px){.hide-sm{display:none!important}#btnProfile{width:36px;padding:0}.pop{position:fixed;top:60px;left:8px;right:8px;width:auto}}
+
+/* ---------- Layout ---------- */
+main{flex:1;padding:24px 0 40px}
+.foot{border-top-width:1px;padding:18px 0;color:hsl(var(--muted-foreground));font-size:13px;text-align:center}
+
+/* ---------- Timeline page ---------- */
+.page{max-width:640px;margin:0 auto}
+.intro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 28px}
+.intro h1{font-size:28px;font-weight:600;letter-spacing:-.035em;line-height:1.2}
+.intro h1:focus{outline:none}
+.intro .progress{max-width:220px;height:4px;margin-top:6px}
+.tline{list-style:none;position:relative;display:flex;flex-direction:column;gap:14px}
+.tline::before{content:"";position:absolute;left:21.5px;top:24px;bottom:24px;width:1px;background:hsl(var(--border))}
+.stg{position:relative}
+.stg.par{border:1px dashed hsl(var(--border));border-radius:calc(var(--radius) + 4px);padding:4px 0 10px}
+.stg-h{display:flex;align-items:center;gap:8px;min-height:30px;padding-left:54px;font:500 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.stg-h b{font-weight:500;color:hsl(var(--violet-text))}
+.stg-l{list-style:none;display:flex;flex-direction:column;gap:12px}
+.stg-l li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}
+.node-w{position:relative;display:flex;justify-content:center;align-self:start}
+.node{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.node:focus-visible{outline:none}
+.node .dot{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid hsl(var(--muted-foreground)/.7);background:hsl(var(--background));color:hsl(var(--primary-foreground));transition:background-color .15s,border-color .15s}
+.node:hover .dot{border-color:hsl(var(--ring))}
+.node:focus-visible .dot{box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
+.node .dot svg.i{width:13px;height:13px;stroke-width:3}
+.st-done .node .dot{background:hsl(var(--primary));border-color:hsl(var(--primary))}
+.st-next .node .dot{border:2px solid hsl(var(--ring));box-shadow:0 0 0 4px hsl(var(--primary)/.18)}
+.st-lock .node{cursor:not-allowed}
+.st-lock .node .dot{border-style:dashed;color:hsl(var(--muted-foreground))}
+.st-lock .node .dot svg.i{width:11px;height:11px;stroke-width:2}
+.st-lock .node:hover .dot{border-color:hsl(var(--muted-foreground)/.7)}
+.node-w[data-tip].show::after,.node-w[data-tip]:hover::after,.node-w[data-tip]:focus-within::after{content:attr(data-tip);position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);width:max-content;max-width:200px;padding:6px 10px;border-radius:6px;border-width:1px;background:hsl(var(--popover));color:hsl(var(--popover-foreground));font-size:12px;line-height:1.4;box-shadow:0 6px 20px rgb(0 0 0/.5);z-index:5;pointer-events:none}
+.titem{padding-top:9px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.dep{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:hsl(var(--muted-foreground))}
+.dep svg.i{width:12px;height:12px;opacity:.8}
+.ttl{font-size:15px;font-weight:500;line-height:1.35;letter-spacing:-.01em;border-radius:4px;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .15s,color .15s}
+.ttl:hover{text-decoration-color:currentColor}
+.st-next .ttl{color:hsl(var(--violet-text))}
+.st-done .ttl{color:hsl(var(--muted-foreground))}
+.src{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:hsl(var(--muted-foreground));text-decoration:none;max-width:100%}
+.src span{overflow-wrap:anywhere}
+a.src:hover{color:hsl(var(--violet-text));text-decoration:underline}
+.src svg.i{width:12px;height:12px}
+.hid-link{display:block;margin:30px auto 0;padding:8px;font-size:13px;color:hsl(var(--muted-foreground));text-decoration:underline;text-underline-offset:4px;text-align:center}
+.hid-link:hover{color:hsl(var(--foreground))}
+.hid-list{list-style:none;display:grid;gap:8px}
+.hid-list li{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:10px 12px;border:1px dashed hsl(var(--border));border-radius:calc(var(--radius) - 2px)}
+
+/* ---------- Layers / Dialog ---------- */
+.layer{position:fixed;inset:0;z-index:50}
+.overlay{position:absolute;inset:0;background:rgb(0 0 0/.8)}
+.dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;background:hsl(var(--background));border-width:1px;border-radius:calc(var(--radius) + 4px);box-shadow:0 20px 50px rgb(0 0 0/.6);padding:24px;display:flex;flex-direction:column;gap:16px}
+.dialog.doc{max-width:480px;gap:18px}
+.dialog:focus{outline:none}
+.dialog-title{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25;padding-right:32px}
+.dialog-title:focus{outline:none}
+.dialog-f{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.x-btn{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:32px;height:32px;border-radius:6px;color:hsl(var(--muted-foreground));transition:color .15s,background-color .15s}
+.x-btn:hover{color:hsl(var(--foreground));background:hsl(var(--accent))}
+.x-btn:disabled{opacity:1;cursor:default}
+.x-btn:disabled:hover{background:none}
+.d-head{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.d-sec h3{font-size:13px;font-weight:600;margin-bottom:6px;letter-spacing:-.005em}
+.d-sec p{color:hsl(var(--foreground)/.9)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;color:hsl(var(--foreground)/.9)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:hsl(var(--secondary));font:500 11px var(--mono);color:hsl(var(--violet-text))}
+.d-sec p.d-note{margin-top:8px;font-size:12px;color:hsl(var(--muted-foreground))}
+.req{display:flex;flex-wrap:wrap;gap:6px}
+.rchip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border-width:1px;border-radius:6px;font-size:13px;font-weight:500}
+.rchip:hover{background:hsl(var(--accent))}
+.rchip .ok{color:hsl(var(--success-text))}.rchip .no{color:hsl(var(--muted-foreground))}
+.dl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dl-row svg.i{color:hsl(var(--muted-foreground))}
+.d-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center;border-top-width:1px;padding-top:16px}
+.d-act .why{flex-basis:100%;text-align:right}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-width:1px;border-radius:var(--radius);padding:14px 16px}
+.switch{position:relative;width:44px;height:24px;flex:none;border-radius:9999px;background:hsl(var(--input));border:2px solid transparent;transition:background-color .15s}
+.switch::after{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:hsl(var(--foreground));box-shadow:0 1px 3px rgb(0 0 0/.4);transition:transform .15s}
+.switch[aria-checked=true]{background:hsl(var(--primary))}
+.switch[aria-checked=true]::after{transform:translateX(20px)}
+.switch:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
+@media(max-width:640px){
+  .dialog{top:auto;bottom:0;left:0;transform:none;width:100%;max-width:none!important;max-height:88vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  .btn{height:44px}.btn-sm{height:40px}.btn-icon{width:44px}
+  .x-btn{width:44px;height:44px;top:8px;right:8px}
+  .rchip{min-height:44px}
+  .d-act .btn{flex:1}
+  .intro h1{font-size:24px}
+}
+
+/* ---------- One small top banner: own row under the header, never between timeline items ---------- */
+#topAd:empty{display:none}
+.bn{position:relative;display:flex;align-items:stretch;max-width:728px;height:60px;margin:16px auto 8px;border-width:1px;border-radius:calc(var(--radius) + 2px);background:hsl(224 45% 8%);overflow:hidden}
+.bn-main{display:flex;align-items:center;gap:14px;flex:1;padding-right:44px;text-align:left;border-radius:inherit}
+.bn-main:focus-visible{outline-offset:-2px}
+.bn-art{flex:none;display:grid;place-items:center;align-self:stretch;width:84px;background:hsl(var(--muted)/.45)}
+.bn-art svg{display:block;width:36px;height:36px}
+.bn-txt{display:flex;flex-direction:column;gap:1px;flex:1;overflow:hidden}
+.bn-adv{font-size:11.5px;color:hsl(var(--muted-foreground));font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn-adv b{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-width:1px;border-radius:4px;padding:2px 4px;margin-right:6px}
+.bn-hl{font-size:14px;font-weight:600;letter-spacing:-.015em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn-cta{flex:none;font-size:12.5px;font-weight:500;color:hsl(var(--violet-text))}
+.bn-x{position:absolute;top:50%;right:6px;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:6px;color:hsl(var(--muted-foreground))}
+.bn-x:hover{background:hsl(var(--accent));color:hsl(var(--foreground))}
+.bn-x svg.i{width:14px;height:14px}
+.f1{fill:hsl(var(--primary))}.f1s{fill:hsl(var(--violet-text))}.f2{fill:hsl(var(--success))}.f3{fill:hsl(var(--warning))}.f5{fill:hsl(var(--secondary))}.f6{fill:hsl(var(--foreground))}.f7{fill:hsl(var(--background))}
+.svgt{font:700 11px var(--font)}
+@media(max-width:640px){.bn{height:48px;margin:12px auto 4px}.bn-art{width:52px}.bn-art svg{width:28px;height:28px}.bn-main{gap:10px;padding-right:40px}.bn-cta{display:none}.bn-hl{font-size:13px}.bn-x{width:36px;height:44px;right:2px}}
+
+/* toast */
+.toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100% - 32px))}
+.toast{background:hsl(var(--popover));border-width:1px;border-radius:var(--radius);padding:12px 16px;box-shadow:0 10px 30px rgb(0 0 0/.45);font-size:13px;display:flex;gap:10px}
+.toast svg.i{color:hsl(var(--success-text));margin-top:1px}
+.toast.info svg.i{color:hsl(var(--violet-text))}
+
+@media(prefers-reduced-motion:no-preference){
+  .overlay{animation:fade .18s ease-out}
+  .dialog{animation:zoom .18s cubic-bezier(.32,.72,0,1)}
+  .toast{animation:up .15s ease-out}
+  @media(max-width:640px){.dialog{animation:slide-u .25s cubic-bezier(.32,.72,0,1)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@keyframes fade{from{opacity:0}}
+@keyframes slide-u{from{transform:translateY(100%)}}
+@keyframes zoom{from{opacity:0;transform:translate(-50%,-48%) scale(.95)}}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-corner" viewBox="0 0 24 24"><path d="M4 4v7a4 4 0 0 0 4 4h12"/><path d="m15 10 5 5-5 5"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></symbol>
+</svg>
+
+<div id="app">
+  <header class="hdr">
+    <div class="container hdr-in">
+      <span class="logo"><span class="mark"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg></span>Odisseus</span>
+      <span class="hdr-sp"></span>
+      <div class="pwrap"><button type="button" class="btn btn-outline btn-sm" id="btnProfile" aria-haspopup="dialog" aria-expanded="false" aria-controls="profPop"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span class="hide-sm" id="profTxt"></span><svg class="i hide-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="pop" id="profPop" role="dialog" aria-labelledby="popT" hidden>
+          <h2 id="popT">Your profile</h2><p class="xs muted">Changes update your timeline right away.</p>
+          <div><label class="label" for="pWho">Reason</label><select class="input" id="pWho" data-pf="who"><option value="s">Study</option><option value="w">Work</option><option value="b">Both</option></select></div>
+          <div><label class="label" for="pCity">City</label><select class="input" id="pCity" data-pf="city"><option value="mu">Munich</option><option value="be">Berlin</option><option value="xx">Another city</option></select></div>
+          <div><label class="label" for="pArr">Arrival date</label><input class="input" type="date" id="pArr" data-pf="arr"></div>
+          <div><label class="label" for="pLong">Stay &gt; 12 months</label><select class="input" id="pLong" data-pf="long"><option value="y">Yes</option><option value="n">No</option></select></div>
+        </div></div>
+      <button type="button" class="btn btn-ghost btn-icon" id="btnSettings" aria-label="Settings" title="Settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
+    </div>
+  </header>
+  <div class="container" id="topAd"></div>
+  <main id="main"><div class="container" id="view"></div></main>
+  <footer class="foot"><div class="container">General information from official sources, not legal advice.</div></footer>
+</div>
+<div id="layers"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+'use strict';
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const midnight=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const daysTo=d=>Math.round((d-midnight())/864e5);
+const rel=n=>n<0?'overdue by '+(-n)+(n===-1?' day':' days'):n===0?'today':n===1?'tomorrow':'in '+n+' days';
+const ic=(id,s)=>'<svg class="i" aria-hidden="true"'+(s?' style="width:'+s+'px;height:'+s+'px"':'')+'><use href="#i-'+id+'"/></svg>';
+
+/* ---------- facts (unchanged) ---------- */
+const CITY={mu:{n:'Munich',office:'Bürgerbüro (KVR)',url:'https://stadt.muenchen.de/service/info/meldewesen/1063408/'},be:{n:'Berlin',office:'Bürgeramt',url:'https://service.berlin.de/dienstleistung/120686/'},xx:{n:'another city',office:'Bürgeramt in your city',url:'https://www.bundesportal.de'}};
+const STEPS=[
+ {id:'wgb',t:'Get your Wohnungsgeberbestätigung signed',for:'swb',due:0,needs:[],d:'Your landlord confirms in writing that you live there. Without this form the city won\'t register you.',src:['City form','CITY']},
+ {id:'anm',t:'Anmeldung: register your address',for:'swb',due:14,needs:['wgb'],d:'Book an appointment online at the {office}. Bring your ID card and the Wohnungsgeberbestätigung. You leave with the Meldebescheinigung (registration certificate).',src:['City of {city}','CITY']},
+ {id:'kv',t:'Choose your health insurance',for:'swb',due:7,needs:[],d:'Students: a public insurer, or your EHIC (TEAM card) + confirmation from a public insurer. Workers: the insurer you give to your employer.',src:['DAAD','https://www.daad.de/en/study-and-research-in-germany/plan-your-studies/health-insurance/']},
+ {id:'imm',t:'Complete your university enrolment',for:'sb',due:21,needs:['kv'],d:'Upload the insurance confirmation to the university portal. Without it, your enrolment stays blocked.',src:['Your university\'s admissions office',null]},
+ {id:'bank',t:'Open a bank account',for:'swb',due:21,needs:['anm'],d:'Many banks ask for the Meldebescheinigung. You need an account for rent, salary and insurance.',src:['The bank\'s terms',null]},
+ {id:'tax',t:'Receive your Steuer-ID by post',for:'wb',due:35,needs:['anm'],d:'Your tax ID arrives on its own 2–4 weeks after the Anmeldung. Put your name on your letterbox.',src:['Bundeszentralamt für Steuern','https://www.bzst.de']},
+ {id:'emp',t:'Give your Steuer-ID and social security number to your employer',for:'wb',due:42,needs:['tax','kv'],d:'Without a Steuer-ID your salary is taxed at the highest rate. The social security number arrives after you join a health insurer.',src:['Deutsche Rentenversicherung','https://www.deutsche-rentenversicherung.de']},
+ {id:'rf',t:'Reply to the Rundfunkbeitrag letter',for:'swb',due:45,needs:['anm'],d:'One broadcasting fee per household, about €18 a month. In a shared flat (WG) only one person pays: tell them who.',src:['ARD ZDF Deutschlandradio Beitragsservice','https://www.rundfunkbeitrag.de']},
+ {id:'aire',t:'Register with AIRE',for:'swb',due:90,needs:['anm'],long:1,d:'AIRE is the registry of Italians living abroad. Mandatory if you stay more than 12 months. You do it online on the consulate\'s Fast It portal.',src:['Italian Ministry of Foreign Affairs','https://serviziconsolari.esteri.it']}
+];
+const SHORT={wgb:'Wohnungsgeberbestätigung',anm:'Anmeldung',kv:'Health insurance',imm:'Enrolment',bank:'Bank account',tax:'Steuer-ID',emp:'Details for employer',rf:'Rundfunkbeitrag',aire:'AIRE'};
+/* pop-up copy: derived from the step data above plus well-established, general procedure only (no fees, form numbers or hours) */
+const INFO={
+ wgb:{w:'The Wohnungsgeberbestätigung is a short form in which your landlord confirms that you have moved in. Without it the city won\'t register your address.',
+  h:['Get the form from your city\'s website (see the official source).','Fill in your details and ask your landlord to sign it.','Keep it with your ID for the Anmeldung appointment.']},
+ anm:{w:'The Anmeldung registers your address with the city. You leave the appointment with the Meldebescheinigung, the proof of registration that banks and other offices ask for.',
+  h:['Book an appointment online at the {office}.','Bring your ID card or passport and the signed Wohnungsgeberbestätigung.','Collect your Meldebescheinigung at the end of the appointment.']},
+ kv:{w:'Health insurance is mandatory in Germany. Students use a public insurer, or their EHIC (TEAM card) plus a confirmation from a public insurer. Workers give their chosen insurer to their employer.',
+  h:['Compare the public health insurers (Krankenkassen) and choose one.','Apply online or at a branch with your ID.','Students: ask for the insurance confirmation for the university. Workers: tell your employer which insurer you chose.']},
+ imm:{w:'Enrolment completes your registration at the university. It stays blocked until you upload proof of health insurance.',
+  h:['Get the insurance confirmation from your health insurer.','Upload it to your university\'s portal.','Follow your admissions office\'s instructions to finish enrolment.']},
+ bank:{w:'A German bank account is what you\'ll use for rent, salary and insurance. Many banks ask for the Meldebescheinigung to open one.',
+  h:['Choose a bank and check what it asks for.','Apply online or at a branch with your ID and Meldebescheinigung.','Wait for your account details and card.']},
+ tax:{w:'The Steuer-ID is your personal tax identification number. You don\'t apply for it: it arrives by post on its own, 2–4 weeks after the Anmeldung.',
+  h:['Complete your Anmeldung.','Put your name on your letterbox so the letter reaches you.','If it doesn\'t arrive, check the official source for how to request it.']},
+ emp:{w:'Your employer needs your Steuer-ID and social security number for payroll. Without the Steuer-ID your salary is taxed at the highest rate.',
+  h:['Wait for your Steuer-ID letter.','Get your social security number: it arrives after you join a health insurer.','Send both numbers to your employer.']},
+ rf:{w:'The Rundfunkbeitrag is the public broadcasting fee: one fee per household, about €18 a month. A letter about it usually follows your Anmeldung.',
+  h:['Wait for the letter from the Beitragsservice.','In a shared flat (WG), agree on who pays.','Reply online through the official source: register as the payer, or say who already pays.']},
+ aire:{w:'AIRE is the registry of Italians living abroad. Registration is mandatory if you stay more than 12 months and is handled by your Italian consulate.',
+  h:['Complete your Anmeldung in Germany first.','Log in to the consulate\'s Fast It portal.','Submit the AIRE registration request with the documents it asks for.']}};
+const PROF={s:'Student',w:'Worker',b:'Student and worker'};
+/* ---------- user state: profile (default: student · Munich · arriving today · staying > 12 months), ticked steps (with date), ad setting ---------- */
+const KEY='odisseus-violet-state-v3',OLDKEY='odisseus-violet-state-en';
+const fresh=()=>({p:{who:'s',city:'mu',arr:today(),long:'y'},done:{},ads:true});
+const OPT={who:['s','w','b'],city:['mu','be','xx'],long:['y','n']};
+function loadState(){const f=fresh();
+ try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.p&&typeof v.p==='object'){
+  Object.keys(OPT).forEach(k=>{if(OPT[k].includes(v.p[k]))f.p[k]=v.p[k]});if(/^\d{4}-\d{2}-\d{2}$/.test(v.p.arr||''))f.p.arr=v.p.arr;
+  return Object.assign(f,{done:(v.done&&typeof v.done==='object')?v.done:{},ads:v.ads!==false})}}catch(e){}
+ /* migrate ticks and the ad setting from the previous (onboarding) version, if any */
+ try{const o=JSON.parse(localStorage.getItem(OLDKEY));if(o&&o.done&&typeof o.done==='object'){f.done=o.done;f.ads=o.ads!==false}}catch(e){}
+ return f}
+let st=loadState();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- app logic (unchanged rules) ---------- */
+const mine=()=>STEPS.filter(s=>s.for.includes(st.p.who)&&(!s.long||st.p.long==='y'));
+const hiddenSteps=()=>STEPS.filter(s=>!mine().includes(s));
+const whyHidden=s=>!s.for.includes(st.p.who)?(s.for==='sb'?'students only':'workers only'):'only if you stay more than 12 months';
+const locked=s=>s.needs.some(n=>!st.done[n]);
+const due=s=>{const d=parse(st.p.arr);d.setDate(d.getDate()+s.due);return d};
+const city=()=>CITY[st.p.city]||CITY.xx;
+const srcOf=s=>({label:s.src[0].replace('{city}',city().n),url:s.src[1]==='CITY'?city().url:s.src[1]});
+const nextStep=()=>mine().find(s=>!st.done[s.id]&&!locked(s));
+const byId=id=>STEPS.find(x=>x.id===id);
+const missing=s=>s.needs.filter(n=>!st.done[n]).map(n=>SHORT[n]).join(', ');
+const profLine=()=>PROF[st.p.who]+' · '+city().n.replace(/^./,c=>c.toUpperCase())+' · arriving '+fmt(parse(st.p.arr));
+const status=s=>st.done[s.id]?'done':locked(s)?'lock':s===nextStep()?'next':'todo';
+const STL={done:'Done',lock:'Blocked',next:'Next',todo:'To do'};
+const statusBadge=s=>{const k=status(s);return '<span class="badge b-status '+{done:'b-green',lock:'b-muted',next:'b-violet',todo:'b-secondary'}[k]+'">'+STL[k]+'</span>'};
+
+/* ---------- timeline page ---------- */
+function srcLink(s){const src=srcOf(s);
+ return src.url?'<a class="src" href="'+esc(src.url)+'" target="_blank" rel="noopener"><span>'+esc(src.label)+'</span>'+ic('external')+'<span class="sr"> (opens in a new tab)</span></a>':'<span class="src"><span>'+esc(src.label)+'</span></span>'}
+function item(s,first){const k=status(s),D=k==='done',L=k==='lock';
+ const lab=L?SHORT[s.id]+': blocked, do '+missing(s)+' first':(D?'Done: ':'Mark as done: ')+SHORT[s.id];
+ const dep=s.needs.length?'<span class="dep">'+ic('corner')+'After: '+s.needs.map(n=>SHORT[n]).join(', ')+'</span>':first?'':'<span class="dep">'+ic('split')+'Can be done in parallel</span>';
+ return '<li class="st-'+k+'">'+
+ '<span class="node-w"'+(L?' data-tip="Do '+esc(missing(s))+' first"':'')+'><button type="button" class="node" role="checkbox" aria-checked="'+D+'" data-tick="'+s.id+'" aria-label="'+esc(lab)+'"'+(L?' aria-disabled="true"':'')+'><span class="dot">'+(D?ic('check'):L?ic('lock'):'')+'</span></button></span>'+
+ '<div class="titem"><button type="button" class="ttl" data-doc="'+s.id+'" aria-haspopup="dialog">'+esc(s.t)+(k==='next'?'<span class="sr"> (next)</span>':'')+'</button>'+srcLink(s)+dep+'</div></li>'}
+/* stages: steps grouped by how many prerequisites sit before them; steps in one stage can be done at the same time */
+function stages(){const m=mine(),lv={};const L=s=>lv[s.id]!=null?lv[s.id]:(lv[s.id]=s.needs.length?1+Math.max(...s.needs.map(n=>L(byId(n)))):0);m.forEach(L);
+ const out=[];m.forEach(s=>{(out[lv[s.id]]=out[lv[s.id]]||[]).push(s)});return out.filter(Boolean)}
+function vPage(){const m=mine(),dn=m.filter(s=>st.done[s.id]).length,H=hiddenSteps(),S=stages();let idx=0;
+ return '<div class="page"><div class="intro"><h1 id="ph" tabindex="-1">Your move to Germany</h1><p class="muted">'+m.length+' documents · '+dn+' done</p>'+
+ '<div class="progress" role="progressbar" aria-label="Documents done" aria-valuemin="0" aria-valuemax="'+m.length+'" aria-valuenow="'+dn+'"><i style="width:'+(m.length?dn/m.length*100:0)+'%"></i></div></div>'+
+ '<ol class="tline" aria-label="Your documents, in order">'+S.map((g,i)=>{const par=g.length>1,hid='stg'+i;
+  const head=(i===0?'<b>Start now</b>':'<b>Stage '+(i+1)+'</b>')+(par?' · can be done at the same time':i===0?'':' · after the previous stage');
+  return '<li class="stg'+(par?' par':'')+'"><p class="stg-h" id="'+hid+'">'+head+'</p><ol class="stg-l" aria-labelledby="'+hid+'">'+g.map(s=>item(s,idx++===0)).join('')+'</ol></li>'}).join('')+'</ol>'+
+ (H.length?'<button type="button" class="hid-link" id="hidBtn" aria-haspopup="dialog">Not relevant to you ('+H.length+')</button>':'')+'</div>'}
+
+/* ---------- render ---------- */
+const view=$('#view');
+function keyOf(el){if(!el||el===document.body||!el.dataset)return null;const d=el.dataset;
+ return d.doc?'[data-doc="'+d.doc+'"]':d.tick?'[data-tick="'+d.tick+'"]':d.o?'[data-o="'+d.o+'"]':el.id?'#'+el.id:null}
+const findKey=k=>k&&$(k);
+function render(){const ae=document.activeElement,k=keyOf(ae),wasIn=view.contains(ae);
+ view.innerHTML=vPage();
+ $('#profTxt').textContent=profLine();$('#btnProfile').setAttribute('aria-label','Your profile: '+profLine());
+ renderAds();
+ if(wasIn){const f=findKey(k);if(f)f.focus({preventScroll:true})}}
+
+/* ---------- toast ---------- */
+function toast(msg,info){const t=document.createElement('div');t.className='toast'+(info?' info':'');t.innerHTML=ic(info?'info':'circle-check')+'<span>'+esc(msg)+'</span>';const box=$('#toasts');box.appendChild(t);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>t.remove(),4500)}
+
+/* ---------- layers: focus trap, Esc, overlay click, focus return ---------- */
+const stack=[];
+const focusables=el=>$$('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])',el).filter(x=>x.getClientRects().length);
+function openLayer(html,opts){const wrap=document.createElement('div');wrap.className='layer';wrap.innerHTML='<div class="overlay" data-overlay></div>'+html;
+ const ae=document.activeElement,item=Object.assign({el:wrap,ret:ae,retKey:keyOf(ae)},opts||{});
+ const prev=stack[stack.length-1];if(prev)prev.el.inert=true;
+ $('#app').inert=true;document.body.classList.add('lock');
+ $('#layers').appendChild(wrap);stack.push(item);return item}
+function closeLayer(item){const i=stack.indexOf(item);if(i<0)return;stack.splice(i,1);item.el.remove();
+ const top=stack[stack.length-1];
+ if(top)top.el.inert=false;else{$('#app').inert=false;document.body.classList.remove('lock')}
+ let r=item.ret;if(!r||!r.isConnected||r.closest('[inert]'))r=findKey(item.retKey);
+ if(r&&r.isConnected&&!r.closest('[inert]'))r.focus();else if(top){const p=top.el.querySelector('[role=dialog]');if(p)p.focus()}
+ if(item.onClose)item.onClose()}
+const topLayer=()=>stack[stack.length-1];
+document.addEventListener('keydown',e=>{const top=topLayer();if(!top)return;
+ if(e.key==='Escape'){e.preventDefault();closeLayer(top);return}
+ if(e.key==='Tab'){const f=focusables(top.el);if(!f.length){e.preventDefault();return}
+  const a=document.activeElement,i=f.indexOf(a);
+  if(i<0){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus()}
+  else if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus()}
+  else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+
+/* ---------- document dialog ---------- */
+let docItem=null,docId=null;
+function vDoc(id){const s=byId(id),k=status(s),D=k==='done',L=k==='lock',src=srcOf(s),inf=INFO[id],n=daysTo(due(s));
+ const off=t=>t.replace('{office}',city().office);
+ const reqs=s.needs.length?'<section class="d-sec"><h3>You need first</h3><div class="req">'+s.needs.map(x=>{const ok=!!st.done[x];return '<button type="button" class="rchip" data-docsw="'+x+'"><span class="'+(ok?'ok':'no')+'">'+ic(ok?'circle-check':'circle',14)+'</span>'+SHORT[x]+'<span class="sr">'+(ok?' (done)':' (to do)')+'</span></button>'}).join('')+'</div></section>':'';
+ const un=mine().filter(x=>x.needs.includes(id)),unl=un.length?'<section class="d-sec"><h3>This unlocks</h3><div class="req">'+un.map(x=>{const ok=!!st.done[x.id];return '<button type="button" class="rchip" data-docsw="'+x.id+'"><span class="'+(ok?'ok':'no')+'">'+ic(ok?'circle-check':'circle',14)+'</span>'+SHORT[x.id]+'<span class="sr">'+(ok?' (done)':' (to do)')+'</span></button>'}).join('')+'</div></section>':'';
+ const act=(src.url?'<a class="btn btn-outline" href="'+esc(src.url)+'" target="_blank" rel="noopener">Official source'+ic('external')+'</a>':'')+
+  (D?'<button type="button" class="btn btn-default" data-tick="'+id+'" id="docTick">Mark as not done</button>':
+   '<button type="button" class="btn btn-default" data-tick="'+id+'" id="docTick"'+(L?' disabled aria-describedby="docWhy"':'')+'>'+ic(L?'lock':'check')+'Mark as done</button>')+
+  (L?'<p class="xs muted why" id="docWhy">Do '+esc(missing(s))+' first.</p>':'');
+ return '<div class="d-head"><h2 class="dialog-title" id="docT" tabindex="-1">'+esc(s.t)+'</h2>'+statusBadge(s)+'</div>'+
+ '<section class="d-sec"><h3>What it is</h3><p>'+esc(off(inf.w))+'</p></section>'+
+ '<section class="d-sec"><h3>Why this applies to you</h3><p>'+esc(whyFor(s))+'</p></section>'+
+ '<section class="d-sec"><h3>How to request it</h3><ol class="steps">'+inf.h.map(x=>'<li><span>'+esc(off(x))+'</span></li>').join('')+'</ol>'+
+ '<p class="d-note">Check the details on the official source: '+esc(src.label)+'.</p></section>'+reqs+unl+
+ '<section class="d-sec"><h3>Deadline</h3><div class="dl-row">'+ic('calendar',14)+'<span>'+fmt(due(s))+'</span>'+(D?'<span class="badge b-green">done</span>':'<span class="badge '+(n<0?'b-red':n<=7?'b-amber':'b-muted')+'">'+rel(n)+'</span>')+'</div></section>'+
+ '<div class="d-act">'+act+'</div>'}
+function whyFor(s){const you='Your profile: you\'re a '+PROF[st.p.who].toLowerCase()+' moving to '+city().n+(st.p.long==='y'?' and staying more than 12 months':st.p.long==='n'?' for less than a year':'')+'.';
+ const base=s.long?'This step is only for Italians who stay abroad more than 12 months.':s.for==='swb'?'Everyone who moves to Germany needs this, whether studying or working.':s.for==='sb'?'This step is only for people who come to study.':'This step is only for people who come to work.';
+ return base+' '+you}
+function openDoc(id){if(!mine().some(s=>s.id===id))return;docId=id;
+ if(docItem){$('#docBody').innerHTML=vDoc(id);$('#docT').focus();return}
+ docItem=openLayer('<div class="dialog doc" role="dialog" aria-modal="true" aria-labelledby="docT" tabindex="-1"><button type="button" class="x-btn" data-close aria-label="Close">'+ic('x')+'</button><div id="docBody" style="display:contents">'+vDoc(id)+'</div></div>',{onClose:()=>{docItem=null;docId=null}});
+ $('#docT').focus()}
+function refreshDoc(){if(!docItem)return;const ae=document.activeElement,k=docItem.el.contains(ae)?keyOf(ae):null;$('#docBody').innerHTML=vDoc(docId);
+ const f=k&&$(k,docItem.el);(f&&!f.disabled?f:$('#docT')).focus()}
+
+/* ---------- hidden steps dialog ---------- */
+let hidItem=null;
+function openHidden(){const H=hiddenSteps();
+ hidItem=openLayer('<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="hidT" tabindex="-1"><button type="button" class="x-btn" data-close aria-label="Close">'+ic('x')+'</button>'+
+ '<div><h2 class="dialog-title" id="hidT" tabindex="-1">Not relevant to you</h2><p class="card-d" style="margin-top:6px">Based on your profile, you can skip these.</p></div>'+
+ '<ul class="hid-list">'+H.map(s=>'<li><span>'+esc(s.t)+'</span><span class="badge b-outline">'+ic('eye-off')+'<span>'+whyHidden(s)+'</span></span></li>').join('')+'</ul>'+
+ '<div class="dialog-f"><button type="button" class="btn btn-outline" data-close>Close</button></div></div>',{onClose:()=>{hidItem=null}});
+ $('#hidT').focus()}
+
+/* ---------- tick / untick (untick cascades to dependents) ---------- */
+function untick(id,casc){delete st.done[id];STEPS.filter(x=>x.needs.includes(id)&&st.done[x.id]).forEach(x=>{casc.push(x.id);untick(x.id,casc)})}
+function toggle(id){const s=byId(id);if(!s)return;
+ if(st.done[id]){const casc=[];untick(id,casc);save();render();refreshDoc();
+  toast('“'+SHORT[id]+'” marked as not done.'+(casc.length?' Also not done: '+casc.map(x=>SHORT[x]).join(', ')+' (they depend on it).':''));return}
+ if(locked(s))return;
+ const before=mine().filter(x=>x.needs.includes(id)&&locked(x)&&!st.done[x.id]);
+ st.done[id]=today();save();render();refreshDoc();
+ const now=before.filter(x=>!locked(x));
+ toast('“'+SHORT[id]+'” done.'+(now.length?' Unblocked: '+now.map(x=>SHORT[x.id]).join(', ')+'.':''))}
+function showTip(w){w.classList.add('show');clearTimeout(w._t);w._t=setTimeout(()=>w.classList.remove('show'),2500)}
+
+/* ---------- ads: ONE small, non-blocking banner under the header (invented advertisers only: no real brands, logos or URLs) ---------- */
+const ADS={
+ bank:{adv:'Example Bank',hl:'Online current account in Italian'},
+ course:{adv:'Demo German Course',hl:'German for bureaucracy'},
+ sim:{adv:'Test SIM',hl:'German SIM, active right away'},
+ kv:{adv:'Demo Health Fund',hl:'Health insurance for newcomers'},
+ move:{adv:'Demo Movers',hl:'Moving from Italy → Germany'}};
+const ART={
+ bank:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="f1" x="6" y="15" width="52" height="34" rx="5"/><rect class="f7" x="6" y="22" width="52" height="6" opacity=".55"/><rect class="f3" x="12" y="33" width="10" height="8" rx="2"/><rect class="f6" x="34" y="40" width="18" height="3" rx="1.5" opacity=".7"/></svg>',
+ kv:'<svg viewBox="0 0 64 64" aria-hidden="true"><path class="f2" d="M32 6 52 13v16c0 13-8.5 22-20 28C20.5 51 12 42 12 29V13z"/><rect class="f6" x="28" y="20" width="8" height="22" rx="1.5"/><rect class="f6" x="21" y="27" width="22" height="8" rx="1.5"/></svg>',
+ sim:'<svg viewBox="0 0 64 64" aria-hidden="true"><path class="f2" d="M18 6h20l12 12v38a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><rect class="f3" x="23" y="28" width="18" height="20" rx="3"/><rect class="f7" x="23" y="36" width="18" height="2" opacity=".5"/><rect class="f7" x="31" y="28" width="2" height="20" opacity=".5"/></svg>',
+ move:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="f3" x="8" y="24" width="48" height="32" rx="3"/><path class="f3" d="M8 24 16 12h32l8 12z" opacity=".75"/><rect class="f7" x="28" y="24" width="8" height="32" opacity=".35"/><rect class="f6" x="14" y="44" width="10" height="6" rx="1" opacity=".8"/></svg>',
+ course:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="f1" x="4" y="8" width="40" height="24" rx="6"/><path class="f1" d="M12 32h8l-8 8z"/><text class="svgt f6" x="24" y="25" text-anchor="middle" style="font-size:12px">Hallo!</text><rect class="f5" x="22" y="34" width="38" height="22" rx="6"/><text class="svgt f1s" x="41" y="49" text-anchor="middle" style="font-size:12px">Ciao!</text></svg>'};
+const PROTO='Test ad: this is a prototype, the advertiser does not exist.';
+const BKEY='odisseus-violet-banner-closed-en';
+let bnClosed=(()=>{try{return sessionStorage.getItem(BKEY)==='1'}catch(e){return false}})();
+const ROT=Object.keys(ADS);let topI=0;
+const adsAllowed=()=>st.ads;
+function bannerHTML(){if(!adsAllowed()||bnClosed)return '';const key=ROT[topI%ROT.length],a=ADS[key];
+ return '<aside class="bn" aria-label="Ad">'+
+ '<button type="button" class="bn-main" data-bn="'+key+'" aria-label="Ad: '+esc(a.adv)+', '+esc(a.hl)+'"><span class="bn-art">'+ART[key]+'</span><span class="bn-txt"><span class="bn-adv"><b>Ad</b>'+esc(a.adv)+'</span><span class="bn-hl">'+esc(a.hl)+'</span></span><span class="bn-cta">Learn more</span></button>'+
+ '<button type="button" class="bn-x" data-bnx aria-label="Close the ad">'+ic('x')+'</button></aside>'}
+function renderAds(force){const box=$('#topAd');if(!force&&box.contains(document.activeElement)&&box.innerHTML)return;box.innerHTML=bannerHTML()}
+setInterval(()=>{if(!adsAllowed()||bnClosed||stack.length)return;if($('#topAd').contains(document.activeElement))return;topI++;renderAds()},10000);
+function closeBanner(){bnClosed=true;try{sessionStorage.setItem(BKEY,'1')}catch(e){}
+ renderAds(true);const h=$('#ph');if(h)h.focus({preventScroll:true})}
+
+/* ---------- settings ---------- */
+let settingsItem=null;
+function openSettings(){if(settingsItem)return;
+ settingsItem=openLayer('<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="setT" aria-describedby="setD" tabindex="-1">'+
+ '<div><h2 class="dialog-title" id="setT">Settings</h2><p class="card-d" id="setD" style="margin-top:6px">Odisseus is free thanks to ads.</p></div>'+
+ '<button type="button" class="x-btn" data-close aria-label="Close">'+ic('x')+'</button>'+
+ '<div class="switch-row"><div><p style="font-weight:500" id="swL">Show ads</p><p class="xs muted" id="swD">One small banner at the top. Ads never change your list or the official sources.</p></div>'+
+ '<button type="button" class="switch" role="switch" id="adsSwitch" aria-checked="'+st.ads+'" aria-labelledby="swL" aria-describedby="swD"></button></div>'+
+ '<div class="dialog-f"><button type="button" class="btn btn-default" data-close>Done</button></div></div>',{onClose:()=>{settingsItem=null}});
+ $('#adsSwitch').focus()}
+
+/* ---------- events ---------- */
+/* profile popover: small, closed by default, updates the timeline live */
+const pop=$('#profPop'),pBtn=$('#btnProfile');
+function openPop(){$$('[data-pf]',pop).forEach(el=>el.value=st.p[el.dataset.pf]);pop.hidden=false;pBtn.setAttribute('aria-expanded','true');$('#pWho').focus()}
+function closePop(ret){if(pop.hidden)return;pop.hidden=true;pBtn.setAttribute('aria-expanded','false');if(ret)pBtn.focus()}
+pop.addEventListener('change',e=>{const f=e.target.dataset.pf;if(!f)return;st.p[f]=e.target.value||(f==='arr'?today():st.p[f]);if(f==='arr')e.target.value=st.p.arr;save();render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden&&!stack.length){e.preventDefault();closePop(true)}});
+document.addEventListener('mousedown',e=>{if(!pop.hidden&&!e.target.closest('.pwrap'))closePop(false)});
+document.addEventListener('focusin',e=>{if(!pop.hidden&&!e.target.closest('.pwrap'))closePop(false)});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-overlay]');if(!b)return;
+ const layer=b.closest('.layer'),item=layer&&stack.find(x=>x.el===layer);
+ if(b.hasAttribute('data-overlay')||b.hasAttribute('data-close')){if(item)closeLayer(item);return}
+ if(b.hasAttribute('data-bnx')){closeBanner();return}
+ if(b.dataset.bn){toast(PROTO+' Advertiser: “'+ADS[b.dataset.bn].adv+'” (fictional).',true);return}
+ if(b.id==='adsSwitch'){st.ads=!st.ads;b.setAttribute('aria-checked',st.ads);save();render();return}
+ if(b.id==='btnSettings'){closePop(false);openSettings();return}
+ if(b.id==='btnProfile'){if(pop.hidden)openPop();else closePop(true);return}
+ if(b.id==='hidBtn'){openHidden();return}
+ if(b.dataset.docsw){openDoc(b.dataset.docsw);return}
+ if(b.dataset.doc){openDoc(b.dataset.doc);return}
+ if(b.dataset.tick){const s=byId(b.dataset.tick);if(b.disabled)return;
+  if(!st.done[s.id]&&locked(s)){const w=b.closest('.node-w');if(w)showTip(w);return}
+  toggle(s.id);return}
+});
+
+render();
+})();
+</script>
+</body>
+</html>
