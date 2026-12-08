@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odisseus · App prototipo · test A1 A2 A3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Swiss dark / technical: near-black, off-white, one red accent, Inter + JetBrains Mono, hairlines, square corners */
+:root{
+  --bg:#0c0c0c;--bg2:#131313;--bg3:#1b1b1b;--ink:#ecebe6;--mut:#a09f99;--rule:#2a2a2a;--rule2:#3a3a3a;
+  --red:#E63322;--redi:#FF5040;--redb:#C4261A;--ok:#ecebe6;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--red);color:#fff}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:left}
+a{color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--redi)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.lbl{font:500 11px/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.lbl.r{color:var(--redi)}
+.lbl.k::before{content:"// ";color:var(--redi)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* crosshair marks */
+.x{position:absolute;width:13px;height:13px;pointer-events:none;z-index:3}
+.x::before,.x::after{content:"";position:absolute;background:var(--mut)}
+.x::before{left:6px;top:0;width:1px;height:13px}.x::after{top:6px;left:0;height:1px;width:13px}
+.x.red::before,.x.red::after{background:var(--red)}
+.x.tl{top:-7px;left:-7px}.x.tr{top:-7px;right:-7px}.x.bl{bottom:-7px;left:-7px}.x.br{bottom:-7px;right:-7px}
+
+/* page */
+.top{border-bottom:1px solid var(--ink);position:relative}
+.top::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(236,235,230,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(236,235,230,.045) 1px,transparent 1px);background-size:48px 48px}
+.meta{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;max-width:1440px;margin:0 auto;padding:16px var(--pad)}
+.meta>div{grid-column:span 4}.meta>div:last-child{text-align:right;color:var(--ink)}
+.meta .dot{display:inline-block;width:7px;height:7px;background:var(--red);margin-right:8px;vertical-align:1px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr);max-width:1440px;margin:0 auto}
+@media(min-width:980px){.lay{grid-template-columns:410px minmax(0,1fr);column-gap:56px;padding:40px var(--pad) 56px}.stage{position:sticky;top:24px;align-self:start}}
+
+/* phone */
+.phone{position:relative;background:var(--bg);border:1px solid var(--rule2);display:flex;flex-direction:column;height:min(840px,calc(100vh - 64px));min-height:620px}
+.sbar{display:flex;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--rule);font:500 11px var(--mono);letter-spacing:.08em;color:var(--mut)}
+.sbar b{color:var(--ink);font-weight:700}.sbar i{display:inline-block;width:7px;height:7px;background:var(--red);margin-right:6px;font-style:normal}
+.view{flex:1;overflow-y:auto;padding:18px 18px 28px;scrollbar-color:var(--rule2) transparent}
+@media(max-width:979px){
+  .phone{height:100vh;height:100dvh;min-height:0;border:0;border-bottom:1px solid var(--ink)}
+  .phone .x{display:none}.top{display:none}
+}
+.cap{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:12px;display:flex;justify-content:space-between}
+@media(max-width:979px){.cap{display:none}}
+
+/* app: onboarding */
+.abrand{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px}
+.abrand b{font:900 20px/1 Inter,sans-serif;letter-spacing:-.04em}.abrand b::before{content:"";display:inline-block;width:10px;height:10px;background:var(--red);margin-right:8px}
+.dots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 22px}.dots i{height:3px;background:var(--rule2)}.dots i.on{background:var(--red)}
+.q{font:800 28px/1.08 Inter,sans-serif;letter-spacing:-.035em;margin:6px 0 18px}
+.opts{display:grid;border-top:1px solid var(--rule2)}
+.opt{display:grid;grid-template-columns:28px 1fr 18px;align-items:center;gap:8px;min-height:58px;padding:10px 4px;border-bottom:1px solid var(--rule2);font-weight:600;width:100%}
+.opt .n{font:500 11px var(--mono);color:var(--mut)}
+.opt small{display:block;font:500 11px var(--mono);color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.opt .bx{width:16px;height:16px;border:1px solid var(--mut)}
+.opt[aria-pressed=true]{background:var(--bg3);box-shadow:inset 3px 0 0 var(--red)}
+.opt[aria-pressed=true] .bx{background:var(--red);border-color:var(--red)}
+.opt:hover{background:var(--bg2)}
+.field{display:block;width:100%;min-height:52px;padding:12px;background:var(--bg2);border:1px solid var(--rule2);border-radius:0;color-scheme:dark}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;background:var(--redb);color:#fff;font-weight:700;border:1px solid var(--redb);border-radius:0;text-align:center}
+.btn:hover{background:#d92d1e}
+.btn.w{width:100%}
+.btn.gh{background:transparent;color:var(--ink);border-color:var(--rule2)}
+.btn.gh:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.lnk{min-height:44px;display:inline-flex;align-items:center;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.lnk:hover{color:var(--redi)}
+.go{margin-top:22px}
+
+/* app: list */
+.hero{border-top:1px solid var(--ink);padding:12px 0 14px;margin-bottom:6px}
+.hero .big{font:900 64px/.9 Inter,sans-serif;letter-spacing:-.06em;margin:10px 0 2px}
+.hero .big span{color:var(--mut)}
+.route{display:flex;gap:3px;margin-top:12px}.route i{flex:1;height:6px;background:var(--rule2)}.route i.d{background:var(--ink)}.route i.n{background:var(--red)}
+.sec{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding:18px 0 6px;margin-bottom:0}
+.step{display:grid;grid-template-columns:26px 24px minmax(0,1fr);gap:10px;width:100%;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
+.step:hover{background:var(--bg2)}
+.step .ix{font:500 11px var(--mono);color:var(--mut);padding-top:4px}
+.step .c{width:20px;height:20px;border:1.5px solid var(--ink);display:grid;place-items:center;margin-top:1px}
+.step.done .c{background:var(--ink);color:var(--bg)}
+.step.lock .c{border-style:dashed;border-color:var(--mut)}
+.step.nx .c{border-color:var(--red);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 10px var(--red)}
+.step .t{font-weight:700;line-height:1.3;display:block;letter-spacing:-.01em}
+.step.done .t{text-decoration:line-through;text-decoration-color:var(--mut);color:var(--mut)}
+.step.lock .t{color:#cfcec8}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chip{font:500 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule2);color:var(--mut);padding:3px 6px}
+.chip.due{border-color:var(--red);color:var(--redi)}
+.chip.lk{border-style:dashed}
+.chip.ok{color:var(--ink);border-color:var(--ink)}
+.nxbox{border:1px solid var(--ink);padding:0 12px;margin-top:10px;position:relative}
+.nxbox .step{border-bottom:1px solid var(--rule)}
+details.hid{margin-top:18px;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+details.hid summary,details.why summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font:700 14px var(--mono);color:var(--redi);width:14px}
+details[open] summary::before{content:"−"}
+details.hid p{padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.legal{margin-top:24px;padding-top:10px;border-top:1px solid var(--rule);font:500 10.5px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+
+/* app: step detail */
+.dt{font:800 26px/1.08 Inter,sans-serif;letter-spacing:-.035em;margin:8px 0 10px}
+.box{border-top:1px solid var(--rule2);padding:12px 0 14px}
+.box>.lbl{margin-bottom:5px;display:block}
+.box p{font-size:15px}
+.deps{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule2)}
+.deps>div{padding:12px 0 12px}.deps>div+div{border-left:1px solid var(--rule2);padding-left:12px}
+.deps>div:first-child{padding-right:12px}
+.dep{display:flex;gap:8px;align-items:flex-start;width:100%;min-height:44px;padding:6px 0;font-size:14px;font-weight:600;line-height:1.3}
+.dep:hover{color:var(--redi)}
+.dep>span:last-child{min-width:0;overflow-wrap:anywhere}
+.dep .m{font:700 12px var(--mono);flex:none;width:14px;padding-top:1px}
+.dep .m.y{color:var(--ink)}.dep .m.n{color:var(--redi)}
+.why{border-top:1px solid var(--rule2)}
+.why>div{padding:0 0 12px 22px;font-size:15px}
+.src a{overflow-wrap:anywhere;font:500 13px var(--mono)}
+.callout{border:1px solid var(--rule2);border-left:3px solid var(--red);padding:10px 12px;margin:4px 0 6px;font-size:14px}
+
+
+textarea.field{min-height:80px;resize:vertical;font-size:15px}
+
+/* app: ads (A3) — clearly labelled, visually distinct from official content */
+.ad{border:1px dashed #b9a86a;background:#18160f;padding:8px 10px;margin:14px 0}
+.ad .adh{display:flex;justify-content:space-between;align-items:center}
+.ad .tag{font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:#e6d49a;color:#0c0c0c;padding:4px 6px;flex:none}
+.ad .adv{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;margin-top:6px}
+.ad .logo{width:36px;height:36px;flex:none;display:grid;place-items:center;background:#e6d49a;color:#0c0c0c;font:800 12px Inter,sans-serif;border-radius:50%}
+.ad .adv b{display:block;font-size:14px;color:#f1e6c0}.ad .adv span span{display:block;font-size:13px;color:#cfc9b5;line-height:1.35}
+.ad .hide{min-height:44px;min-width:44px;padding:0 6px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#cfc9b5;text-align:center}
+.ad .hide.close{font:400 24px/1 Inter,sans-serif}
+.ad.ban{display:flex;align-items:center;gap:8px;margin:0;border-left:0;border-right:0;border-bottom:0;padding:4px 4px 4px 18px}
+.ad.ban .adv{margin-top:0;flex:1;width:auto;min-width:0}
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;z-index:5}
+.sheet{background:var(--bg);border-top:4px solid var(--red);padding:18px;width:100%}
+.sheet h2{font:800 24px/1.1 Inter,sans-serif;letter-spacing:-.03em;margin:6px 0 10px}
+.sheet p{font-size:15px;margin-bottom:12px}
+.conds{display:flex;flex-direction:column}
+/* app: chatbot comparison */
+.bot{border:1px solid var(--rule2);padding:12px;white-space:pre-wrap;font-size:15px;line-height:1.55;background:var(--bg2)}
+.bot.empty{color:var(--mut);font-style:italic}
+.prompt{border-left:3px solid var(--mut);padding:6px 10px;margin:8px 0 14px;font-size:14px}
+
+/* moderator panel */
+.mod{padding:0 var(--pad) 40px}
+@media(min-width:980px){.mod{padding:0}}
+.modtog{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;border-bottom:1px solid var(--ink);font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media(min-width:980px){.modtog{display:none}}
+@media(max-width:979px){#modBody:not(.open){display:none}}
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding:12px 0 14px}
+.mh h1{font:900 clamp(34px,4vw,56px)/.9 Inter,sans-serif;letter-spacing:-.055em}
+.mh h1 span{color:var(--red)}
+.sess{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tid{font:700 13px var(--mono);border:1px solid var(--ink);padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule2);margin-top:16px}
+.tab{min-height:64px;padding:10px 12px;border-right:1px solid var(--rule2);display:flex;flex-direction:column;justify-content:center;gap:2px;position:relative}
+.tab:last-child{border-right:0}
+.tab b{font:700 14px var(--mono);color:var(--redi)}
+.tab span{font-weight:700;font-size:14px;letter-spacing:-.01em}
+.tab[aria-selected=true]{background:var(--bg2)}
+.tab[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red)}
+.tab:hover{background:var(--bg2)}
+.pane{padding:20px 0 0}
+.asm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;border-bottom:1px solid var(--rule2);padding-bottom:18px}
+@media(max-width:720px){.asm{grid-template-columns:1fr;gap:12px}}
+.asm p{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin-top:6px}
+.crit{font:500 13px/1.6 var(--mono);border-left:2px solid var(--red);padding-left:14px}
+.blk{border-bottom:1px solid var(--rule2);padding:18px 0}
+.blk>h3{display:flex;gap:10px;align-items:baseline;font:800 18px Inter,sans-serif;letter-spacing:-.02em;margin-bottom:12px}
+.blk>h3 i{font:700 12px var(--mono);font-style:normal;color:var(--redi)}
+.hint{font-size:14px;color:var(--mut);max-width:70ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+.fl{display:block}
+.fl>.lbl{display:block;margin-bottom:6px}
+.mod select,.mod input[type=text],.mod textarea{width:100%;min-height:44px;padding:10px;background:var(--bg2);border:1px solid var(--rule2);border-radius:0;color-scheme:dark}
+.mod textarea{min-height:72px;resize:vertical}
+.pills{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--rule2);width:max-content;max-width:100%}
+.pills label{position:relative}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border-right:1px solid var(--rule2);cursor:pointer;font-weight:600;font-size:14px}
+.pills label:last-child span{border-right:0}
+.pills input:checked+span{background:var(--ink);color:var(--bg)}
+.pills input:focus-visible+span{outline:2px solid var(--red);outline-offset:-2px}
+.cks{display:flex;flex-wrap:wrap;gap:6px}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--rule2);cursor:pointer;font-size:14px;font-weight:600}
+.ck input{width:18px;height:18px;accent-color:var(--red)}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule2)}
+@media(max-width:620px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.presets button{min-height:56px;padding:8px 10px;border-right:1px solid var(--rule2);font-size:13px;font-weight:600;line-height:1.25}
+.presets button:last-child{border-right:0}
+.presets button b{display:block;font:700 12px var(--mono);color:var(--redi)}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.presets button[aria-pressed=true] b{color:var(--redb)}
+.pcard{position:relative;border:1px solid var(--ink);padding:16px 18px;margin-top:14px;background:var(--bg2)}
+.pcard p{font-size:16px;margin-top:4px}
+.pcard .task{font-weight:700;margin-top:10px;border-top:1px solid var(--rule2);padding-top:10px}
+.timer{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.timer .tm{font:700 clamp(48px,6vw,72px)/1 var(--mono);letter-spacing:-.04em}
+.timer .tm.over{color:var(--redi)}
+.timer .of{font:500 14px var(--mono);color:var(--mut)}
+.tbar{height:4px;background:var(--rule2);margin-top:10px;position:relative}.tbar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.tbar i.over{background:var(--red)}
+.exp{font:500 13px/1.6 var(--mono);border:1px dashed var(--rule2);padding:10px 12px;margin-top:12px}
+.exp b{color:var(--ink)}
+dl.auto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);border-top:1px solid var(--rule2)}
+dl.auto dt,dl.auto dd{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+dl.auto dt{font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding-top:10px;padding-right:10px}
+dl.auto dd{font-weight:600;overflow-wrap:anywhere}
+.yes{color:var(--ink)}.no{color:var(--mut)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border-top:2px solid var(--ink)}
+.kpi{padding:12px 14px 14px 0;border-bottom:1px solid var(--rule2)}
+.kpi+.kpi{padding-left:14px;border-left:1px solid var(--rule2)}
+.kpi .v{font:900 40px/1 Inter,sans-serif;letter-spacing:-.05em;margin:8px 0 4px}
+.kpi .v small{font:500 13px var(--mono);letter-spacing:0;color:var(--mut);margin-left:6px}
+.kpi .s{font:500 11.5px/1.5 var(--mono);color:var(--mut)}
+.verdict{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;display:inline-block;margin-top:6px;padding:3px 7px;border:1px solid var(--rule2)}
+.verdict.pass{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.verdict.fail{border-color:var(--red);color:var(--redi)}
+.extra{font:500 12.5px/1.7 var(--mono);color:var(--mut);margin-top:12px}
+.extra b{color:var(--ink);font-weight:700}
+.tw{overflow-x:auto;margin-top:14px;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font:500 10.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+td{padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{font-family:var(--mono);white-space:nowrap}
+td.empty{color:var(--mut);font:500 12px var(--mono);padding:14px 0}
+.msg{font:500 12px var(--mono);color:var(--mut);margin-top:8px;min-height:18px}
+.danger{border-color:var(--red)!important;color:var(--redi)!important}
+.foot{border-top:1px solid var(--ink);padding:18px var(--pad);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1440px;margin:0 auto}
+@media(prefers-reduced-motion:no-preference){.route i,.tbar i{transition:width .25s,background .3s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="top"><div class="meta lbl">
+  <div><span class="dot"></span>Odisseus · Team Berlin</div>
+  <div>Prototipo app · Modulo 4 · Test A1 / A2 / A3</div>
+  <div>IT · Dark / Swiss</div>
+</div></header>
+
+<div class="lay">
+  <section class="stage" aria-label="App Odisseus">
+    <div class="phone">
+      <span class="x tl red"></span><span class="x tr"></span><span class="x bl"></span><span class="x br red"></span>
+      <div class="sbar" aria-hidden="true"><span><i></i><b>ODISSEUS</b></span><span id="clock">09:41</span></div>
+      <div class="view" id="v" tabindex="-1"></div>
+      <div id="adBan"></div>
+      <div id="sh"></div>
+    </div>
+    <div class="cap"><span>Fig. 1 — schermo del tester</span><span id="capScr">onboarding</span></div>
+  </section>
+
+  <aside class="mod" aria-label="Pannello moderatore">
+    <button class="modtog" id="modTog" type="button" aria-expanded="false" aria-controls="modBody">Pannello moderatore <span aria-hidden="true" id="modTogI">+</span></button>
+    <div id="modBody">
+      <div class="mh">
+        <div><p class="lbl k">Pannello moderatore</p><h1>Test<span>.</span></h1></div>
+        <div class="sess"><span class="tid" id="tid">T1</span><button class="btn gh sm" id="newT" type="button">Nuovo tester</button></div>
+      </div>
+      <p class="msg" id="sessMsg" role="status">Ogni sessione ha un codice tester (T1, T2…). Nessun nome. I dati restano solo in questo browser.</p>
+
+      <div class="tabs" role="tablist" aria-label="Modalità di test">
+        <button class="tab" role="tab" id="tab-a1" aria-controls="pane-a1" aria-selected="true" type="button"><b>A1</b><span>Prossimo passaggio</span></button>
+        <button class="tab" role="tab" id="tab-a2" aria-controls="pane-a2" aria-selected="false" tabindex="-1" type="button"><b>A2</b><span>Fiducia</span></button>
+        <button class="tab" role="tab" id="tab-a3" aria-controls="pane-a3" aria-selected="false" tabindex="-1" type="button"><b>A3</b><span>Pubblicità</span></button>
+      </div>
+
+      <!-- A1 -->
+      <section class="pane" role="tabpanel" id="pane-a1" aria-labelledby="tab-a1">
+        <div class="asm">
+          <div><p class="lbl r">Assunzione 1 · usabilità</p><p>I nuovi arrivati italiani trovano il loro prossimo passaggio corretto (e da cosa dipende) nella checklist, senza aiuto.</p></div>
+          <div class="crit">CRITERIO<br>≥ 4 di 5 tester indicano il prossimo passaggio giusto e il passaggio da cui dipende, in meno di 2:00, senza aiuto del moderatore.</div>
+        </div>
+        <div class="blk">
+          <h3><i>01</i>Scheda profilo</h3>
+          <p class="hint">Scegli una scheda, mostrala al tester e caricala nell'app. Il compito: «Qual è il prossimo passaggio da fare? Da quale passaggio dipende?» Ragionamento ad alta voce.</p>
+          <div class="presets" id="presets" role="group" aria-label="Schede profilo"></div>
+          <div class="pcard" id="pcard"><span class="x tl red"></span><span class="x br"></span><p class="lbl">Scheda profilo</p><p>Scegli una scheda qui sopra.</p></div>
+          <div class="row"><button class="btn sm" id="pload" type="button" disabled>Carica nell'app</button><span class="hint">Oppure lascia che il tester faccia l'onboarding da solo.</span></div>
+        </div>
+        <div class="blk">
+          <h3><i>02</i>Cronometro</h3>
+          <div class="timer"><span class="tm" id="tm" role="timer" aria-live="off">0:00</span><span class="of">/ 2:00</span></div>
+          <div class="tbar" aria-hidden="true"><i id="tbar" style="width:0"></i></div>
+          <div class="row"><button class="btn sm" id="tStart" type="button">Avvia</button><button class="btn gh sm" id="tStop" type="button" disabled>Ferma</button><button class="btn gh sm" id="tReset" type="button">Azzera</button></div>
+          <div class="exp" id="exp"></div>
+        </div>
+        <form class="blk" id="f-a1" autocomplete="off">
+          <h3><i>03</i>Risposta del tester</h3>
+          <div class="grid2">
+            <label class="fl"><span class="lbl">Prossimo passaggio indicato</span><select name="next" id="a1next"></select></label>
+            <label class="fl"><span class="lbl">Dipende da (indicato)</span><select name="dep" id="a1dep"></select></label>
+          </div>
+          <div class="row"><label class="ck"><input type="checkbox" name="helped"> Il moderatore ha aiutato</label></div>
+          <label class="fl" style="margin-top:12px"><span class="lbl">Errore / ragionamento (facoltativo)</span><textarea name="note"></textarea></label>
+          <div class="exp" id="a1score" aria-live="polite"></div>
+          <div class="row"><button class="btn" type="submit">Salva risultato A1</button></div>
+          <p class="msg" id="a1msg" role="status"></p>
+        </form>
+        <div class="blk"><h3><i>04</i>Riepilogo vs criterio</h3><div id="a1sum"></div></div>
+        <div class="blk"><h3><i>05</i>Risultati A1</h3><div class="tw"><table id="a1tab"></table></div>
+          <div class="row"><button class="btn gh sm" data-copy="a1" type="button">Copia come TSV</button><button class="btn gh sm" data-clear="a1" type="button">Svuota A1</button></div><p class="msg" id="a1rmsg" role="status"></p></div>
+      </section>
+
+      <!-- A2 -->
+      <section class="pane" role="tabpanel" id="pane-a2" aria-labelledby="tab-a2" hidden>
+        <div class="asm">
+          <div><p class="lbl r">Assunzione 2 · fiducia</p><p>Gli utenti si fidano di più di una checklist che mostra fonte ufficiale e motivo di ogni passaggio che di una risposta generica di un chatbot.</p></div>
+          <div class="crit">CRITERIO<br>≥ 70% dei tester preferisce Odisseus alla risposta di ChatGPT e la fiducia media in Odisseus è ≥ 4 su 5.</div>
+        </div>
+        <div class="blk">
+          <h3><i>01</i>Ordine (alternato in automatico)</h3>
+          <p id="a2order" style="font-weight:700;font-size:18px"></p>
+          <div class="row"><button class="btn gh sm" id="a2swap" type="button">Inverti per questo tester</button></div>
+        </div>
+        <div class="blk">
+          <h3><i>02</i>Risposta del chatbot</h3>
+          <p class="hint">Prompt da usare in ChatGPT: <span class="mono" style="color:var(--ink)">"I am an Italian student moving to Munich, what bureaucracy do I need to do?"</span></p>
+          <label class="fl" style="margin-top:12px"><span class="lbl r">Esempio — incolla qui la risposta reale di ChatGPT</span>
+            <textarea id="botText" style="min-height:140px" placeholder="Incolla qui il testo copiato da una vera conversazione con ChatGPT. Non scrivere o inventare tu la risposta."></textarea></label>
+          <p class="hint" style="margin-top:6px">Il testo viene mostrato sul telefono come «testo incollato dal moderatore» e salvato in questo browser.</p>
+          <div class="row"><button class="btn sm" id="showBot" type="button">Mostra chatbot sul telefono</button><button class="btn gh sm" id="showApp" type="button">Mostra Odisseus sul telefono</button></div>
+        </div>
+        <div class="blk"><h3><i>03</i>Tracciato in automatico</h3><dl class="auto" id="a2auto"></dl></div>
+        <form class="blk" id="f-a2" autocomplete="off">
+          <h3><i>04</i>Dopo il confronto</h3>
+          <div class="fl"><span class="lbl">Quale seguiresti?</span>
+            <div class="pills" role="radiogroup" aria-label="Preferenza"><label><input type="radio" name="pref" value="Odisseus"><span>Odisseus</span></label><label><input type="radio" name="pref" value="ChatGPT"><span>ChatGPT</span></label><label><input type="radio" name="pref" value="Nessuna"><span>Indifferente</span></label></div></div>
+          <div class="grid2" style="margin-top:14px">
+            <div class="fl"><span class="lbl">Fiducia Odisseus 1–5</span><div class="pills" role="radiogroup" aria-label="Fiducia Odisseus">${PILLS:tO}</div></div>
+            <div class="fl"><span class="lbl">Fiducia ChatGPT 1–5</span><div class="pills" role="radiogroup" aria-label="Fiducia ChatGPT">${PILLS:tC}</div></div>
+          </div>
+          <div class="fl" style="margin-top:14px"><span class="lbl">Che cosa ha creato fiducia?</span>
+            <div class="cks"><label class="ck"><input type="checkbox" name="drv" value="fonte"> Fonte ufficiale</label><label class="ck"><input type="checkbox" name="drv" value="perché"> Perché lo vedi</label><label class="ck"><input type="checkbox" name="drv" value="nascosti"> Passaggi nascosti</label><label class="ck"><input type="checkbox" name="drv" value="scadenze"> Scadenze</label><label class="ck"><input type="checkbox" name="drv" value="altro"> Altro</label></div></div>
+          <div class="grid2" style="margin-top:14px">
+            <label class="fl"><span class="lbl">Altro / citazione</span><input type="text" name="drvTxt"></label>
+            <label class="fl"><span class="lbl">Note</span><input type="text" name="note"></label>
+          </div>
+          <div class="row"><button class="btn" type="submit">Salva risultato A2</button></div>
+          <p class="msg" id="a2msg" role="status"></p>
+        </form>
+        <div class="blk"><h3><i>05</i>Riepilogo vs criterio</h3><div id="a2sum"></div></div>
+        <div class="blk"><h3><i>06</i>Risultati A2</h3><div class="tw"><table id="a2tab"></table></div>
+          <div class="row"><button class="btn gh sm" data-copy="a2" type="button">Copia come TSV</button><button class="btn gh sm" data-clear="a2" type="button">Svuota A2</button></div><p class="msg" id="a2rmsg" role="status"></p></div>
+      </section>
+
+      <!-- A3 -->
+      <section class="pane" role="tabpanel" id="pane-a3" aria-labelledby="tab-a3" hidden>
+        <div class="asm">
+          <div><p class="lbl r">Assunzione 3 · app gratuita con pubblicità</p><p>I nuovi arrivati italiani sono disposti a usare Odisseus come app gratuita con pubblicità, senza perdere fiducia nella checklist.</p></div>
+          <div class="crit">CRITERIO<br>1 · ≥ 70% dei tester userebbe la versione gratuita con pubblicità («Sì»; «Forse» a parte).<br>2 · Fiducia media nella versione con pubblicità al massimo 0,5 punti (su 5) sotto quella senza.<br>3 · Tempo mediano per trovare il prossimo passaggio e aprire la sua fonte ufficiale con pubblicità entro +20% di quello senza.</div>
+        </div>
+        <div class="blk">
+          <h3><i>01</i>Ordine e scheda</h3>
+          <p id="a3order" style="font-weight:700;font-size:18px"></p>
+          <p class="hint">Stesso compito due volte, stessa scheda: una volta con pubblicità e una senza. L'ordine si alterna in automatico (A = prima con pubblicità, B = prima senza). Compito: «Trova il tuo prossimo passaggio e apri la sua fonte ufficiale.» Non dire al tester che cosa cambia tra i due round.</p>
+          <div class="grid2" style="margin-top:12px">
+            <label class="fl"><span class="lbl">Scheda profilo (uguale per i due round)</span><select id="a3preset"></select></label>
+            <div class="fl"><span class="lbl">Pubblicità nell'app adesso</span><p id="a3adsState" class="tid" style="width:max-content"></p></div>
+          </div>
+          <div class="row"><button class="btn gh sm" id="a3swap" type="button">Inverti ordine per questo tester</button></div>
+        </div>
+        <div class="conds" id="a3rounds"></div>
+        <div class="blk"><h3><i>04</i>Tracciato in automatico</h3><p class="hint" style="margin-bottom:8px">Conta solo mentre un round è in corso.</p><dl class="auto" id="a3auto"></dl></div>
+        <form class="blk" id="f-a3" autocomplete="off">
+          <h3><i>05</i>Dopo i due round</h3>
+          <div class="grid2">
+            <div class="fl"><span class="lbl" id="a3tAL">Fiducia nella lista con pubblicità 1–5</span><div class="pills" role="radiogroup" aria-labelledby="a3tAL"><label><input type="radio" name="tAds" value="1"><span>1</span></label><label><input type="radio" name="tAds" value="2"><span>2</span></label><label><input type="radio" name="tAds" value="3"><span>3</span></label><label><input type="radio" name="tAds" value="4"><span>4</span></label><label><input type="radio" name="tAds" value="5"><span>5</span></label></div></div>
+            <div class="fl"><span class="lbl" id="a3tNL">Fiducia nella lista senza pubblicità 1–5</span><div class="pills" role="radiogroup" aria-labelledby="a3tNL"><label><input type="radio" name="tNo" value="1"><span>1</span></label><label><input type="radio" name="tNo" value="2"><span>2</span></label><label><input type="radio" name="tNo" value="3"><span>3</span></label><label><input type="radio" name="tNo" value="4"><span>4</span></label><label><input type="radio" name="tNo" value="5"><span>5</span></label></div></div>
+          </div>
+          <div class="fl" style="margin-top:14px"><span class="lbl" id="a3useL">Useresti la versione gratuita con pubblicità?</span><div class="pills" role="radiogroup" aria-labelledby="a3useL"><label><input type="radio" name="use" value="Sì"><span>Sì</span></label><label><input type="radio" name="use" value="Forse"><span>Forse</span></label><label><input type="radio" name="use" value="No"><span>No</span></label></div></div>
+          <label class="fl" style="margin-top:14px"><span class="lbl">Perché</span><textarea name="why"></textarea></label>
+          <div class="fl" style="margin-top:14px"><span class="lbl">Quali pubblicità hanno dato fastidio?</span>
+            <div class="cks"><label class="ck"><input type="checkbox" name="both" value="banner"> Banner in basso</label><label class="ck"><input type="checkbox" name="both" value="banca"> Consiglio banca</label><label class="ck"><input type="checkbox" name="both" value="assicurazione"> Consiglio assicurazione</label><label class="ck"><input type="checkbox" name="both" value="Anmeldung"> Servizio Anmeldung</label><label class="ck"><input type="checkbox" name="both" value="SIM"> Offerta SIM</label></div></div>
+          <label class="fl" style="margin-top:14px"><span class="lbl">Note</span><input type="text" name="note"></label>
+          <div class="row"><button class="btn" type="submit">Salva risultato A3</button></div>
+          <p class="msg" id="a3msg" role="status"></p>
+        </form>
+        <div class="blk"><h3><i>06</i>Riepilogo vs criterio</h3><div id="a3sum"></div></div>
+        <div class="blk"><h3><i>07</i>Risultati A3</h3><div class="tw"><table id="a3tab"></table></div>
+          <div class="row"><button class="btn gh sm" data-copy="a3" type="button">Copia come TSV</button><button class="btn gh sm" data-clear="a3" type="button">Svuota A3</button></div><p class="msg" id="a3rmsg" role="status"></p></div>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<footer class="foot"><span>Informazioni generali da fonti ufficiali, non consulenza legale.</span><span>Odisseus · prototipo · dati solo in questo browser</span></footer>
+
+<script>
+(()=>{
+'use strict';
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+const il=d=>([8,11].includes(d.getDate())?'l\'':'il ')+fmt(d);
+const midnight=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const r1=x=>Math.round(x*10)/10;
+const mmss=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60));
+const K='odis-dark:';
+const load=(k,d)=>{try{const v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+const ico=(id,s=18)=>'<svg width="'+s+'" height="'+s+'" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
+
+/* ---------- facts (unchanged from prototype v2) ---------- */
+const CITY={mu:{n:'Monaco',office:'Bürgerbüro (KVR)',url:'https://stadt.muenchen.de/service/info/meldewesen/1063408/'},be:{n:'Berlino',office:'Bürgeramt',url:'https://service.berlin.de/dienstleistung/120686/'},xx:{n:'altra città',office:'Bürgeramt della tua città',url:'https://www.bundesportal.de'}};
+const STEPS=[
+ {id:'wgb',t:'Fatti firmare la Wohnungsgeberbestätigung',for:'swb',due:0,needs:[],d:'Il padrone di casa conferma per iscritto che abiti lì. Senza questo modulo il Comune non ti registra.',src:['Modulo del Comune','CITY']},
+ {id:'anm',t:'Anmeldung: registra la residenza',for:'swb',due:14,needs:['wgb'],d:'Prenota online un appuntamento al {office}. Porta carta d\'identità e Wohnungsgeberbestätigung. Esci con la Meldebescheinigung.',src:['Comune di {city}','CITY']},
+ {id:'kv',t:'Scegli l\'assicurazione sanitaria',for:'swb',due:7,needs:[],d:'Studenti: cassa pubblica, oppure tessera TEAM + conferma di una cassa pubblica. Lavoratori: la cassa che comunichi al datore di lavoro.',src:['DAAD','https://www.daad.de/en/study-and-research-in-germany/plan-your-studies/health-insurance/']},
+ {id:'imm',t:'Completa l\'immatricolazione',for:'sb',due:21,needs:['kv'],d:'Carica la conferma dell\'assicurazione nel portale dell\'università. Senza, l\'iscrizione resta bloccata.',src:['Ufficio iscrizioni della tua università',null]},
+ {id:'bank',t:'Apri un conto in banca',for:'swb',due:21,needs:['anm'],d:'Molte banche chiedono la Meldebescheinigung. Serve per affitto, stipendio e assicurazione.',src:['Condizioni della banca',null]},
+ {id:'tax',t:'Ricevi la Steuer-ID per posta',for:'wb',due:35,needs:['anm'],d:'Arriva da sola 2–4 settimane dopo l\'Anmeldung. Metti il tuo nome sulla cassetta delle lettere.',src:['Bundeszentralamt für Steuern','https://www.bzst.de']},
+ {id:'emp',t:'Dai Steuer-ID e numero previdenziale al datore di lavoro',for:'wb',due:42,needs:['tax','kv'],d:'Senza Steuer-ID lo stipendio viene tassato con l\'aliquota più alta. Il numero previdenziale arriva dopo l\'iscrizione alla cassa.',src:['Deutsche Rentenversicherung','https://www.deutsche-rentenversicherung.de']},
+ {id:'rf',t:'Rispondi alla lettera del Rundfunkbeitrag',for:'swb',due:45,needs:['anm'],d:'Un canone per abitazione, circa 18 € al mese. In WG lo paga una persona sola: comunicate chi.',src:['ARD ZDF Deutschlandradio Beitragsservice','https://www.rundfunkbeitrag.de']},
+ {id:'aire',t:'Iscriviti all\'AIRE',for:'swb',due:90,needs:['anm'],long:1,d:'Obbligatoria se resti più di 12 mesi. Si fa online sul portale Fast It del consolato.',src:['Ministero degli Esteri','https://serviziconsolari.esteri.it']}
+];
+const SHORT={wgb:'Wohnungsgeberbestätigung',anm:'Anmeldung',kv:'Assicurazione sanitaria',imm:'Immatricolazione',bank:'Conto in banca',tax:'Steuer-ID',emp:'Dati al datore di lavoro',rf:'Rundfunkbeitrag',aire:'AIRE'};
+const FORMS={wgb:'Wohnungsgeberbestätigung',anm:'modulo di Anmeldung'};
+const PROF={s:'Studente',w:'Lavoratore',b:'Studente e lavoratore'};
+const Q=[
+ {k:'who',q:'Perché ti trasferisci in Germania?',o:[['s','Per studiare'],['w','Per lavorare'],['b','Studio e lavoro']]},
+ {k:'city',q:'In quale città vivrai?',o:[['mu','Monaco'],['be','Berlino'],['xx','Un\'altra città']]},
+ {k:'arr',q:'Quando arrivi (o sei arrivato)?',date:1},
+ {k:'long',q:'Pensi di restare più di 12 mesi?',o:[['y','Sì','serve l\'AIRE'],['n','No, meno di un anno']]}
+];
+const PRESETS=[
+ {id:'P1',name:'Studente · Monaco',p:{who:'s',city:'mu',arrD:-5,long:'y'},done:['wgb'],txt:'Sei uno studente italiano. Ti sei trasferito a Monaco 5 giorni fa e resterai più di 12 mesi. Il padrone di casa ti ha già firmato la Wohnungsgeberbestätigung.'},
+ {id:'P2',name:'Lavoratore · Berlino',p:{who:'w',city:'be',arrD:-20,long:'n'},done:['wgb','anm','kv'],txt:'Lavori per un\'azienda di Berlino. Sei arrivato 20 giorni fa e resterai meno di un anno. Hai già: Wohnungsgeberbestätigung, Anmeldung fatta, assicurazione sanitaria scelta.'},
+ {id:'P3',name:'Studio + lavoro · altra città',p:{who:'b',city:'xx',arrD:-30,long:'y'},done:['wgb','anm','kv','imm','bank','tax'],txt:'Studi e lavori part-time in un\'altra città tedesca. Sei arrivato 30 giorni fa e resterai più di 12 mesi. Hai già fatto Anmeldung, assicurazione, immatricolazione, conto in banca, e la Steuer-ID è arrivata.'},
+ {id:'P4',name:'Studente · Berlino, in arrivo',p:{who:'s',city:'be',arrD:10,long:'n'},done:[],txt:'Sei uno studente italiano. Arrivi a Berlino tra 10 giorni per un semestre (meno di 12 mesi). Non hai ancora fatto nulla.'}
+];
+
+/* ---------- state ---------- */
+let R=load('rows',{a1:[],a2:[]}); ['a1','a2'].forEach(k=>{if(!Array.isArray(R[k]))R[k]=[]});
+if(R.a3){if(R.a3.length)store('rows-a3-old',load('rows-a3-old',[]).concat(R.a3));delete R.a3;store('rows',R)}
+R.a3=load('rows-a3ads',[]).filter(r=>r&&r.v==='ads'&&r.ads&&r.no);
+const saveRows=()=>{store('rows',{a1:R.a1,a2:R.a2});store('rows-a3ads',R.a3)};
+let seq=load('seq',0);
+const newRound=()=>({exp:'',start:null,stop:null,correct:false,first:'',wrong:[],how:''});
+const newA3=()=>({order:null,preset:null,ads:false,hid:[],prepared:null,cur:null,r:{ads:newRound(),no:newRound()},log:{imp:{},clk:{},cls:{}}});
+const newSession=id=>({id,t0:Date.now(),
+  app:{scr:'q',qi:0,p:{who:'',city:'',arr:today(),long:''},done:{},open:null,prev:null},
+  setupS:null,tList:null,preset:null,
+  ev:{src:0,why:0,hidden:0,srcIds:[],bot:0},
+  a1:{start:null,stop:null,exp:null},
+  a2:{swap:0},
+  a3:newA3()});
+let S=load('cur',null);
+if(!S||!S.app){seq++;store('seq',seq);S=newSession(seq)}
+else if(S.id>seq){seq=S.id;store('seq',seq)}
+if(!S.a3||!S.a3.r||!S.a3.log)S.a3=newA3();
+const saveS=()=>store('cur',S);
+const A=()=>S.app;
+
+/* ---------- app logic ---------- */
+const mine=()=>STEPS.filter(s=>s.for.includes(A().p.who)&&(!s.long||A().p.long==='y'));
+const hiddenSteps=()=>STEPS.filter(s=>!mine().includes(s));
+const whyHidden=s=>!s.for.includes(A().p.who)?(s.for==='sb'?'solo per chi studia':'solo per chi lavora'):'solo se resti più di 12 mesi';
+const locked=s=>s.needs.some(n=>!A().done[n]);
+const due=s=>{const d=parse(A().p.arr);d.setDate(d.getDate()+s.due);return d};
+const city=()=>CITY[A().p.city]||CITY.xx;
+const srcOf=s=>({label:s.src[0].replace('{city}',city().n),url:s.src[1]==='CITY'?city().url:s.src[1]});
+const nextStep=()=>mine().find(s=>!A().done[s.id]&&!locked(s));
+const unlocks=s=>mine().filter(x=>x.needs.includes(s.id));
+const byId=id=>STEPS.find(x=>x.id===id);
+const expected=()=>{const n=nextStep();return n?{id:n.id,needs:n.needs.slice(),prof:A().p.who?PROF[A().p.who]+' · '+city().n:''}:null};
+
+/* ---------- app views ---------- */
+const legal='<p class="legal">Informazioni generali da fonti ufficiali, non consulenza legale.</p>';
+function vQ(){const a=A(),q=Q[a.qi],v=a.p[q.k];
+ return '<div class="abrand"><b>Odisseus</b><span class="lbl">'+pad(a.qi+1)+' / '+pad(Q.length)+'</span></div>'+
+ '<div class="dots" aria-hidden="true">'+Q.map((_,i)=>'<i class="'+(i<=a.qi?'on':'')+'"></i>').join('')+'</div>'+
+ (a.qi===0?'<p class="lbl k">La tua checklist personale per la Germania</p>':'')+
+ '<h2 class="q" id="qh" tabindex="-1">'+q.q+'</h2>'+
+ (q.date?'<label class="lbl" for="arr" style="display:block;margin-bottom:6px">Data di arrivo</label><input class="field" type="date" id="arr" value="'+esc(v)+'">':
+ '<div class="opts" role="group" aria-labelledby="qh">'+q.o.map((o,i)=>'<button class="opt" type="button" data-o="'+o[0]+'" aria-pressed="'+(v===o[0])+'"><span class="n">'+pad(i+1)+'</span><span>'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</span><span class="bx" aria-hidden="true"></span></button>').join('')+'</div>')+
+ '<button class="btn w go" id="qn" type="button" '+(v?'':'disabled')+'>'+(a.qi<Q.length-1?'Avanti':'Crea la mia lista')+'</button>'+
+ (a.qi?'<button class="lnk" id="qb" type="button">‹ Indietro</button>':'')}
+
+function card(s,nx,idx){const a=A(),L=locked(s),D=a.done[s.id],dd=due(s),late=!D&&dd<midnight();
+ return '<button class="step'+(D?' done':'')+(L?' lock':'')+(s===nx?' nx':'')+'" type="button" data-s="'+s.id+'">'+
+ '<span class="ix">'+pad(idx+1)+'</span><span class="c">'+(D?ico('check',13):'')+'</span><span><span class="t">'+s.t+'</span><span class="chips">'+
+ (D?'<span class="chip ok">fatto</span>':L?'<span class="chip lk">bloccato: prima '+s.needs.filter(n=>!a.done[n]).map(n=>SHORT[n]).join(', ')+'</span>':'<span class="chip'+(late||s===nx?' due':'')+'">'+(late?'scaduto ':'entro ')+il(dd)+'</span>')+
+ '<span class="chip">fonte: '+esc(srcOf(s).label)+'</span></span></span></button>'}
+
+function vList(){const a=A(),m=mine(),dn=m.filter(s=>a.done[s.id]).length,nx=nextStep();
+ const idx=s=>m.indexOf(s);
+ return '<div class="abrand"><b>Odisseus</b><span class="lbl">La mia lista</span></div>'+
+ '<div class="hero"><p class="lbl">'+PROF[a.p.who]+' · '+city().n+' · arrivo '+fmt(parse(a.p.arr))+'</p>'+
+ '<p class="big" id="lh" tabindex="-1">'+pad(dn)+'<span>/'+pad(m.length)+'</span></p><p class="lbl">passaggi fatti</p>'+
+ '<div class="route" aria-hidden="true">'+m.map(s=>'<i class="'+(a.done[s.id]?'d':s===nx?'n':'')+'"></i>').join('')+'</div></div>'+
+ (nx?'<div class="sec"><span class="lbl r">01 · Il prossimo passaggio</span><span class="lbl">ora</span></div><div class="nxbox">'+card(nx,nx,idx(nx))+'</div>'
+   :'<div class="sec"><span class="lbl r">Hai finito. Benvenuto in Germania.</span></div>')+
+ adHTML('sim')+
+ '<div class="sec"><span class="lbl">02 · Tutta la tua lista</span><span class="lbl">'+m.length+' passaggi</span></div>'+
+ m.filter(s=>s!==nx).map(s=>card(s,nx,idx(s))).join('')+
+ '<details class="hid" data-track="hidden"><summary>'+hiddenSteps().length+' passaggi nascosti perché non ti riguardano</summary>'+hiddenSteps().map(s=>'<p>'+s.t+'<br><span class="chip">'+whyHidden(s)+'</span></p>').join('')+'</details>'+
+  '<button class="lnk" id="redo" type="button">Cambia profilo</button>'+legal}
+
+function vStep(){const a=A(),s=byId(a.open),src=srcOf(s),L=locked(s),D=a.done[s.id],m=mine(),u=unlocks(s);
+ const depBtn=(id,ok)=>'<button class="dep" type="button" data-s="'+id+'"><span class="m '+(ok?'y':'n')+'" aria-hidden="true">'+(ok?'✓':'✗')+'</span><span>'+SHORT[id]+'<span class="sr">'+(ok?' (fatto)':' (da fare)')+'</span></span></button>';
+ return '<button class="lnk" id="bk" type="button">‹ La mia lista</button>'+
+ '<p class="lbl" style="margin-top:6px">Passaggio '+pad(m.indexOf(s)+1)+' / '+pad(m.length)+'</p>'+
+ '<h2 class="dt" id="sh1" tabindex="-1">'+s.t+'</h2>'+
+ '<div class="chips" style="margin:0 0 14px">'+(D?'<span class="chip ok">fatto</span>':L?'<span class="chip lk">bloccato</span>':'<span class="chip due">da fare</span>')+'</div>'+
+ '<div class="box"><span class="lbl">Che cosa fare</span><p>'+s.d.replace('{office}',city().office)+'</p></div>'+
+ '<div class="box"><span class="lbl">Scadenza</span><p><b>Entro '+il(due(s))+'</b> '+(s.due?'('+s.due+' giorni dall\'arrivo)':'(prima di arrivare)')+'</p></div>'+
+ (tipFor(s.id)?adHTML(tipFor(s.id)):'')+
+ '<div class="deps"><div><span class="lbl">Dipende da</span>'+(s.needs.length?s.needs.map(n=>depBtn(n,a.done[n])).join(''):'<p style="font-size:14px;padding-top:8px">Niente: puoi farlo subito.</p>')+'</div>'+
+   '<div><span class="lbl">Sblocca</span>'+(u.length?u.map(x=>depBtn(x.id,a.done[x.id])).join(''):'<p style="font-size:14px;padding-top:8px">Nessun altro passaggio.</p>')+'</div></div>'+
+ (L&&!D?'<p class="callout">Bloccato: prima '+s.needs.filter(n=>!a.done[n]).map(n=>SHORT[n]).join(', ')+'.</p>':'')+
+ '<details class="why" data-track="why"><summary>Perché vedi questo passaggio</summary><div>Vale per: '+(s.for==='swb'?'tutti':s.for==='sb'?'chi studia':'chi lavora')+(s.long?', se resti più di 12 mesi':'')+'. Tu: '+PROF[a.p.who].toLowerCase()+(s.long?', resti più di 12 mesi':'')+'.</div></details>'+
+ '<div class="box src"><span class="lbl">Fonte ufficiale</span><p>'+esc(src.label)+'</p>'+(src.url?'<a href="'+esc(src.url)+'" data-src="'+s.id+'" target="_blank" rel="noopener">'+esc(src.url.replace(/^https:\/\//,''))+' ↗</a>':'<p class="lbl" style="margin-top:4px">Nessun link unico: verifica con l\'ente indicato</p>')+'</div>'+
+ '<button class="btn w go" id="tick" type="button" '+(L&&!D?'disabled':'')+'>'+(D?'Segna come da fare':L?'Bloccato: completa prima i passaggi sopra':'Fatto')+'</button>'+legal}
+
+function vBot(){const t=load('bot','');
+ return '<div class="abrand"><b style="opacity:.5">Chatbot</b><span class="lbl">Confronto</span></div>'+
+ '<p class="lbl r">Risposta di un chatbot · testo incollato dal moderatore</p>'+
+ '<p class="prompt">«I am an Italian student moving to Munich, what bureaucracy do I need to do?»</p>'+
+ (t.trim()?'<div class="bot" id="botv" tabindex="-1">'+esc(t)+'</div>':'<div class="bot empty" id="botv" tabindex="-1">Nessuna risposta incollata. Il moderatore deve incollare la risposta reale di ChatGPT nel pannello (A2).</div>')}
+
+/* ---------- ads (A3). Invented advertisers only: no real brands, logos or URLs ---------- */
+const ADS={
+ banner:{type:'banner',adv:'Trasloco Demo',ini:'TD',txt:'Scatoloni e furgone per il tuo trasloco in Germania.'},
+ bank:{type:'banca',step:'bank',adv:'Banca Esempio',ini:'BE',txt:'Conto corrente online in italiano, apertura dal telefono.'},
+ kv:{type:'assicurazione',step:'kv',adv:'Cassa Salute Demo',ini:'CS',txt:'Assicurazione sanitaria per chi arriva: preventivo in 2 minuti.'},
+ anm:{type:'Anmeldung',step:'anm',adv:'Traduci Facile Demo',ini:'TF',txt:'Ti accompagniamo all\'appuntamento dell\'Anmeldung, con interprete.'},
+ sim:{type:'SIM',adv:'SIM Prova',ini:'SP',txt:'SIM tedesca con numero attivo subito e offerta dati.'}};
+const adsOn=()=>!!S.a3.ads;
+function adHTML(id){const a=ADS[id];if(!a||!adsOn()||S.a3.hid.includes(id))return '';
+ if(id==='banner')return '<aside class="ad ban" data-ad="banner" aria-label="Pubblicità"><span class="tag">Pubblicità</span><button class="adv" type="button" data-adc="banner"><span class="logo" aria-hidden="true">'+a.ini+'</span><span><b>'+a.adv+'</b><span>'+a.txt+'</span></span></button><button class="hide close" type="button" data-adx="banner" aria-label="Chiudi la pubblicità">×</button></aside>';
+ return '<aside class="ad" data-ad="'+id+'" aria-label="Pubblicità"><div class="adh"><span class="tag">Sponsorizzato</span><button class="hide" type="button" data-adx="'+id+'">Nascondi</button></div><button class="adv" type="button" data-adc="'+id+'"><span class="logo" aria-hidden="true">'+a.ini+'</span><span><b>'+a.adv+'</b><span>'+a.txt+'</span></span></button></aside>'}
+const tipFor=sid=>Object.keys(ADS).find(k=>ADS[k].step===sid);
+const bump=(o,k)=>{o[k]=(o[k]||0)+1};
+function adSheet(id){const a=ADS[id];
+ $('#sh').innerHTML='<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><p class="lbl">Pubblicità · '+esc(a.adv)+'</p><h2 id="shT" tabindex="-1">Annuncio di prova</h2><p>Questo è un prototipo: l\'inserzionista «'+esc(a.adv)+'» non esiste e l\'annuncio non porta da nessuna parte.</p><button class="btn w" id="shX" type="button">Chiudi</button></div></div>';
+ $('#shT').focus()}
+function closeSheet(){const r=$('#sh').dataset.ret;$('#sh').innerHTML='';const f=r&&$('[data-adc="'+r+'"]');if(f)f.focus()}
+function adClick(b){
+ if(b.dataset.adc){if(S.a3.cur)bump(S.a3.log.clk,b.dataset.adc);$('#sh').dataset.ret=b.dataset.adc;saveS();renderPanel();adSheet(b.dataset.adc);return true}
+ if(b.dataset.adx){if(S.a3.cur)bump(S.a3.log.cls,b.dataset.adx);S.a3.hid.push(b.dataset.adx);draw(false);return true}
+ return false}
+$('#sh').addEventListener('click',e=>{if(e.target.closest('#shX'))closeSheet()});
+$('#sh').addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();if(e.key==='Escape')closeSheet()}});
+$('#adBan').addEventListener('click',e=>{const b=e.target.closest('button');if(b)adClick(b)});
+
+/* ---------- draw ---------- */
+const SCRN={q:'onboarding',list:'checklist',step:'dettaglio passaggio',bot:'risposta chatbot'};
+function draw(nav,focusSel){const a=A();
+ if(a.scr!=='q'&&a.scr!=='bot'&&!a.p.who)a.scr='q';
+ if(a.scr==='step'&&!byId(a.open))a.scr='list';
+ const v=$('#v');
+ v.innerHTML=a.scr==='q'?vQ():a.scr==='step'?vStep():a.scr==='bot'?vBot():vList();
+ if(nav){v.scrollTop=0;const h=$('#qh,#lh,#sh1,#botv',v);if(h&&a.scr!=='q')h.focus({preventScroll:true})}
+ if(focusSel){const f=$(focusSel,v);if(f)f.focus()}
+ $('#adBan').innerHTML=(a.scr==='list'||a.scr==='step')?adHTML('banner'):'';
+ if(nav&&S.a3.cur)$$('[data-ad]',$('.phone')).forEach(e=>bump(S.a3.log.imp,e.dataset.ad));
+ $('#capScr').textContent=SCRN[a.scr]||'';
+ saveS();renderPanel();}
+function go(scr,extra){const a=A();Object.assign(a,extra||{});a.scr=scr;draw(true)}
+
+/* ---------- app events ---------- */
+$('#v').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const a=A();if(adClick(b))return;
+ if(b.dataset.o){a.p[Q[a.qi].k]=b.dataset.o;draw(false,'[data-o="'+b.dataset.o+'"]')}
+ else if(b.id==='qn'){if(a.qi<Q.length-1){a.qi++;draw(true,'#qh')}else{if(S.setupS==null)S.setupS=Math.round((Date.now()-S.t0)/1000);if(!S.tList)S.tList=Date.now();go('list')}}
+ else if(b.id==='qb'){a.qi--;draw(true,'#qh')}
+ else if(b.dataset.s){go('step',{open:b.dataset.s})}
+ else if(b.id==='bk'){go('list')}
+ else if(b.id==='tick'){a.done[a.open]=!a.done[a.open];go('list')}
+ else if(b.dataset.src){S.ev.src++;if(!S.ev.srcIds.includes(b.dataset.src))S.ev.srcIds.push(b.dataset.src);a3src(b.dataset.src);saveS();renderPanel()}
+ else if(b.id==='redo'){go('q',{qi:0})}
+});
+$('#v').addEventListener('change',e=>{if(e.target.id==='arr'){A().p.arr=e.target.value||today();draw(false,'#arr')}});
+$('#v').addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.open){if(d.dataset.track==='why')S.ev.why++;if(d.dataset.track==='hidden')S.ev.hidden++;saveS();renderPanel()}},true);
+/* ---------- moderator: generic ---------- */
+const yn=v=>v?'sì':'no';
+const median=a=>{if(!a.length)return null;const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const pct=(x,n)=>n?Math.round(x/n*100):0;
+const kpi=(label,val,sub,state)=>'<div class="kpi"><p class="lbl">'+label+'</p><p class="v">'+val+'</p><p class="s">'+sub+'</p>'+(state?'<span class="verdict '+state[0]+'">'+state[1]+'</span>':'')+'</div>';
+const verdict=(n,min,ok)=>n<min?['','servono più tester ('+n+'/'+min+')']:ok?['pass','criterio raggiunto']:['fail','criterio non raggiunto'];
+const top=(arr)=>{const c={};arr.filter(Boolean).forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+const topStr=arr=>{const t=top(arr);return t.length?t.map(([k,v])=>'<b>'+esc(k)+'</b> '+v).join(' · '):'—'};
+
+const COLS={
+ a1:[['Tester',r=>r.id],['Data',r=>r.date],['Scheda',r=>r.preset||'onboarding'],['Profilo',r=>r.prof],['Atteso',r=>r.expNext],['Risposta',r=>r.ansNext],['Dipende atteso',r=>r.expDep],['Dipende risposta',r=>r.ansDep],['Corretto',r=>yn(r.correct)],['Tempo (s)',r=>r.secs??''],['Aiutato',r=>yn(r.helped)],['Successo',r=>yn(r.success)],['Note',r=>r.note]],
+ a2:[['Tester',r=>r.id],['Data',r=>r.date],['Ordine',r=>r.order],['Preferenza',r=>r.pref],['Fiducia Odisseus',r=>r.tO??''],['Fiducia ChatGPT',r=>r.tC??''],['Cosa ha creato fiducia',r=>r.drv.join(', ')],['Altro',r=>r.drvTxt],['Fonti aperte',r=>r.src],['Perché aperto',r=>r.why],['Nascosti aperti',r=>r.hidden],['Chatbot mostrato',r=>yn(r.bot)],['Note',r=>r.note]],
+ a3:[['Tester',r=>r.id],['Data',r=>r.date],['Ordine',r=>r.order],['Scheda',r=>r.preset],['Con pubblicità: tempo (s)',r=>r.ads.secs??''],['Con pubblicità: fonte giusta',r=>yn(r.ads.correct)],['Con pubblicità: prima fonte',r=>r.ads.first],['Senza: tempo (s)',r=>r.no.secs??''],['Senza: fonte giusta',r=>yn(r.no.correct)],['Senza: prima fonte',r=>r.no.first],['Fiducia con',r=>r.tAds??''],['Fiducia senza',r=>r.tNo??''],['Userebbe gratis con pubblicità',r=>r.use],['Perché',r=>r.why],['Pubblicità fastidiose',r=>r.both.join(', ')],['Clic pubblicità',r=>r.clicks],['Clic per annuncio',r=>r.clickBy],['Chiusure',r=>r.closes],['Chiusure per annuncio',r=>r.closeBy],['Impressioni',r=>r.imps],['Note',r=>r.note]]
+};
+const SHOWN={a1:[0,2,4,5,6,7,9,10,11],a2:[0,2,3,4,5,6,8,9,10],a3:[0,2,4,5,7,8,10,11,12,15]};
+function renderTable(k){const c=COLS[k],sh=SHOWN[k];
+ $('#'+k+'tab').innerHTML='<thead><tr>'+sh.map(i=>'<th scope="col">'+c[i][0]+'</th>').join('')+'</tr></thead><tbody>'+
+ (R[k].length?R[k].map(r=>'<tr>'+sh.map(i=>{const v=c[i][1](r);return '<td'+(typeof v==='number'?' class="n"':'')+'>'+esc(v===''?'—':v)+'</td>'}).join('')+'</tr>').join(''):'<tr><td class="empty" colspan="'+sh.length+'">Nessun risultato salvato. La tabella si riempie solo con test reali.</td></tr>')+'</tbody>'}
+function tsv(k){return [COLS[k].map(c=>c[0]).join('\t')].concat(R[k].map(r=>COLS[k].map(c=>String(c[1](r)??'').replace(/[\t\n\r]+/g,' ')).join('\t'))).join('\n')}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy],[data-clear]');if(!b)return;
+ if(b.dataset.copy){const k=b.dataset.copy;const ok=await copyText(tsv(k));$('#'+k+'rmsg').textContent=ok?'Copiato ('+R[k].length+' righe): incollalo nel foglio del team.':'Copia non riuscita in questo browser.'}
+ else{const k=b.dataset.clear;
+  if(b.dataset.armed){R[k]=[];saveRows();delete b.dataset.armed;b.classList.remove('danger');b.textContent='Svuota '+k.toUpperCase();$('#'+k+'rmsg').textContent='Risultati '+k.toUpperCase()+' cancellati.';renderPanel()}
+  else{b.dataset.armed=1;b.classList.add('danger');b.textContent='Conferma: cancella '+R[k].length+' righe';$('#'+k+'rmsg').textContent='Clicca di nuovo entro 5 secondi per confermare.';
+   setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.classList.remove('danger');b.textContent='Svuota '+k.toUpperCase();$('#'+k+'rmsg').textContent=''}},5000)}}});
+const upsert=(k,row)=>{const i=R[k].findIndex(r=>r.id===row.id);if(i>=0)R[k][i]=row;else R[k].push(row);saveRows();return i>=0};
+const profStr=()=>A().p.who?PROF[A().p.who]+', '+city().n+(A().p.long==='y'?', >12 mesi':', <12 mesi'):'onboarding non completato';
+const stamp=()=>{const d=new Date();return iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const radio=(f,n)=>{const x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:''};
+
+/* ---------- tabs ---------- */
+const tabs=$$('.tab');
+function selTab(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus();store('tab',t.id)}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selTab(t));t.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%3;if(e.key==='ArrowLeft')j=(i+2)%3;if(e.key==='Home')j=0;if(e.key==='End')j=2;if(j!=null){e.preventDefault();selTab(tabs[j],true)}})});
+const savedTab=$('#'+load('tab','tab-a1'));if(savedTab)selTab(savedTab);
+$('#modTog').addEventListener('click',()=>{const o=$('#modBody').classList.toggle('open');$('#modTog').setAttribute('aria-expanded',o);$('#modTogI').textContent=o?'−':'+'});
+
+/* ---------- A1 ---------- */
+$('#presets').innerHTML=PRESETS.map(p=>'<button type="button" data-p="'+p.id+'" aria-pressed="false"><b>'+p.id+'</b>'+p.name+'</button>').join('');
+let pSel=null;
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pSel=PRESETS.find(p=>p.id===b.dataset.p);
+ $$('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#pcard').innerHTML='<span class="x tl red"></span><span class="x br"></span><p class="lbl">Scheda profilo '+pSel.id+'</p><p>'+pSel.txt+'</p><p class="task">Compito: qual è il prossimo passaggio da fare? Da quale passaggio dipende?</p>';
+ $('#pload').disabled=false});
+$('#pload').addEventListener('click',()=>{if(!pSel)return;const a=A();
+ a.p={who:pSel.p.who,city:pSel.p.city,arr:addDays(pSel.p.arrD),long:pSel.p.long};a.done={};pSel.done.forEach(d=>a.done[d]=true);a.qi=0;
+ S.preset=pSel.id;if(!S.tList)S.tList=Date.now();S.a1.exp=null;
+ $('#a1msg').textContent='Scheda '+pSel.id+' caricata nell\'app. Avvia il cronometro quando il tester inizia.';go('list')});
+const stepOpts=(extra)=>extra.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+STEPS.map(s=>'<option value="'+s.id+'">'+SHORT[s.id]+'</option>').join('');
+$('#a1next').innerHTML=stepOpts([['','—'],['nonsa','Non sa']]);
+$('#a1dep').innerHTML=stepOpts([['','—'],['none','Nessuno (si può fare subito)'],['nonsa','Non sa']]);
+const a1secs=()=>S.a1.start?r1(((S.a1.stop||Date.now())-S.a1.start)/1000):null;
+const expTxt=x=>x?'<b>'+SHORT[x.id]+'</b> · dipende da: <b>'+(x.needs.length?x.needs.map(n=>SHORT[n]).join(' o '):'nessuno')+'</b>':'nessun passaggio aperto (profilo non impostato o lista finita)';
+$('#tStart').addEventListener('click',()=>{S.a1.exp=expected();S.a1.start=Date.now();S.a1.stop=null;saveS();renderA1()});
+$('#tStop').addEventListener('click',()=>{if(S.a1.start&&!S.a1.stop){S.a1.stop=Date.now();saveS();renderA1()}});
+$('#tReset').addEventListener('click',()=>{S.a1={start:null,stop:null,exp:null};saveS();renderA1()});
+function a1score(f){const x=S.a1.exp||expected(),nx=f.next.value,dp=f.dep.value,secs=a1secs(),helped=f.helped.checked;
+ if(!x)return null;
+ const nOK=nx===x.id,dOK=x.needs.length?x.needs.includes(dp):dp==='none',fast=secs!=null&&secs<=120;
+ return {x,nOK,dOK,correct:nOK&&dOK,fast,secs,helped,success:nOK&&dOK&&fast&&!helped}}
+function renderA1(){const run=S.a1.start&&!S.a1.stop,s=a1secs()||0;
+ $('#tm').textContent=mmss(s);$('#tm').classList.toggle('over',s>120);
+ $('#tbar').style.width=Math.min(100,s/120*100)+'%';$('#tbar').classList.toggle('over',s>120);
+ $('#tStart').disabled=!!run;$('#tStop').disabled=!run;$('#tStart').textContent=S.a1.start?'Riavvia':'Avvia';
+ const x=S.a1.exp||expected();
+ $('#exp').innerHTML='<span class="lbl">Risposta attesa secondo la logica dell\'app'+(S.a1.exp?' (fissata all\'avvio)':' (in diretta)')+'</span><br>'+expTxt(x);
+ const sc=a1score($('#f-a1'));
+ $('#a1score').innerHTML=!sc?'<span class="lbl">Punteggio</span><br>—':'<span class="lbl">Punteggio automatico</span><br>Passaggio: <b>'+(sc.nOK?'giusto':'sbagliato')+'</b> · dipende da: <b>'+(sc.dOK?'giusto':'sbagliato')+'</b> · tempo: <b>'+(sc.secs==null?'non misurato':mmss(sc.secs)+(sc.fast?' (< 2:00)':' (oltre 2:00)'))+'</b>'+(sc.helped?' · <b>aiutato</b>':'')+' → <b>'+(sc.success?'SUCCESSO':'non conta come successo')+'</b>'}
+$('#f-a1').addEventListener('input',renderA1);
+$('#f-a1').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(S.a1.start&&!S.a1.stop)S.a1.stop=Date.now();
+ const sc=a1score(f);if(!sc){$('#a1msg').textContent='Imposta prima un profilo nell\'app (scheda o onboarding).';return}
+ if(!f.next.value){$('#a1msg').textContent='Scegli il passaggio indicato dal tester (o «Non sa»).';return}
+ const opt=(sel)=>sel.options[sel.selectedIndex].text;
+ const upd=upsert('a1',{id:'T'+S.id,date:stamp(),preset:S.preset||'',prof:profStr(),expNext:SHORT[sc.x.id],ansNext:opt(f.next),expDep:sc.x.needs.length?sc.x.needs.map(n=>SHORT[n]).join(' o '):'nessuno',ansDep:f.dep.value?opt(f.dep):'—',correct:sc.correct,secs:sc.secs,helped:sc.helped,success:sc.success,note:f.note.value.trim()});
+ $('#a1msg').textContent=(upd?'Aggiornato':'Salvato')+': T'+S.id+' in A1.';saveS();renderPanel()});
+function sumA1(){const r=R.a1,n=r.length,ok=r.filter(x=>x.success).length,times=r.map(x=>x.secs).filter(x=>x!=null);
+ const med=median(times),wrong=r.filter(x=>!x.correct).map(x=>x.ansNext+' (atteso '+x.expNext+')');
+ $('#a1sum').innerHTML='<div class="sum">'+
+  kpi('Successi',ok+'<small>/ '+n+'</small>',pct(ok,n)+'% · obiettivo ≥ 4 su 5 (80%)',verdict(n,5,n&&ok/n>=.8))+
+  kpi('Tempo mediano',med==null?'—':mmss(med),'limite 2:00 per tester')+
+  kpi('Aiutati',r.filter(x=>x.helped).length+'<small>/ '+n+'</small>','non contano come successo')+'</div>'+
+  '<p class="extra">Passaggio giusto: <b>'+r.filter(x=>x.ansNext===x.expNext).length+'/'+n+'</b> · entro 2:00: <b>'+r.filter(x=>x.secs!=null&&x.secs<=120).length+'/'+n+'</b><br>Errori più comuni: '+topStr(wrong)+'</p>'}
+
+/* ---------- A2 ---------- */
+$$('.pills').forEach(p=>{const m=p.innerHTML.match(/\$\{PILLS:(\w+)\}/);if(m)p.innerHTML=[1,2,3,4,5].map(i=>'<label><input type="radio" name="'+m[1]+'" value="'+i+'"><span>'+i+'</span></label>').join('')});
+$('#botText').value=load('bot','');
+$('#botText').addEventListener('input',e=>{store('bot',e.target.value);if(A().scr==='bot')draw(false)});
+$('#showBot').addEventListener('click',()=>{S.ev.bot=1;const a=A();if(a.scr!=='bot')a.botPrev={scr:a.scr,open:a.open};go('bot')});
+$('#showApp').addEventListener('click',()=>{const p=A().botPrev||{scr:'list'};go(p.scr==='bot'?'list':p.scr,{open:p.open})});
+const a2chatFirst=()=>{const even=R.a2.filter(r=>r.id!=='T'+S.id).length%2===0;return S.a2.swap?!even:even};
+$('#a2swap').addEventListener('click',()=>{S.a2.swap=S.a2.swap?0:1;saveS();renderPanel()});
+const a2order=()=>a2chatFirst()?'Prima ChatGPT, poi Odisseus':'Prima Odisseus, poi ChatGPT';
+$('#f-a2').addEventListener('submit',e=>{e.preventDefault();const f=e.target,pref=radio(f,'pref');
+ if(!pref){$('#a2msg').textContent='Indica la preferenza del tester.';return}
+ const upd=upsert('a2',{id:'T'+S.id,date:stamp(),order:a2order(),pref,tO:radio(f,'tO')?+radio(f,'tO'):null,tC:radio(f,'tC')?+radio(f,'tC'):null,drv:$$('input[name=drv]:checked',f).map(x=>x.value),drvTxt:f.drvTxt.value.trim(),src:S.ev.src,why:S.ev.why,hidden:S.ev.hidden,bot:S.ev.bot,note:f.note.value.trim()});
+ $('#a2msg').textContent=(upd?'Aggiornato':'Salvato')+': T'+S.id+' in A2.';renderPanel()});
+function sumA2(){const r=R.a2,n=r.length,po=r.filter(x=>x.pref==='Odisseus').length;
+ const avg=k=>{const v=r.map(x=>x[k]).filter(x=>x!=null);return v.length?r1(v.reduce((a,b)=>a+b,0)/v.length):null};
+ const aO=avg('tO'),aC=avg('tC');
+ $('#a2sum').innerHTML='<div class="sum">'+
+  kpi('Preferiscono Odisseus',po+'<small>/ '+n+'</small>',pct(po,n)+'% · obiettivo ≥ 70%',verdict(n,5,n&&po/n>=.7))+
+  kpi('Fiducia media Odisseus',aO==null?'—':aO.toFixed(1)+'<small>/ 5</small>','obiettivo ≥ 4,0',verdict(n,5,aO!=null&&aO>=4))+
+  kpi('Fiducia media ChatGPT',aC==null?'—':aC.toFixed(1)+'<small>/ 5</small>','confronto')+'</div>'+
+  '<p class="extra">Hanno aperto una fonte ufficiale: <b>'+r.filter(x=>x.src>0).length+'/'+n+'</b> · «perché lo vedi»: <b>'+r.filter(x=>x.why>0).length+'/'+n+'</b> · passaggi nascosti: <b>'+r.filter(x=>x.hidden>0).length+'/'+n+'</b><br>Cosa ha creato fiducia: '+topStr(r.flatMap(x=>x.drv))+'</p>'}
+
+/* ---------- A3: free app with ads, within-subject ---------- */
+const RL={ads:'con pubblicità',no:'senza pubblicità'};
+const presetNext=P=>{const done={};P.done.forEach(d=>done[d]=1);return STEPS.find(s=>s.for.includes(P.p.who)&&(!s.long||P.p.long==='y')&&!done[s.id]&&s.needs.every(n=>done[n]))};
+const A3P=PRESETS.filter(P=>{const n=presetNext(P);return n&&n.src[1]});
+$('#a3preset').innerHTML=A3P.map(P=>'<option value="'+P.id+'">'+P.id+' · '+P.name+' (prossimo: '+SHORT[presetNext(P).id]+')</option>').join('');
+const a3seq=()=>S.a3.order==='A'?['ads','no']:['no','ads'];
+const a3secs=k=>{const r=S.a3.r[k];return r.start?r1(((r.stop||Date.now())-r.start)/1000):null};
+function a3assign(){const x=S.a3;if(x.order)return;const k=R.a3.filter(r=>r.id!=='T'+S.id).length;x.order=k%2?'B':'A';if(!x.preset)x.preset=A3P[0].id}
+function roundHTML(k){return '<div class="blk" id="r-'+k+'"><h3><i id="r-'+k+'-n">02</i><span id="r-'+k+'-t"></span></h3>'+
+ '<div class="timer"><span class="tm" id="'+k+'-tm" role="timer">0:00</span><span class="of">si ferma da solo quando il tester apre la fonte giusta</span></div>'+
+ '<div class="row"><button class="btn gh sm" type="button" data-prep="'+k+'">Prepara l\'app</button><button class="btn sm" type="button" data-start="'+k+'">Inizia round</button><button class="btn gh sm" type="button" data-stop="'+k+'">Ferma</button><button class="btn gh sm" type="button" data-rst="'+k+'">Azzera</button></div>'+
+ '<div class="exp" id="'+k+'-st" aria-live="polite"></div></div>'}
+$('#a3rounds').innerHTML=roundHTML('ads')+roundHTML('no');
+function a3prep(k){const x=S.a3,P=PRESETS.find(p=>p.id===x.preset),a=A();
+ a.p={who:P.p.who,city:P.p.city,arr:addDays(P.p.arrD),long:P.p.long};a.done={};P.done.forEach(d=>a.done[d]=true);a.qi=0;
+ x.ads=k==='ads';x.hid=[];x.prepared=k;x.r[k].exp=(nextStep()||{}).id||'';
+ $('#sh').innerHTML='';go('list')}
+function a3stop(k,how){const x=S.a3,r=x.r[k];if(!r.start||r.stop)return;r.stop=Date.now();r.how=how;x.cur=null;
+ const sq=a3seq();if(k===sq[0]&&!x.r[sq[1]].start){a3prep(sq[1]);$('#a3msg').textContent='Round 1 finito. App pronta per il round 2 ('+RL[sq[1]]+'), stessa scheda.'}
+ saveS();renderPanel()}
+function a3src(id){const x=S.a3,k=x.cur;if(!k)return;const r=x.r[k];if(!r.first)r.first=id;
+ if(id===r.exp){r.correct=true;a3stop(k,'auto')}else if(!r.wrong.includes(id))r.wrong.push(id)}
+function renderA3T(k){const s=a3secs(k)||0,r=S.a3.r[k],run=r.start&&!r.stop;$('#'+k+'-tm').textContent=mmss(s);
+ $('[data-start="'+k+'"]').disabled=!!run;$('[data-stop="'+k+'"]').disabled=!run;$('[data-start="'+k+'"]').textContent=r.start?'Riavvia round':'Inizia round'}
+function renderA3(){a3assign();const x=S.a3,sq=a3seq();
+ $('#a3order').textContent='T'+S.id+' · Ordine '+x.order+': 1) '+RL[sq[0]]+' → 2) '+RL[sq[1]];
+ if(document.activeElement!==$('#a3preset'))$('#a3preset').value=x.preset;
+ $('#a3adsState').textContent=x.ads?'ON':'OFF';
+ sq.forEach((k,i)=>{const r=x.r[k];$('#r-'+k).style.order=i+1;$('#r-'+k+'-n').textContent=pad(i+2);$('#r-'+k+'-t').textContent='Round '+(i+1)+' · '+RL[k];
+  renderA3T(k);
+  $('#'+k+'-st').innerHTML='<span class="lbl">Stato</span><br>'+(x.prepared===k?'App pronta per questo round. ':'')+
+   'Prossimo passaggio atteso: <b>'+(r.exp?SHORT[r.exp]:'— (prepara l\'app)')+'</b><br>Prima fonte aperta: <b>'+(r.first?SHORT[r.first]:'—')+'</b>'+(r.wrong.length?' · fonti sbagliate: '+r.wrong.map(w=>SHORT[w]).join(', '):'')+
+   '<br>Fonte giusta aperta: <b>'+(r.start?yn(r.correct):'—')+'</b>'+(r.stop?' · fermato '+(r.how==='auto'?'in automatico':'a mano')+' a '+mmss(a3secs(k)):'')});
+ const L=x.log,list=o=>Object.keys(o).length?Object.entries(o).map(([k,v])=>ADS[k].adv+' '+v).join(' · '):'—';
+ $('#a3auto').innerHTML='<dt>Impressioni</dt><dd>'+list(L.imp)+'</dd><dt>Clic sulle pubblicità</dt><dd>'+list(L.clk)+'</dd><dt>Pubblicità chiuse / nascoste</dt><dd>'+list(L.cls)+'</dd>'}
+$('#pane-a3').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=S.a3;
+ if(b.dataset.prep){a3prep(b.dataset.prep);$('#a3msg').textContent='App pronta: '+RL[b.dataset.prep]+'.'}
+ else if(b.dataset.start){const k=b.dataset.start,o=k==='ads'?'no':'ads';if(x.cur===o)a3stop(o,'manuale');
+  if(x.prepared!==k||x.r[k].start)a3prep(k);Object.assign(x.r[k],{start:Date.now(),stop:null,correct:false,first:'',wrong:[],how:''});x.cur=k;$$('[data-ad]',$('.phone')).forEach(e=>bump(x.log.imp,e.dataset.ad));saveS();renderPanel()}
+ else if(b.dataset.stop){a3stop(b.dataset.stop,'manuale')}
+ else if(b.dataset.rst){const k=b.dataset.rst;x.r[k]={exp:x.r[k].exp,start:null,stop:null,correct:false,first:'',wrong:[],how:''};if(x.cur===k)x.cur=null;saveS();renderPanel()}
+ else if(b.id==='a3swap'){if(x.r.ads.start||x.r.no.start){$('#a3msg').textContent='Un round è già iniziato: azzera i round prima di invertire.';return}x.order=x.order==='A'?'B':'A';saveS();renderPanel()}});
+$('#a3preset').addEventListener('change',e=>{S.a3.preset=e.target.value;S.a3.prepared=null;saveS();renderPanel()});
+$('#f-a3').addEventListener('submit',e=>{e.preventDefault();const f=e.target,x=S.a3;
+ ['ads','no'].forEach(k=>{if(x.cur===k)a3stop(k,'manuale')});
+ const use=radio(f,'use');if(!use){$('#a3msg').textContent='Indica se userebbe la versione gratuita con pubblicità.';return}
+ const pack=k=>({secs:a3secs(k),correct:x.r[k].correct,first:x.r[k].first?SHORT[x.r[k].first]:'',exp:x.r[k].exp?SHORT[x.r[k].exp]:''});
+ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),fmtO=o=>Object.entries(o).map(([k,v])=>ADS[k].adv+' '+v).join(', ');
+ const upd=upsert('a3',{v:'ads',id:'T'+S.id,date:stamp(),order:x.order,preset:x.preset,ads:pack('ads'),no:pack('no'),
+  tAds:radio(f,'tAds')?+radio(f,'tAds'):null,tNo:radio(f,'tNo')?+radio(f,'tNo'):null,use,why:f.why.value.trim(),both:$$('input[name=both]:checked',f).map(i=>i.value),
+  clicks:sum(x.log.clk),clickBy:fmtO(x.log.clk),closes:sum(x.log.cls),closeBy:fmtO(x.log.cls),imps:sum(x.log.imp),note:f.note.value.trim()});
+ const miss=['ads','no'].filter(k=>!x.r[k].start).map(k=>RL[k]);
+ $('#a3msg').textContent=(upd?'Aggiornato':'Salvato')+': T'+S.id+' in A3.'+(miss.length?' Round non cronometrato: '+miss.join(', ')+'.':'');renderPanel()});
+function sumA3(){const r=R.a3,n=r.length,si=r.filter(x=>x.use==='Sì').length,fo=r.filter(x=>x.use==='Forse').length;
+ const avg=k=>{const v=r.map(x=>x[k]).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+ const tA=avg('tAds'),tN=avg('tNo'),drop=tA!=null&&tN!=null?tN-tA:null;
+ const mA=median(r.map(x=>x.ads.secs).filter(v=>v!=null)),mN=median(r.map(x=>x.no.secs).filter(v=>v!=null)),diff=mA!=null&&mN?(mA-mN)/mN*100:null;
+ const f1=v=>v==null?'—':v.toFixed(1).replace('.',',');
+ $('#a3sum').innerHTML='<div class="sum">'+
+  kpi('Userebbero la versione con pubblicità',si+'<small>/ '+n+'</small>',pct(si,n)+'% «Sì» · obiettivo ≥ 70% · «Forse» '+fo+' ('+pct(fo,n)+'%)',verdict(n,5,n&&si/n>=.7))+
+  kpi('Calo di fiducia con pubblicità',drop==null?'—':f1(drop),'con '+f1(tA)+' · senza '+f1(tN)+' · obiettivo ≤ 0,5',verdict(n,5,drop!=null&&drop<=.5))+
+  kpi('Tempo mediano con vs senza',diff==null?'—':(diff>=0?'+':'')+Math.round(diff)+'%','con '+(mA==null?'—':mmss(mA))+' · senza '+(mN==null?'—':mmss(mN))+' · obiettivo ≤ +20%',verdict(n,5,diff!=null&&diff<=20))+'</div>'+
+  '<p class="extra">Hanno cliccato almeno una pubblicità: <b>'+r.filter(x=>x.clicks>0).length+'/'+n+'</b> · hanno chiuso o nascosto una pubblicità: <b>'+r.filter(x=>x.closes>0).length+'/'+n+'</b><br>'+
+  'Fonte giusta aperta: con pubblicità <b>'+r.filter(x=>x.ads.correct).length+'/'+n+'</b> · senza <b>'+r.filter(x=>x.no.correct).length+'/'+n+'</b><br>'+
+  'Pubblicità fastidiose: '+topStr(r.flatMap(x=>x.both))+'<br>Ordine A / B: <b>'+r.filter(x=>x.order==='A').length+'</b> / <b>'+r.filter(x=>x.order==='B').length+'</b></p>'}
+
+/* ---------- live panel ---------- */
+function renderAuto(){
+ $('#a2auto').innerHTML='<dt>Ordine</dt><dd>'+a2order()+'</dd><dt>Fonti ufficiali aperte</dt><dd>'+S.ev.src+(S.ev.srcIds.length?' ('+S.ev.srcIds.map(x=>SHORT[x]).join(', ')+')':'')+'</dd><dt>«Perché lo vedi» aperto</dt><dd>'+S.ev.why+'</dd><dt>Passaggi nascosti aperti</dt><dd>'+S.ev.hidden+'</dd><dt>Chatbot mostrato</dt><dd>'+yn(S.ev.bot)+'</dd>';
+ $('#a2order').textContent='T'+S.id+': '+a2order()+(S.a2.swap?' (invertito)':'');}
+function renderPanel(){$('#tid').textContent='T'+S.id;renderAuto();renderA1();sumA1();sumA2();renderA3();sumA3();['a1','a2','a3'].forEach(renderTable)}
+
+/* ---------- new tester ---------- */
+$('#newT').addEventListener('click',()=>{const saved=['a1','a2','a3'].filter(k=>R[k].some(r=>r.id==='T'+S.id)).map(k=>k.toUpperCase());
+ seq++;store('seq',seq);S=newSession(seq);
+ $('#sh').innerHTML='';['#f-a1','#f-a2','#f-a3'].forEach(f=>$(f).reset());['#a1msg','#a2msg','#a3msg'].forEach(m=>$(m).textContent='');
+ $('#sessMsg').textContent='Nuovo tester T'+S.id+'. Il precedente era salvato in: '+(saved.length?saved.join(', '):'nessuna modalità')+'.';draw(true)});
+
+setInterval(()=>{const now=new Date();$('#clock').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
+ if(S.a1.start&&!S.a1.stop)renderA1();if(S.a3.cur)renderA3T(S.a3.cur)},500);
+window.addEventListener('pagehide',saveS);
+draw(true);
+})();
+</script>
+</body>
+</html>

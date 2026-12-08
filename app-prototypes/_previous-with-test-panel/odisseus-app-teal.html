@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odisseus · Prototipo app (teal) · Test assunzioni 1–3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0B5D63;--teal-600:#0E7078;--teal-50:#E8F3F3;--teal-100:#CFE6E7;
+  --green:#1F8A57;--green-50:#E6F5EC;--green-100:#C7EAD5;
+  --amber:#8A5A00;--amber-50:#FFF6E0;--amber-100:#F6E2AE;
+  --red:#A8322A;--red-50:#FCEDEB;
+  --ink:#0F1F22;--ink-2:#3C4E52;--muted:#5F7176;--line:#E3EAEB;--bg:#FFFFFF;--bg-2:#F6F9F9;
+  --r:14px;--shadow:0 1px 2px rgba(15,31,34,.05),0 8px 24px rgba(15,31,34,.06);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--teal-50),#fff 420px);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-600)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal-600);outline-offset:2px;border-radius:8px}
+.top{max-width:1320px;margin:0 auto;padding:22px 20px 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:#fff;flex:none}
+.top h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
+.top p{margin:0;color:var(--muted);font-size:14px;font-weight:600}
+.lay{max-width:1320px;margin:0 auto;padding:14px 20px 30px;display:grid;grid-template-columns:420px minmax(0,1fr);gap:28px;align-items:start}
+.stage{position:sticky;top:14px}
+
+/* PHONE */
+.phone{background:var(--ink);border-radius:46px;padding:11px;box-shadow:0 30px 60px -24px rgba(15,31,34,.45)}
+.screen{background:#fff;border-radius:36px;height:820px;max-height:calc(100vh - 60px);min-height:600px;overflow:hidden;overflow:clip;display:flex;flex-direction:column;position:relative}
+.sbar{display:flex;justify-content:space-between;padding:12px 28px 2px;font-size:13px;font-weight:800;color:var(--ink)}
+.view{flex:1;overflow-y:auto;padding:6px 18px 18px;scroll-behavior:smooth}
+.ahead{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.ahead .logo{width:30px;height:30px;border-radius:9px}
+.ahead b{font-weight:800;font-size:17px;letter-spacing:-.01em}
+.ahead .sp{margin-left:auto}
+.lnk{background:none;border:0;color:var(--teal-600);font-weight:700;font-size:14px;min-height:44px;padding:0 6px;cursor:pointer;border-radius:8px}
+.lnk:hover{text-decoration:underline}
+.legal{font-size:11.5px;color:var(--muted);text-align:center;margin:18px 4px 4px}
+
+/* onboarding */
+.dots{display:flex;gap:6px;margin:4px 0 20px}.dots i{height:5px;flex:1;border-radius:3px;background:var(--line)}.dots i.on{background:var(--teal)}
+.q{font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.qs{color:var(--muted);font-size:14px;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:56px;padding:10px 14px;border-radius:var(--r);border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(15,31,34,.04)}
+.opt:hover{border-color:var(--teal-100)}
+.opt[aria-pressed=true]{border-color:var(--teal);background:var(--teal-50);color:var(--teal)}
+.opt .rad{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;margin-left:auto}
+.opt[aria-pressed=true] .rad{border:6px solid var(--teal)}
+.opt small{display:block;color:var(--muted);font-weight:500}
+input[type=date],input[type=text],select,textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:15px}
+textarea{min-height:90px;resize:vertical;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid transparent;background:var(--teal);color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--teal-600)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--teal);border-color:var(--teal-100)}
+.btn.sec:hover{background:var(--teal-50)}
+.btn.warn{background:var(--red);color:#fff}
+.btn.full{width:100%}
+.go{margin-top:20px}
+
+/* list */
+.hero{background:var(--teal);color:#fff;border-radius:18px;padding:16px;margin-bottom:6px;box-shadow:var(--shadow)}
+.hero .pf{font-size:13px;font-weight:600;opacity:.85}
+.hero .big{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.track{height:8px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;background:#7FD6A8;border-radius:99px;transition:width .3s}
+.sec-t{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:18px 2px 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.card.next{border:2px solid var(--teal);background:linear-gradient(180deg,var(--teal-50),#fff 70%)}
+.card.done{background:var(--green-50);border-color:var(--green-100);box-shadow:none}
+.card.lock{background:var(--bg-2);box-shadow:none}
+.ch{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--teal-100);background:#fff;display:grid;place-items:center;cursor:pointer;color:transparent}
+.tick:hover{border-color:var(--teal)}
+.done .tick{background:var(--green);border-color:var(--green);color:#fff}
+.lock .tick{border-style:dashed;border-color:#B9C6C8;cursor:not-allowed;color:var(--muted)}
+.card h3{margin:2px 0 4px;font-size:15.5px;line-height:1.3;font-weight:800}
+.done h3{color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
+.chip.ok{background:var(--green-50);color:var(--green);border-color:var(--green-100)}
+.chip.wait{background:var(--amber-50);color:var(--amber);border-color:var(--amber-100)}
+.chip.nx{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.late{background:var(--red-50);color:var(--red);border-color:#F2C9C4}
+.srcrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border-radius:8px}
+.b-gov{background:var(--teal);color:#fff}.b-inst{background:var(--teal-50);color:var(--teal);border:1px solid var(--teal-100)}.b-self{background:var(--amber-50);color:var(--amber);border:1px solid var(--amber-100)}
+.srcrow .sl{font-weight:700;color:var(--ink-2);flex:1 1 120px}
+.srclink{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;margin:-8px -4px -8px 0;font-weight:800;color:var(--teal-600);text-decoration:none;border-radius:10px}
+.srclink:hover{text-decoration:underline}
+.nolink{color:var(--muted);font-size:12px;font-weight:600}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;border:0;background:transparent;color:var(--teal);font-weight:700;font-size:13.5px;cursor:pointer}
+.tg:hover{background:var(--teal-50)}
+.tg svg{transition:transform .2s}.tg[aria-expanded=true] svg{transform:rotate(180deg)}
+.pane{margin-top:6px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px}
+.pane.why{border-left:4px solid var(--teal);background:var(--teal-50)}
+.pane h4{margin:8px 0 2px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pane h4:first-child{margin-top:0}
+.pane p{margin:0 0 6px}
+.pane ul{margin:2px 0 6px;padding-left:0;list-style:none}
+.pane li{display:flex;gap:6px;align-items:flex-start;margin:2px 0}
+.yes{color:var(--green);font-weight:800}.no{color:var(--amber);font-weight:800}
+.ans{display:inline-block;background:#fff;border:1px solid var(--teal-100);border-radius:6px;padding:0 6px;font-weight:700;color:var(--teal)}
+.hid{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.hid>button{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:0;background:none;cursor:pointer;text-align:left;font-weight:800;font-size:14.5px}
+.hid>button small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
+.hid>button svg{margin-left:auto;flex:none;transition:transform .2s}
+.hid>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.hid .in{padding:0 14px 12px}
+.hstep{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.hstep b{display:block;color:var(--ink-2)}
+.hstep span{color:var(--muted);font-size:13px}
+.note{background:var(--amber-50);border:1px solid var(--amber-100);color:var(--amber);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:12px;padding-top:4px}
+.chathead{display:flex;align-items:center;gap:10px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.chathead .av{width:32px;height:32px;border-radius:50%;background:#E9ECEF;display:grid;place-items:center;font-weight:800;color:#495057;font-size:13px}
+.ub{align-self:flex-end;max-width:85%;background:#EEF0F2;border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:14.5px}
+.bb{font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:#1d2327}
+.cmeta{font-size:12px;color:var(--muted)}
+.cin{margin-top:8px;border:1px solid var(--line);border-radius:22px;padding:12px 16px;color:#9aa5a8;font-size:14px}
+
+/* MODERATOR */
+.mod{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.modtoggle{display:none}
+.mhead{padding:16px 20px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.mhead h2{margin:0;font-size:17px;font-weight:800}
+.sess{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.sess .st{font-weight:700;font-size:14px;color:var(--ink-2);flex:1 1 220px}
+.sess .st b{color:var(--teal)}
+.tabs{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{border:1px solid var(--line);border-bottom:0;background:var(--bg-2);border-radius:12px 12px 0 0;padding:8px 14px;min-height:52px;font-weight:800;font-size:14px;color:var(--ink-2);cursor:pointer;text-align:left;margin-bottom:-1px}
+.tab small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.tab[aria-selected=true]{background:#fff;color:var(--teal);border-color:var(--line);box-shadow:inset 0 3px 0 var(--teal)}
+.tp{padding:18px 20px 22px}
+.blk{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.blk h3{margin:0 0 8px;font-size:15px;font-weight:800}
+.blk h3 small{font-weight:600;color:var(--muted);font-size:12.5px;margin-left:6px}
+.crit{display:flex;gap:8px;align-items:flex-start;background:var(--teal-50);border-radius:12px;padding:10px 12px;color:var(--teal);font-weight:700;font-size:14px;margin-bottom:14px}
+.say{border-left:3px solid var(--teal-100);padding:2px 0 2px 12px;color:var(--ink-2);font-style:italic;margin:6px 0 10px;font-size:14.5px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row+.row{margin-top:8px}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.preset{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.preset:hover{border-color:var(--teal-100)}
+.preset[aria-pressed=true]{border-color:var(--teal);background:var(--teal-50)}
+.preset b{display:block;font-size:14px}
+.preset span{font-size:12.5px;color:var(--muted)}
+.timer{font-size:44px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;color:var(--teal)}
+.timer.over{color:var(--red)}
+.fld{display:block;margin:10px 0}
+.fld>span{display:block;font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:4px}
+fieldset{border:0;padding:0;margin:10px 0}
+legend{font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:4px;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{position:relative}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.pill input:checked+span{border-color:var(--teal);background:var(--teal);color:#fff}
+.pill input:focus-visible+span{outline:3px solid var(--teal-600);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--teal)}
+.live{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.live div{background:var(--bg-2);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--muted);font-weight:700}
+.live b{display:block;font-size:16px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.kpi .l{font-size:12.5px;color:var(--muted);font-weight:700}
+.st-ok{color:var(--green)}.st-no{color:var(--amber)}.st-na{color:var(--muted)}
+.verdict{font-weight:800;font-size:14px;padding:8px 12px;border-radius:10px;margin-bottom:10px}
+.verdict.ok{background:var(--green-50);color:var(--green)}.verdict.no{background:var(--amber-50);color:var(--amber)}.verdict.na{background:var(--bg-2);color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg-2);font-weight:800;white-space:nowrap;color:var(--ink-2)}
+td.empty{color:var(--muted);text-align:center;padding:16px}
+.msg{font-size:13px;color:var(--muted);margin-top:8px;min-height:1.2em}
+.flow{display:flex;gap:6px;margin:6px 0 10px}
+.flow span{flex:1;text-align:center;padding:8px 6px;border-radius:10px;background:var(--bg-2);font-size:12.5px;font-weight:800;color:var(--muted)}
+.flow span.cur{background:var(--teal);color:#fff}.flow span.past{background:var(--green-50);color:var(--green)}
+.phswitch{display:inline-flex;padding:4px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px}
+.phswitch button{border:0;background:transparent;font-weight:800;font-size:14px;min-height:40px;padding:0 14px;border-radius:9px;color:var(--ink-2);cursor:pointer}
+.phswitch button[aria-pressed=true]{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(15,31,34,.12)}
+/* ads (A3): visually distinct from official content */
+.ad{position:relative;display:flex;gap:10px;align-items:center;margin-top:10px;padding:8px 8px 8px 12px;border-radius:12px;background:#F5F2FB;border:1px solid #E3DCF2;color:#3D3550;font-size:13px}
+.ad .adl{position:absolute;top:-8px;left:10px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#6B5E86;border:1px solid #E3DCF2;border-radius:6px;padding:0 6px}
+.ad .adb{flex:1;text-align:left;background:none;border:0;padding:6px 0 2px;min-height:44px;cursor:pointer;color:inherit;font-size:13px;line-height:1.35}
+.ad .adb b{display:block;font-size:13.5px;color:#2E2640}
+.ad .adx{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:#6B5E86;font-weight:700;font-size:12.5px;cursor:pointer;border-radius:10px}
+.ad .adx:hover,.ad .adb:hover b{text-decoration:underline}
+.adbanner{flex:none;margin:0 10px 10px;border-radius:14px;box-shadow:0 -2px 10px rgba(15,31,34,.06)}
+.adbanner.ad{margin-top:4px}
+.scrim{position:absolute;inset:0;background:rgba(15,31,34,.35);display:flex;align-items:flex-end;z-index:5}
+.sheet{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:20px 18px 22px;box-shadow:0 -10px 30px rgba(15,31,34,.2)}
+.sheet h3{margin:0 0 6px;font-size:19px;font-weight:800}
+.sheet p{margin:0 0 12px;font-size:14.5px}
+.rounds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.rnd{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.rnd b{display:block;font-size:14px}
+.rnd.cur{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-50)}
+.rnd.done{background:var(--green-50);border-color:var(--green-100)}
+footer.pg{max-width:1320px;margin:0 auto;padding:0 20px 34px;color:var(--muted);font-size:13px}
+
+@media (max-width:980px){
+  .lay{grid-template-columns:1fr;padding:0 0 24px;gap:0}
+  .top{display:none}
+  .stage{position:static}
+  .phone{padding:0;background:none;border-radius:0;box-shadow:none}
+  .screen{border-radius:0;height:auto;max-height:none;min-height:100svh;overflow:visible}
+  .sbar{display:none}
+  .view{overflow:visible;padding:12px 16px 20px}
+  .adbanner{position:sticky;bottom:10px;z-index:4}
+  .scrim{position:fixed}
+  .mod{border-radius:0;border-left:0;border-right:0;margin-top:8px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding:12px 16px 0}.tab{flex:none}
+  .modtoggle{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0 20px;border:0;background:var(--ink);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+  .modtoggle svg{margin-left:auto;transition:transform .2s}
+  .modtoggle[aria-expanded=true] svg{transform:rotate(180deg)}
+  footer.pg{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4"/></g><circle cx="12" cy="16.8" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></g></symbol>
+</svg>
+
+<header class="top">
+  <span class="logo" aria-hidden="true"><svg width="18" height="18"><use href="#i-check"/></svg></span>
+  <div><h1>Odisseus · prototipo per i test</h1><p>Team Berlin · Modulo 4 · Assunzioni 1, 2 e 3 nella stessa app</p></div>
+</header>
+
+<main class="lay">
+  <section class="stage" aria-label="App Odisseus">
+    <div class="phone"><div class="screen" id="screen">
+      <div class="sbar" aria-hidden="true"><span>9:41</span><span>5G ▮▮▮</span></div>
+      <div class="view" id="v"></div>
+      <div id="adslot"></div>
+      <div id="sh"></div>
+    </div></div>
+  </section>
+
+  <aside class="mod" aria-label="Pannello del moderatore">
+    <button class="modtoggle" id="modtoggle" type="button" aria-expanded="false" aria-controls="modbody">Pannello del moderatore <svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <div id="modbody">
+      <div class="mhead">
+        <h2>Pannello del moderatore</h2>
+        <div class="sess"><span class="st" id="sessst" aria-live="polite"></span><button class="btn" id="newt" type="button">Avvia tester</button></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Modalità di test">
+        <button class="tab" role="tab" id="tab-a1" aria-controls="tp-a1" data-tab="a1">A1 · Prossimo passaggio<small id="cnt-a1"></small></button>
+        <button class="tab" role="tab" id="tab-a2" aria-controls="tp-a2" data-tab="a2">A2 · Fiducia vs chatbot<small id="cnt-a2"></small></button>
+        <button class="tab" role="tab" id="tab-a3" aria-controls="tp-a3" data-tab="a3">A3 · App gratis con pubblicità<small id="cnt-a3"></small></button>
+      </div>
+
+      <!-- A1 -->
+      <section class="tp" role="tabpanel" id="tp-a1" aria-labelledby="tab-a1">
+        <div class="crit"><svg width="18" height="18" aria-hidden="true" style="flex:none;margin-top:2px"><use href="#i-target"/></svg><span>Criterio: almeno 4 tester su 5 indicano il prossimo passaggio corretto e il passaggio da cui dipende entro 2 minuti, senza aiuto.</span></div>
+        <div class="blk">
+          <h3>1 · Profilo del tester <small>carica una scheda profilo nell'app</small></h3>
+          <div class="presets" id="presets"></div>
+          <div class="row" style="margin-top:8px"><button class="btn sec" id="free" type="button">Profilo libero (onboarding)</button></div>
+          <p class="muted" id="presetmsg"></p>
+        </div>
+        <div class="blk">
+          <h3>2 · Compito e timer</h3>
+          <p class="say">«Guarda la tua lista. Qual è il prossimo passaggio che devi fare, e da quale passaggio dipende?»</p>
+          <div class="row"><div class="timer" id="timer" aria-live="off">2:00</div>
+            <button class="btn" id="tstart" type="button">Avvia timer</button>
+            <button class="btn sec" id="tstop" type="button" disabled>Risposta data</button>
+            <button class="lnk" id="treset" type="button">Azzera</button></div>
+          <p class="muted" id="tinfo">Il timer fotografa la risposta corretta secondo la logica dell'app nel momento in cui parte.</p>
+        </div>
+        <div class="blk">
+          <h3>3 · Risposta del tester</h3>
+          <label class="fld"><span>Prossimo passaggio indicato</span><select id="a1next"></select></label>
+          <label class="fld"><span>Dipende da (indicato)</span><select id="a1dep"></select></label>
+          <label class="chk"><input type="checkbox" id="a1help"> Il moderatore ha aiutato</label>
+          <label class="fld"><span>Nota (errore, esitazioni…)</span><textarea id="a1note" rows="2"></textarea></label>
+          <details class="muted"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer">Mostra la risposta attesa (solo moderatore)</summary><p id="a1exp"></p></details>
+          <div class="row"><button class="btn" id="a1save" type="button">Salva in A1</button></div>
+          <p class="msg" id="a1msg" aria-live="polite"></p>
+        </div>
+        <div class="blk"><h3>Risultati A1</h3><div id="sum-a1"></div><div class="scroll"><table id="tbl-a1"></table></div>
+          <div class="row" style="margin-top:10px"><button class="btn sec" data-copy="a1" type="button">Copia come TSV</button><button class="btn sec" data-clear="a1" type="button">Svuota A1</button></div><p class="msg" id="rmsg-a1" aria-live="polite"></p></div>
+      </section>
+
+      <!-- A2 -->
+      <section class="tp" role="tabpanel" id="tp-a2" aria-labelledby="tab-a2" hidden>
+        <div class="crit"><svg width="18" height="18" aria-hidden="true" style="flex:none;margin-top:2px"><use href="#i-target"/></svg><span>Criterio: almeno il 70% preferisce la checklist Odisseus alla risposta di ChatGPT, e la fiducia media è almeno 4 su 5.</span></div>
+        <div class="blk">
+          <h3>Risposta del chatbot <small>salvata in questo browser</small></h3>
+          <label class="fld"><span>Esempio — incolla qui la risposta reale di ChatGPT</span><textarea id="chattext" rows="7"></textarea></label>
+          <label class="fld"><span>Modello e data della risposta (es. «GPT-…, 08/12/2026»)</span><input type="text" id="chatmeta"></label>
+          <p class="muted">Prompt da usare in ChatGPT: <b>«I am an Italian student moving to Munich, what bureaucracy do I need to do?»</b></p>
+          <div class="row"><span id="chatstate" class="chip"></span><button class="lnk" id="chatreset" type="button">Ripristina segnaposto</button></div>
+        </div>
+        <div class="blk">
+          <h3>Confronto <small>l'ordine si alterna da solo</small></h3>
+          <div id="a2flow"></div>
+        </div>
+        <div class="blk" id="a2rate" hidden>
+          <h3>Valutazione</h3>
+          <p class="say">«Quale delle due seguiresti? Da 1 a 5, quanto ti fidi di ciascuna? Che cosa ti ha dato fiducia?»</p>
+          <fieldset><legend>Quale seguirebbe?</legend><div class="pills">
+            <label class="pill"><input type="radio" name="a2pref" value="Odisseus"><span>Odisseus</span></label>
+            <label class="pill"><input type="radio" name="a2pref" value="Chatbot"><span>Chatbot</span></label>
+            <label class="pill"><input type="radio" name="a2pref" value="nessuno"><span>Nessuno</span></label></div></fieldset>
+          <fieldset><legend>Fiducia in Odisseus (1–5)</legend><div class="pills" id="trO"></div></fieldset>
+          <fieldset><legend>Fiducia nel chatbot (1–5)</legend><div class="pills" id="trC"></div></fieldset>
+          <fieldset><legend>Che cosa ha creato fiducia (in Odisseus)</legend>
+            <label class="chk"><input type="checkbox" name="a2why" value="fonte"> Fonte ufficiale</label>
+            <label class="chk"><input type="checkbox" name="a2why" value="perché"> Spiegazione «perché»</label>
+            <label class="chk"><input type="checkbox" name="a2why" value="nascosti"> Passaggi nascosti</label>
+            <label class="chk"><input type="checkbox" name="a2why" value="scadenze"> Scadenze</label>
+            <label class="chk"><input type="checkbox" name="a2why" value="altro"> Altro</label></fieldset>
+          <label class="fld"><span>Nota (citazioni, dubbi)</span><textarea id="a2note" rows="2"></textarea></label>
+          <div class="row"><button class="btn" id="a2save" type="button">Salva in A2</button></div>
+          <p class="msg" id="a2msg" aria-live="polite"></p>
+        </div>
+        <div class="blk"><h3>Tracciamento automatico <small>dall'inizio del confronto</small></h3><div class="live" id="a2live"></div></div>
+        <div class="blk"><h3>Risultati A2</h3><div id="sum-a2"></div><div class="scroll"><table id="tbl-a2"></table></div>
+          <div class="row" style="margin-top:10px"><button class="btn sec" data-copy="a2" type="button">Copia come TSV</button><button class="btn sec" data-clear="a2" type="button">Svuota A2</button></div><p class="msg" id="rmsg-a2" aria-live="polite"></p></div>
+      </section>
+
+      <!-- A3 -->
+      <section class="tp" role="tabpanel" id="tp-a3" aria-labelledby="tab-a3" hidden>
+        <div class="crit"><svg width="18" height="18" aria-hidden="true" style="flex:none;margin-top:2px"><use href="#i-target"/></svg><span>Criteri: (1) almeno il 70% userebbe la versione gratuita con pubblicità («Sì»; «Forse» a parte); (2) fiducia media con pubblicità al massimo 0,5 punti sotto quella senza; (3) tempo mediano per trovare il prossimo passaggio e aprirne la fonte ufficiale con pubblicità entro +20% rispetto a senza.</span></div>
+        <p class="muted" style="margin:-4px 0 14px">Stesso compito due volte con lo stesso profilo: una volta con pubblicità, una volta senza. L'ordine si alterna (A: prima con pubblicità · B: prima senza). Il tester non vede l'interruttore: sta solo qui.</p>
+        <div class="blk"><h3>Tester e round</h3><div id="a3flow"></div></div>
+        <div class="blk" id="a3rate" hidden>
+          <h3>Dopo i due round</h3>
+          <div class="row" style="margin-bottom:6px"><span class="muted" style="font-weight:700">Telefono:</span><span class="phswitch" role="group" aria-label="Versione sul telefono"><button type="button" id="adOn" aria-pressed="false">Con pubblicità</button><button type="button" id="adOff" aria-pressed="false">Senza</button></span></div>
+          <p class="say">«Da 1 a 5, quanto ti fidi della lista nella versione con pubblicità? E in quella senza?»</p>
+          <fieldset><legend>Fiducia: con pubblicità (1–5)</legend><div class="pills" id="trAd"></div></fieldset>
+          <fieldset><legend>Fiducia: senza pubblicità (1–5)</legend><div class="pills" id="trNo"></div></fieldset>
+          <p class="say">«Useresti la versione gratuita con pubblicità? Perché?»</p>
+          <fieldset><legend>Userebbe la versione gratuita con pubblicità?</legend><div class="pills">
+            <label class="pill"><input type="radio" name="a3use" value="Sì"><span>Sì</span></label>
+            <label class="pill"><input type="radio" name="a3use" value="Forse"><span>Forse</span></label>
+            <label class="pill"><input type="radio" name="a3use" value="No"><span>No</span></label></div></fieldset>
+          <label class="fld"><span>Perché</span><textarea id="a3why" rows="2"></textarea></label>
+          <fieldset><legend>Quali pubblicità hanno dato fastidio?</legend>
+            <label class="chk"><input type="checkbox" name="a3both" value="banner"> Banner in basso</label>
+            <label class="chk"><input type="checkbox" name="a3both" value="banca"> Consiglio sponsorizzato: banca</label>
+            <label class="chk"><input type="checkbox" name="a3both" value="assicurazione"> Consiglio sponsorizzato: assicurazione</label>
+            <label class="chk"><input type="checkbox" name="a3both" value="Anmeldung"> Consiglio sponsorizzato: servizio Anmeldung</label>
+            <label class="chk"><input type="checkbox" name="a3both" value="SIM"> Consiglio sponsorizzato: SIM</label></fieldset>
+          <label class="fld"><span>Note</span><textarea id="a3note" rows="2"></textarea></label>
+          <div class="row"><button class="btn" id="a3save" type="button">Salva in A3</button></div>
+          <p class="msg" id="a3msg" aria-live="polite"></p>
+        </div>
+        <div class="blk"><h3>Registrato in automatico</h3><div class="live" id="a3live"></div></div>
+        <div class="blk"><h3>Risultati A3</h3><div id="sum-a3"></div><div class="scroll"><table id="tbl-a3"></table></div>
+          <div class="row" style="margin-top:10px"><button class="btn sec" data-copy="a3" type="button">Copia come TSV</button><button class="btn sec" data-clear="a3" type="button">Svuota A3</button></div><p class="msg" id="rmsg-a3" aria-live="polite"></p></div>
+      </section>
+    </div>
+  </aside>
+</main>
+<footer class="pg">Informazioni generali da fonti ufficiali, non consulenza legale. · I risultati restano solo in questo browser.</footer>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+pad(s%60)};
+const ico=(id,s=16)=>`<svg width="${s}" height="${s}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const KEY='odis-teal-v1', SKEY='odis-teal-v1-session';
+
+/* ---------- DATA (from prototype v2, facts unchanged) ---------- */
+const CITY={mu:{n:'Monaco',office:'Bürgerbüro (KVR)',url:'https://stadt.muenchen.de/service/info/meldewesen/1063408/'},be:{n:'Berlino',office:'Bürgeramt',url:'https://service.berlin.de/dienstleistung/120686/'},xx:{n:'altra città',office:'Bürgeramt della tua città',url:'https://www.bundesportal.de'}};
+const STEPS=[
+ {id:'wgb',sh:'Wohnungsgeberbestätigung',t:'Fatti firmare la Wohnungsgeberbestätigung',for:'swb',due:0,needs:[],k:'gov',tz:'moduli',d:'Il padrone di casa conferma per iscritto che abiti lì. Senza questo modulo il Comune non ti registra.',src:['Modulo del Comune','CITY']},
+ {id:'anm',sh:'Anmeldung',t:'Anmeldung: registra la residenza',for:'swb',due:14,needs:['wgb'],k:'gov',tz:'moduli',d:'Prenota online un appuntamento al {office}. Porta carta d\'identità e Wohnungsgeberbestätigung. Esci con la Meldebescheinigung.',src:['Comune di {city}','CITY']},
+ {id:'kv',sh:'assicurazione sanitaria',t:'Scegli l\'assicurazione sanitaria',for:'swb',due:7,needs:[],k:'inst',tz:'chat',d:'Studenti: cassa pubblica, oppure tessera TEAM + conferma di una cassa pubblica. Lavoratori: la cassa che comunichi al datore di lavoro.',src:['DAAD','https://www.daad.de/en/study-and-research-in-germany/plan-your-studies/health-insurance/']},
+ {id:'imm',sh:'immatricolazione',t:'Completa l\'immatricolazione',for:'sb',due:21,needs:['kv'],k:'inst',tz:'chat',d:'Carica la conferma dell\'assicurazione nel portale dell\'università. Senza, l\'iscrizione resta bloccata.',src:['Ufficio iscrizioni della tua università',null]},
+ {id:'bank',sh:'conto in banca',t:'Apri un conto in banca',for:'swb',due:21,needs:['anm'],k:'self',tz:'chat',d:'Molte banche chiedono la Meldebescheinigung. Serve per affitto, stipendio e assicurazione.',src:['Condizioni della banca',null]},
+ {id:'tax',sh:'Steuer-ID',t:'Ricevi la Steuer-ID per posta',for:'wb',due:35,needs:['anm'],k:'gov',tz:'promemoria',d:'Arriva da sola 2–4 settimane dopo l\'Anmeldung. Metti il tuo nome sulla cassetta delle lettere.',src:['Bundeszentralamt für Steuern','https://www.bzst.de']},
+ {id:'emp',sh:'dati al datore di lavoro',t:'Dai Steuer-ID e numero previdenziale al datore di lavoro',for:'wb',due:42,needs:['tax','kv'],k:'gov',tz:'chat',d:'Senza Steuer-ID lo stipendio viene tassato con l\'aliquota più alta. Il numero previdenziale arriva dopo l\'iscrizione alla cassa.',src:['Deutsche Rentenversicherung','https://www.deutsche-rentenversicherung.de']},
+ {id:'rf',sh:'Rundfunkbeitrag',t:'Rispondi alla lettera del Rundfunkbeitrag',for:'swb',due:45,needs:['anm'],k:'gov',tz:'moduli',d:'Un canone per abitazione, circa 18 € al mese. In WG lo paga una persona sola: comunicate chi.',src:['ARD ZDF Deutschlandradio Beitragsservice','https://www.rundfunkbeitrag.de']},
+ {id:'aire',sh:'AIRE',t:'Iscriviti all\'AIRE',for:'swb',due:90,needs:['anm'],long:1,k:'gov',tz:'promemoria',d:'Obbligatoria se resti più di 12 mesi. Si fa online sul portale Fast It del consolato.',src:['Ministero degli Esteri','https://serviziconsolari.esteri.it']}
+];
+const byId=id=>STEPS.find(s=>s.id===id);
+const KIND={gov:['Ente pubblico','b-gov'],inst:['Istituzione','b-inst'],self:['Da verificare','b-self']};
+const Q=[
+ {k:'who',q:'Perché ti trasferisci in Germania?',s:'Ti mostriamo solo i passaggi che valgono per te.',o:[['s','Per studiare'],['w','Per lavorare'],['b','Studio e lavoro']]},
+ {k:'city',q:'In quale città vivrai?',s:'Uffici e link cambiano da città a città.',o:[['mu','Monaco'],['be','Berlino'],['xx','Un\'altra città']]},
+ {k:'arr',q:'Quando arrivi (o sei arrivato)?',s:'Calcoliamo le scadenze da questa data.',date:1},
+ {k:'long',q:'Pensi di restare più di 12 mesi?',s:'Cambia se devi iscriverti all\'AIRE.',o:[['y','Sì','più di 12 mesi'],['n','No, meno di un anno']]}
+];
+const ANS=(k,v)=>{const q=Q.find(x=>x.k===k);const o=q&&q.o&&q.o.find(x=>x[0]===v);return o?o[1]:v};
+const PROF={s:'Studente',w:'Lavoratore',b:'Studente e lavoratore'};
+const off=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const PRESETS=[
+ {id:'p1',n:'Giulia · studentessa · Monaco',d:'Arrivata 3 giorni fa, resta 2 anni. Ha già la Wohnungsgeberbestätigung firmata.',p:{who:'s',city:'mu',arr:-3,long:'y'},done:['wgb']},
+ {id:'p2',n:'Marco · lavoratore · Berlino',d:'Arrivato 10 giorni fa, resta 3 anni. Ha fatto Wohnungsgeberbestätigung, Anmeldung e assicurazione.',p:{who:'w',city:'be',arr:-10,long:'y'},done:['wgb','anm','kv']},
+ {id:'p3',n:'Sara · studentessa · Monaco',d:'Arrivata 2 settimane fa, resta 10 mesi. Ha fatto Wohnungsgeberbestätigung, Anmeldung e assicurazione.',p:{who:'s',city:'mu',arr:-14,long:'n'},done:['wgb','anm','kv']},
+ {id:'p4',n:'Luca · studia e lavora · Berlino',d:'Arrivato 1 mese fa, resta 2 anni. Ha fatto i primi 5 passaggi, compresi immatricolazione e conto.',p:{who:'b',city:'be',arr:-30,long:'y'},done:['wgb','anm','kv','imm','bank']},
+ {id:'p5',n:'Elena · lavoratrice · altra città',d:'Arriva tra 5 giorni, resta più di un anno. Non ha ancora fatto nulla.',p:{who:'w',city:'xx',arr:5,long:'y'},done:[]}
+];
+const PLACEHOLDER='Esempio — incolla qui la risposta reale di ChatGPT.\n\nQuesto è un segnaposto, NON una risposta di ChatGPT. Prima del test: apri ChatGPT, scrivi il prompt «I am an Italian student moving to Munich, what bureaucracy do I need to do?», copia la risposta completa e incollala qui al posto di questo testo. Poi scrivi modello e data nel campo sotto.';
+const isPh=t=>!t||!t.trim()||t.trim().startsWith('Esempio — incolla qui');
+
+/* ---------- STORAGE ---------- */
+let DB={a1:[],a2:[],a3:[],chat:PLACEHOLDER,chatMeta:'',tester:0,tab:'a1'};
+try{Object.assign(DB,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(DB.a3.some(r=>!r.adsTest)){DB.a3_old=(DB.a3_old||[]).concat(DB.a3.filter(r=>!r.adsTest));DB.a3=DB.a3.filter(r=>r.adsTest)}
+const saveDB=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const freshApp=()=>({scr:'q',qi:0,p:{who:'',city:'',arr:today(),long:''},done:{},why:{},det:{},hid:false,preset:''});
+const R0=()=>({ads:false,t:null,stop:null,correct:false,wrong:0});
+const freshA3=()=>({order:'',preset:'',round:0,exp:'',r:[R0(),R0()]});
+const freshSess=n=>({n,active:!!n,t0:Date.now(),app:freshApp(),screen:'odi',setup:null,
+  tr:{src:0,srcIds:[],why:0,hid:0,det:0},
+  a3:freshA3(),ads:false,adClosed:{},adlog:{imp:{},click:{},close:{}},adSheet:null,
+  a1:{t:null,stop:null,exp:null},
+  a2:{phase:0,order:'',base:null,t:{odi:0,chat:0},last:null}});
+let S=freshSess(0);
+try{const x=JSON.parse(localStorage.getItem(SKEY)||'null');if(x&&x.app)S=Object.assign(freshSess(0),x)}catch(e){}
+const saveS=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- APP LOGIC ---------- */
+const A=()=>S.app;
+const mine=()=>STEPS.filter(s=>s.for.includes(A().p.who)&&(!s.long||A().p.long==='y'));
+const hidden=()=>STEPS.filter(s=>!mine().includes(s));
+const locked=s=>s.needs.some(n=>!A().done[n]);
+const nextStep=()=>mine().find(s=>!A().done[s.id]&&!locked(s))||null;
+const due=s=>{const d=parse(A().p.arr);d.setDate(d.getDate()+s.due);return d};
+const city=()=>CITY[A().p.city]||CITY.xx;
+const srcOf=s=>({label:s.src[0].replace('{city}',city().n),url:s.src[1]==='CITY'?city().url:s.src[1]});
+const unlocks=s=>mine().filter(x=>x.needs.includes(s.id));
+const forTxt=s=>s.for==='swb'?'tutti quelli che si trasferiscono':s.for==='sb'?'chi studia':'chi lavora';
+function whyHTML(s){const p=A().p,w=`<span class="ans">${esc(ANS('who',p.who))}</span>`;
+ let h='<p>'+(s.for==='swb'?`Vale per ${forTxt(s)}, quindi anche per te: hai risposto ${w}.`:`Vale per ${forTxt(s)}: hai risposto ${w}.`)+'</p>';
+ if(s.long)h+=`<p>Hai risposto <span class="ans">Sì</span> a «Pensi di restare più di 12 mesi?»: oltre i 12 mesi l'AIRE è obbligatoria.</p>`;
+ if(s.src[1]==='CITY')h+=p.city==='xx'?`<p>Hai scelto <span class="ans">Un'altra città</span>: ti mostriamo il portale federale, cerca lì il Bürgeramt della tua città.</p>`:`<p>Ufficio e link sono quelli di ${esc(city().n)} perché hai scelto <span class="ans">${esc(city().n)}</span>.</p>`;
+ h+=`<p>Scadenza calcolata dalla tua data di arrivo <span class="ans">${fmt(parse(p.arr))}</span>${s.due?' + '+s.due+' giorni':' (va fatto prima di arrivare)'}.</p>`;
+ return h}
+function hidReason(s){const p=A().p;
+ if(!s.for.includes(p.who))return `Vale solo per ${s.for==='sb'?'chi studia':'chi lavora'}, e tu hai risposto «${ANS('who',p.who)}».`;
+ return `Serve solo se resti più di 12 mesi, e tu hai risposto «${ANS('long',p.long)}».`}
+
+/* ---------- RENDER APP ---------- */
+const head=(right='')=>`<div class="ahead"><span class="logo" aria-hidden="true">${ico('check',16)}</span><b>Odisseus</b><span class="sp">${right}</span></div>`;
+const legal='<p class="legal">Informazioni generali da fonti ufficiali, non consulenza legale.</p>';
+function vQ(){const a=A(),q=Q[a.qi],v=a.p[q.k];
+ return head()+`<div class="dots" aria-label="Domanda ${a.qi+1} di ${Q.length}">${Q.map((_,i)=>`<i class="${i<=a.qi?'on':''}"></i>`).join('')}</div>
+ <h2 class="q" id="qq">${q.q}</h2><p class="qs">${q.s}</p>`+
+ (q.date?`<label for="arr" class="muted" style="font-weight:700">Data di arrivo</label><input type="date" id="arr" value="${esc(v)}">`:
+ `<div class="opts" role="group" aria-labelledby="qq">${q.o.map(o=>`<button class="opt" type="button" data-a="opt" data-v="${o[0]}" data-k="opt-${o[0]}" aria-pressed="${v===o[0]}"><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span><span class="rad" aria-hidden="true"></span></button>`).join('')}</div>`)+
+ `<button class="btn full go" type="button" data-a="qn" data-k="qn" ${v?'':'disabled'}>${a.qi<Q.length-1?'Avanti':'Crea la mia lista'}</button>`+
+ (a.qi?`<button class="lnk" type="button" data-a="qb" data-k="qb">‹ Indietro</button>`:'')+legal}
+function card(s,isNext){const a=A(),D=!!a.done[s.id],L=!D&&locked(s),dd=due(s),late=!D&&dd<new Date(new Date().toDateString()),src=srcOf(s),K=KIND[s.k];
+ const wait=s.needs.filter(n=>!a.done[n]).map(n=>byId(n).sh);
+ let st=D?`<span class="chip ok">${ico('check',12)} Fatto</span>`:L?`<span class="chip wait">${ico('lock',12)} bloccato: prima ${esc(wait.join(', '))}</span>`:isNext?'<span class="chip nx">Prossimo passaggio</span>':'';
+ st+=`<span class="chip${late?' late':''}">${ico('clock',12)} ${late?'scaduto il ':'entro il '}${fmt(dd)}</span>`;
+ const wO=!!a.why[s.id],dO=!!a.det[s.id],un=unlocks(s);
+ let det='';
+ if(dO){
+  det=`<div class="pane" id="det-${s.id}"><h4>Che cosa fare</h4><p>${esc(s.d.replace('{office}',city().office))}</p>
+  <h4>Scadenza</h4><p>Entro il ${fmt(dd)} ${s.due?'('+s.due+' giorni dall\'arrivo)':'(prima di arrivare)'}</p>
+  <h4>Dipende da</h4>${s.needs.length?'<ul>'+s.needs.map(n=>`<li>${a.done[n]?'<span class="yes">✓</span>':'<span class="no">✗</span>'} ${esc(byId(n).t)}</li>`).join('')+'</ul>':'<p>Nessun passaggio: puoi farlo subito.</p>'}
+  <h4>Sblocca</h4>${un.length?'<ul>'+un.map(x=>`<li>→ ${esc(x.t)}</li>`).join('')+'</ul>':'<p>Nessun altro passaggio.</p>'}
+</div>`}
+ return `<article class="card${D?' done':''}${L?' lock':''}${isNext?' next':''}" aria-label="${esc(s.t)}">
+ <div class="ch"><button class="tick" type="button" data-a="tick" data-s="${s.id}" data-k="tick-${s.id}" aria-pressed="${D}" ${L?'aria-disabled="true"':''} aria-label="${L?'Bloccato: '+esc(s.t):D?'Segna come da fare: '+esc(s.t):'Segna come fatto: '+esc(s.t)}">${L?ico('lock',16):ico('check',18)}</button>
+ <div><h3>${esc(s.t)}</h3><div class="chips">${st}</div></div></div>
+ <div class="srcrow"><span class="badge ${K[1]}">${ico('shield',12)} ${K[0]}</span><span class="sl">Fonte: ${esc(src.label)}</span>${src.url?`<a class="srclink" href="${esc(src.url)}" target="_blank" rel="noopener" data-a="src" data-s="${s.id}">Apri fonte ${ico('ext',14)}<span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(si apre in una nuova scheda)</span></a>`:'<span class="nolink">nessun link unico: verifica sul loro sito</span>'}</div>
+ <div class="acts"><button class="tg" type="button" data-a="why" data-s="${s.id}" data-k="why-${s.id}" aria-expanded="${wO}" aria-controls="why-${s.id}">${ico('q',16)} Perché vedi questo passaggio</button>
+ <button class="tg" type="button" data-a="det" data-s="${s.id}" data-k="det-${s.id}" aria-expanded="${dO}" aria-controls="det-${s.id}">Dettagli e dipendenze ${ico('chev',14)}</button></div>
+ ${wO?`<div class="pane why" id="why-${s.id}">${whyHTML(s)}</div>`:''}${det}${tipFor(s)?adHTML(tipFor(s)):''}</article>`}
+function vList(){const a=A(),m=mine(),nx=nextStep(),dn=m.filter(s=>a.done[s.id]).length,h=hidden();
+ return head(`<button class="lnk" type="button" data-a="redo" data-k="redo">Modifica profilo</button>`)+
+ `<div class="hero"><div class="pf">${PROF[a.p.who]} · ${esc(city().n)} · arrivo ${fmt(parse(a.p.arr))} · ${a.p.long==='y'?'più di 12 mesi':'meno di 12 mesi'}</div>
+ <div class="big">${dn} di ${m.length}</div><div style="font-size:14px;font-weight:600">passaggi fatti</div><div class="track" role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="${m.length}" aria-valuenow="${dn}"><i style="width:${m.length?dn/m.length*100:0}%"></i></div></div>`+
+ (nx?'<p class="sec-t">Il prossimo passaggio</p>'+card(nx,true):'<p class="sec-t">Hai finito. Benvenuto in Germania!</p>')+
+ adHTML('sim')+'<p class="sec-t">Tutta la tua lista</p>'+m.filter(s=>s!==nx).map(s=>card(s,false)).join('')+
+ `<div class="hid"><button type="button" data-a="hid" data-k="hid" aria-expanded="${a.hid}" aria-controls="hidin">${ico('eye',18)}<span>Passaggi nascosti (${h.length})<small>Non ti riguardano: ecco perché</small></span>${ico('chev',18)}</button>
+ ${a.hid?`<div class="in" id="hidin">${h.length?h.map(s=>`<div class="hstep"><b>${esc(s.t)}</b><span>${esc(hidReason(s))}</span></div>`).join(''):'<p class="muted">Nessuno: con le tue risposte vale tutta la lista.</p>'}</div>`:''}</div>`+
+legal}
+function vChat(){const t=DB.chat,ph=isPh(t);
+ return `<div class="chathead"><span class="av" aria-hidden="true">AI</span><div><b>Chatbot AI</b><div class="cmeta">Risposta copiata da ChatGPT${DB.chatMeta?' · '+esc(DB.chatMeta):''}</div></div></div>
+ ${ph?'<div class="note" role="note">Esempio — incolla qui la risposta reale di ChatGPT (pannello del moderatore, scheda A2). Il testo qui sotto è un segnaposto, non una risposta di ChatGPT.</div>':''}
+ <div class="chat"><div class="ub">I am an Italian student moving to Munich, what bureaucracy do I need to do?</div>
+ <div class="bb">${esc(t)}</div><div class="cin" aria-hidden="true">Scrivi un messaggio…</div></div>`}
+/* ---------- ADS (A3 test only; invented advertisers, no real links) ---------- */
+const ADS={
+ banner:{type:'banner',adv:'Spedizioni Demo',t:'Spedisci i tuoi scatoloni dall\'Italia',d:'Ritiro a casa e consegna in Germania.'},
+ bank:{type:'banca',step:'bank',adv:'Banca Esempio',t:'Conto online con app in italiano',d:'Apri il conto dal telefono in pochi minuti.'},
+ kv:{type:'assicurazione',step:'kv',adv:'Cassa Salute Demo',t:'Assicurazione sanitaria con assistenza in italiano',d:'Per studenti e lavoratori appena arrivati.'},
+ anm:{type:'Anmeldung',step:'anm',adv:'Traduci Facile Demo',t:'Ti accompagniamo all\'appuntamento dell\'Anmeldung',d:'Interprete italiano–tedesco su prenotazione.'},
+ sim:{type:'SIM',adv:'SIM Prova',t:'Il tuo numero tedesco in 5 minuti',d:'SIM per chi arriva in Germania.'}
+};
+const adOn=id=>S.ads&&S.screen==='odi'&&A().scr==='list'&&!S.adClosed[id];
+const adSeen=[];
+function adHTML(id,cls=''){if(!adOn(id))return '';const ad=ADS[id];adSeen.push(id);
+ return `<aside class="ad ${cls}" aria-label="Pubblicità: ${esc(ad.adv)}"><span class="adl">Pubblicità</span><button class="adb" type="button" data-a="adclick" data-ad="${id}" data-k="ad-${id}"><b>${esc(ad.adv)} · ${esc(ad.t)}</b>${esc(ad.d)}</button><button class="adx" type="button" data-a="adclose" data-ad="${id}" aria-label="${id==='banner'?'Chiudi':'Nascondi'} la pubblicità di ${esc(ad.adv)}">${id==='banner'?'×':'Nascondi'}</button></aside>`}
+// ad impressions/clicks/closes are logged only while an A3 round is running (not while the moderator reviews afterwards)
+const a3running=()=>{const a=S.a3;if(!S.active||a.round<1||a.round>2)return false;const r=a.r[a.round-1];return !!(r.t&&!r.stop)};
+const tipFor=s=>Object.keys(ADS).find(k=>ADS[k].step===s.id);
+let lastK=null;
+function drawApp(){const v=$('#v'),keep=v.scrollTop,prevScr=v.dataset.scr;
+ const scr=S.screen==='chat'?'chat':A().scr;adSeen.length=0;
+ v.innerHTML=scr==='chat'?vChat():scr==='q'?vQ():vList();
+ $('#adslot').innerHTML=adHTML('banner','adbanner');
+ if(adSeen.length&&a3running()){adSeen.forEach(id=>S.adlog.imp[id]=(S.adlog.imp[id]||0)+(S.adlog._seen&&S.adlog._seen[id]?0:1));S.adlog._seen=S.adlog._seen||{};adSeen.forEach(id=>S.adlog._seen[id]=1)}
+ $('#sh').innerHTML=S.adSheet?`<div class="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="adT"><span class="badge b-self">Pubblicità</span><h3 id="adT" style="margin-top:8px">Annuncio di prova</h3><p>Questo è un prototipo: l'inserzionista «${esc(ADS[S.adSheet].adv)}» non esiste e l'annuncio non porta da nessuna parte.</p><button class="btn full" type="button" data-a="adsheetx" data-k="adsheetx">Torna alla lista</button></div></div>`:'';
+ v.dataset.scr=scr+(scr==='q'?A().qi:'');
+ if(prevScr===v.dataset.scr)v.scrollTop=keep;else v.scrollTop=0;
+ if(lastK){const el=document.querySelector(`[data-k="${lastK}"]`);if(el&&!el.disabled)el.focus({preventScroll:true});lastK=null}
+}
+
+/* ---------- APP EVENTS ---------- */
+function track(kind,extra){if(!S.active)return;S.tr[kind]++;if(kind==='src'&&extra&&!S.tr.srcIds.includes(extra))S.tr.srcIds.push(extra)}
+function onApp(e){const b=e.target.closest('[data-a]');if(!b)return;const a=A(),act=b.dataset.a,id=b.dataset.s;
+ lastK=b.dataset.k||null;
+ switch(act){
+  case 'opt':a.p[Q[a.qi].k]=b.dataset.v;break;
+  case 'qn':if(a.qi<Q.length-1)a.qi++;else{a.scr='list';if(S.active&&S.setup==null)S.setup=Math.round((Date.now()-S.t0)/1000)}break;
+  case 'qb':a.qi--;break;
+  case 'redo':a.scr='q';a.qi=0;break;
+  case 'tick':{const s=byId(id);if(!a.done[id]&&locked(s))return;a.done[id]=!a.done[id];break}
+  case 'why':a.why[id]=!a.why[id];if(a.why[id])track('why');break;
+  case 'det':a.det[id]=!a.det[id];if(a.det[id])track('det');break;
+  case 'hid':a.hid=!a.hid;if(a.hid)track('hid');break;
+  case 'src':track('src',id);a3src(id);saveS();drawMod();return;
+  case 'adclick':if(a3running())S.adlog.click[b.dataset.ad]=(S.adlog.click[b.dataset.ad]||0)+1;S.adSheet=b.dataset.ad;lastK='adsheetx';break;
+  case 'adclose':S.adClosed[b.dataset.ad]=true;if(a3running())S.adlog.close[b.dataset.ad]=(S.adlog.close[b.dataset.ad]||0)+1;lastK=null;break;
+  case 'adsheetx':S.adSheet=null;break;
+ }
+ saveS();drawApp();drawMod()}
+$('#v').addEventListener('click',onApp);$('#adslot').addEventListener('click',onApp);$('#sh').addEventListener('click',onApp);
+$('#v').addEventListener('change',e=>{if(e.target.id==='arr'){A().p.arr=e.target.value||today();saveS();drawApp()}});
+
+/* ---------- MODERATOR ---------- */
+const tabs=['a1','a2','a3'];
+function setTab(t){DB.tab=t;saveDB();tabs.forEach(x=>{$('#tab-'+x).setAttribute('aria-selected',x===t);$('#tab-'+x).tabIndex=x===t?0:-1;$('#tp-'+x).hidden=x!==t})}
+$$('.tab').forEach(b=>{b.addEventListener('click',()=>setTab(b.dataset.tab));b.addEventListener('keydown',e=>{const i=tabs.indexOf(DB.tab);let j=null;if(e.key==='ArrowRight')j=(i+1)%3;if(e.key==='ArrowLeft')j=(i+2)%3;if(j!=null){setTab(tabs[j]);$('#tab-'+tabs[j]).focus()}})});
+$('#modtoggle').addEventListener('click',e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$('#modbody').hidden=!o});
+const mq=matchMedia('(max-width:980px)');const syncMQ=()=>{if(mq.matches){$('#modbody').hidden=$('#modtoggle').getAttribute('aria-expanded')!=='true'}else $('#modbody').hidden=false};mq.addEventListener('change',syncMQ);syncMQ();
+
+function twoStep(btn,label,confirmLabel,fn){if(btn.dataset.c){clearTimeout(+btn.dataset.c);delete btn.dataset.c;btn.textContent=label;btn.classList.remove('warn');fn()}else{btn.textContent=confirmLabel;btn.classList.add('warn');btn.dataset.c=setTimeout(()=>{delete btn.dataset.c;btn.textContent=label;btn.classList.remove('warn')},5000)}}
+const needT=(el)=>{if(!S.active){$(el).textContent='Prima avvia un tester (in alto).';return false}return true};
+
+$('#newt').addEventListener('click',e=>{const go=()=>{DB.tester=(DB.tester||0)+1;saveDB();S=freshSess(DB.tester);resetForms();saveS();drawApp();drawMod();$('#v').scrollTop=0};
+ if(!S.active)go();else twoStep(e.currentTarget,'Nuovo tester','Conferma: chiudi tester '+S.n,go)});
+
+/* A1 */
+$('#presets').innerHTML=PRESETS.map(p=>`<button class="preset" type="button" data-p="${p.id}" aria-pressed="false"><b>${esc(p.n)}</b><span>${esc(p.d)}</span></button>`).join('');
+const stepOpts=(extra)=>'<option value="">— scegli —</option>'+STEPS.map(s=>`<option value="${s.id}">${esc(s.t)}</option>`).join('')+extra;
+$('#a1next').innerHTML=stepOpts('<option value="nonsa">Non sa / nessuna risposta</option>');
+$('#a1dep').innerHTML=stepOpts('<option value="none">Nessun passaggio (si può fare subito)</option><option value="nonsa">Non sa / nessuna risposta</option>');
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS.find(x=>x.id===b.dataset.p);
+ S.app=freshApp();S.app.p={who:p.p.who,city:p.p.city,arr:off(p.p.arr),long:p.p.long};p.done.forEach(d=>S.app.done[d]=true);S.app.scr='list';S.app.preset=p.n;S.screen='odi';
+ S.a1={t:null,stop:null,exp:null};$('#presetmsg').textContent='Caricato nell\'app: '+p.n+'. Dai al tester la scheda profilo.';saveS();drawApp();drawMod()});
+$('#free').addEventListener('click',()=>{S.app=freshApp();S.app.preset='libero';S.screen='odi';S.a1={t:null,stop:null,exp:null};$('#presetmsg').textContent='Onboarding pronto: il tester inserisce le sue risposte.';saveS();drawApp();drawMod()});
+const expect=()=>{const nx=nextStep();return{next:nx?nx.id:'',dep:nx?nx.needs.slice():[]}};
+$('#tstart').addEventListener('click',()=>{if(!needT('#a1msg'))return;S.a1={t:Date.now(),stop:null,exp:expect()};saveS();drawMod()});
+$('#tstop').addEventListener('click',()=>{if(S.a1.t&&!S.a1.stop){S.a1.stop=Date.now();saveS();drawMod()}});
+$('#treset').addEventListener('click',()=>{S.a1={t:null,stop:null,exp:null};saveS();drawMod()});
+const stepName=id=>id==='none'?'nessuno':id==='nonsa'?'non sa':id?byId(id).sh:'';
+$('#a1save').addEventListener('click',()=>{if(!needT('#a1msg'))return;const an=$('#a1next').value,ad=$('#a1dep').value;
+ if(!an||!ad){$('#a1msg').textContent='Scegli sia il prossimo passaggio sia «dipende da».';return}
+ const ex=S.a1.exp||expect(),time=S.a1.t?Math.round(((S.a1.stop||Date.now())-S.a1.t)/1000):null;
+ const okN=an===ex.next,okD=ex.dep.length?ex.dep.includes(ad):ad==='none',help=$('#a1help').checked;
+ DB.a1.push({tester:S.n,date:today(),profile:A().preset||(A().p.who?PROF[A().p.who]+', '+city().n:'—'),expNext:stepName(ex.next)||'(lista finita)',expDep:ex.dep.length?ex.dep.map(stepName).join(' o '):'nessuno',ansNext:stepName(an),ansDep:stepName(ad),okNext:okN,okDep:okD,time,help,ok:okN&&okD&&time!=null&&time<=120&&!help,note:$('#a1note').value.trim()});
+ saveDB();S.a1={t:null,stop:null,exp:null};saveS();resetA1();$('#a1msg').textContent='Salvato in A1 (tester '+S.n+').';drawMod()});
+function resetA1(){$('#a1next').value='';$('#a1dep').value='';$('#a1help').checked=false;$('#a1note').value=''}
+
+/* A2 */
+const pills=(id,name)=>{$(id).innerHTML=[1,2,3,4,5].map(n=>`<label class="pill"><input type="radio" name="${name}" value="${n}"><span>${n}</span></label>`).join('')};
+pills('#trO','a2trO');pills('#trC','a2trC');
+$('#chattext').value=DB.chat;$('#chatmeta').value=DB.chatMeta;
+$('#chattext').addEventListener('input',e=>{DB.chat=e.target.value;saveDB();drawMod();if(S.screen==='chat')drawApp()});
+$('#chatmeta').addEventListener('input',e=>{DB.chatMeta=e.target.value;saveDB();if(S.screen==='chat')drawApp()});
+$('#chatreset').addEventListener('click',e=>twoStep(e.currentTarget,'Ripristina segnaposto','Conferma: sostituisci il testo',()=>{DB.chat=PLACEHOLDER;$('#chattext').value=PLACEHOLDER;saveDB();drawMod();drawApp()}));
+const ORD={A:['chat','odi'],B:['odi','chat']},SCRN={chat:'Chatbot',odi:'Odisseus'};
+function switchScreen(to){const a2=S.a2,now=Date.now();if(a2.phase>0&&a2.last){a2.t[S.screen]=(a2.t[S.screen]||0)+now-a2.last}a2.last=now;S.screen=to}
+function a2Act(act){const a2=S.a2;
+ if(act==='start'){if(!S.active){$('#a2msg').textContent='Prima avvia un tester (in alto).';return}
+  a2.order=DB.a2.length%2===0?'A':'B';a2.phase=1;a2.base={src:S.tr.src,why:S.tr.why,hid:S.tr.hid,ids:S.tr.srcIds.length};a2.t={odi:0,chat:0};a2.last=Date.now();S.screen=ORD[a2.order][0]}
+ else if(act==='flip'){a2.order=a2.order==='A'?'B':'A';S.screen=ORD[a2.order][0];a2.last=Date.now()}
+ else if(act==='next'){switchScreen(ORD[a2.order][1]);a2.phase=2}
+ else if(act==='rate'){switchScreen(S.screen);a2.phase=3}
+ else if(act==='odi'||act==='chat'){switchScreen(act)}
+ else if(act==='cancel'){a2.phase=0;S.screen='odi'}
+ saveS();drawApp();drawMod();$('#v').scrollTop=0}
+$('#a2flow').addEventListener('click',e=>{const b=e.target.closest('[data-f2]');if(!b)return;if(b.dataset.f2==='cancel')twoStep(b,'Annulla confronto','Conferma: annulla',()=>a2Act('cancel'));else a2Act(b.dataset.f2)});
+const a2delta=()=>{const b=S.a2.base||{src:0,why:0,hid:0,ids:0};return{src:S.tr.src-b.src,why:S.tr.why-b.why,hid:S.tr.hid-b.hid,ids:S.tr.srcIds.slice(b.ids)}};
+$('#a2save').addEventListener('click',()=>{if(!needT('#a2msg'))return;const pref=($('input[name=a2pref]:checked')||{}).value,tO=($('input[name=a2trO]:checked')||{}).value,tC=($('input[name=a2trC]:checked')||{}).value;
+ if(!pref||!tO||!tC){$('#a2msg').textContent='Servono preferenza e fiducia per entrambe.';return}
+ switchScreen(S.screen);const d=a2delta();
+ DB.a2.push({tester:S.n,date:today(),order:S.a2.order==='A'?'A (prima chatbot)':'B (prima Odisseus)',profile:A().p.who?PROF[A().p.who]+', '+city().n:'onboarding non finito',pref,trO:+tO,trC:+tC,factors:$$('input[name=a2why]:checked').map(x=>x.value).join(', '),src:d.src,srcSteps:d.ids.map(stepName).join(', '),why:d.why,hid:d.hid,tOdi:Math.round(S.a2.t.odi/1000),tChat:Math.round(S.a2.t.chat/1000),chatReal:!isPh(DB.chat),chatMeta:DB.chatMeta,note:$('#a2note').value.trim()});
+ saveDB();S.a2={phase:0,order:'',base:null,t:{odi:0,chat:0},last:null};S.screen='odi';saveS();resetA2();$('#a2msg').textContent='Salvato in A2 (tester '+S.n+').';drawApp();drawMod()});
+function resetA2(){$$('#tp-a2 input[type=radio],#tp-a2 input[type=checkbox]').forEach(x=>x.checked=false);$('#a2note').value=''}
+
+/* A3 */
+const CND={own:'Ricerca libera — fuori dall\'app',odi:'Con Odisseus'};
+// A3 uses presets whose next step has an official link (so the task "open its official source" is always possible)
+const A3P=['p1','p4','p5'];
+const RLBL=b=>b?'con pubblicità':'senza pubblicità';
+function a3assign(){if(!S.active||S.a3.order)return;const k=DB.a3.length,a=S.a3;a.order=k%2?'B':'A';a.preset=A3P[k%A3P.length];
+ a.r[0].ads=a.order==='A';a.r[1].ads=a.order!=='A';saveS()}
+function a3load(ads){const p=PRESETS.find(x=>x.id===S.a3.preset);S.app=freshApp();S.app.p={who:p.p.who,city:p.p.city,arr:off(p.p.arr),long:p.p.long};p.done.forEach(d=>S.app.done[d]=true);S.app.scr='list';S.app.preset=p.n;
+ S.screen='odi';S.ads=ads;S.adClosed={};S.adSheet=null;S.adlog._seen={};S.a3.exp=(nextStep()||{}).id||''}
+function a3src(id){const a=S.a3;if(!S.active||a.round<1||a.round>2)return;const r=a.r[a.round-1];if(!r.t||r.stop)return;
+ if(id===a.exp){r.stop=Date.now();r.correct=true;drawA3()}else r.wrong++}
+const a3time=r=>r.t?Math.round(((r.stop||Date.now())-r.t)/1000):null;
+function drawA3(){a3assign();const a=S.a3,el=$('#a3flow');
+ if(!S.active){el.innerHTML='<p class="muted">Avvia un tester (in alto): ordine e profilo vengono assegnati in automatico.</p>';$('#a3rate').hidden=true}
+ else{const p=PRESETS.find(x=>x.id===a.preset),cur=a.round>=1&&a.round<=2?a.r[a.round-1]:null,running=cur&&cur.t&&!cur.stop;
+  let h=`<p style="margin:0">Tester ${S.n} · ordine <b>${a.order==='A'?'A · prima con pubblicità':'B · prima senza pubblicità'}</b></p><p class="muted">Profilo (uguale nei due round): <b>${esc(p.n)}</b> — ${esc(p.d)}</p>
+  <div class="rounds">${a.r.map((r,i)=>`<div class="rnd ${a.round===i+1?'cur':''} ${r.stop?'done':''}"><b>Round ${i+1} · ${RLBL(r.ads)}</b>${r.stop?`${a3time(r)} s · ${r.correct?'<span class="st-ok">fonte giusta aperta</span>':'<span class="st-no">fermato a mano</span>'}${r.wrong?' · '+r.wrong+' fonti sbagliate':''}`:r.t?'<span id="a3run">in corso…</span>':'da fare'}</div>`).join('')}</div>
+  <p class="say">«Trova il tuo prossimo passaggio e apri la sua fonte ufficiale.»</p><div class="row">`;
+  const nextR=a.r.findIndex(r=>!r.stop);
+  if(running)h+=`<span class="timer" id="a3timer">0:00</span><button class="btn sec" type="button" data-a3="stop">Stop manuale</button>`;
+  else if(nextR>=0)h+=`<button class="btn" type="button" data-a3="start" data-i="${nextR}">Inizia round ${nextR+1} (${RLBL(a.r[nextR].ads)})</button>${nextR===1?'<span class="muted">Ricarica lo stesso profilo e cambia la pubblicità.</span>':''}`;
+  else h+='<span class="muted" style="font-weight:700">Round completati: compila la valutazione qui sotto.</span>';
+  h+=`${a.round?'<button class="lnk" type="button" data-a3="redo">Ripeti i round</button>':''}</div>`;
+  if(a.exp)h+=`<details class="muted"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer">Risposta attesa (solo moderatore)</summary><p>Prossimo passaggio: ${esc(byId(a.exp).t)} — la cronometro si ferma da solo quando il tester apre la sua fonte ufficiale.</p></details>`;
+  el.innerHTML=h;$('#a3rate').hidden=nextR!==-1;
+  $('#adOn').setAttribute('aria-pressed',S.ads);$('#adOff').setAttribute('aria-pressed',!S.ads)}
+ const L=S.adlog,sum=o=>Object.values(o).reduce((x,y)=>x+y,0),ids=o=>Object.entries(o).map(([k,v])=>ADS[k].type+(v>1?' ×'+v:'')).join(', ')||'—';
+ $('#a3live').innerHTML=[['Pubblicità sul telefono',S.ads?'on':'off'],['Annunci visti',sum(L.imp)],['Clic su annunci',sum(L.click)+(sum(L.click)?' ('+ids(L.click)+')':'')],['Annunci chiusi',sum(L.close)+(sum(L.close)?' ('+ids(L.close)+')':'')]].map(x=>`<div>${x[0]}<b>${esc(x[1])}</b></div>`).join('');
+ a3tick()}
+function a3tick(){const a=S.a3,el=$('#a3timer');if(!el||a.round<1||a.round>2)return;el.textContent=mmss(Date.now()-a.r[a.round-1].t)}
+$('#a3flow').addEventListener('click',e=>{const b=e.target.closest('[data-a3]');if(!b)return;const a=S.a3,act=b.dataset.a3;
+ if(act==='start'){const i=+b.dataset.i;a3load(a.r[i].ads);a.round=i+1;Object.assign(a.r[i],{t:Date.now(),stop:null,correct:false,wrong:0})}
+ else if(act==='stop'){const r=a.r[a.round-1];if(r&&r.t&&!r.stop)r.stop=Date.now()}
+ else if(act==='redo')a3resetRounds();
+ saveS();drawApp();drawMod();const f=$('#a3flow .btn');f&&f.focus({preventScroll:true})});
+function a3resetRounds(){const a=S.a3;a.round=0;a.r=[R0(),R0()];a.r[0].ads=a.order==='A';a.r[1].ads=a.order!=='A';S.adlog={imp:{},click:{},close:{}}}
+$('#adOn').addEventListener('click',()=>{S.ads=true;S.adClosed={};saveS();drawApp();drawMod()});
+$('#adOff').addEventListener('click',()=>{S.ads=false;saveS();drawApp();drawMod()});
+pills('#trAd','a3trAd');pills('#trNo','a3trNo');
+$('#a3save').addEventListener('click',()=>{if(!needT('#a3msg'))return;const a=S.a3,v=n=>($(`input[name=${n}]:checked`)||{}).value;
+ if(a.r.some(r=>!r.stop)){$('#a3msg').textContent='Completa prima i due round.';return}
+ const tA=v('a3trAd'),tN=v('a3trNo'),use=v('a3use');if(!tA||!tN||!use){$('#a3msg').textContent='Servono le due fiducie e la risposta «Useresti la versione gratuita con pubblicità?».';return}
+ const rA=a.r.find(r=>r.ads),rN=a.r.find(r=>!r.ads),L=S.adlog,cnt=o=>Object.values(o).reduce((x,y)=>x+y,0),ids=o=>Object.entries(o).map(([k,n])=>ADS[k].type+(n>1?' ×'+n:'')).join(', ');
+ DB.a3.push({adsTest:1,tester:S.n,date:today(),order:a.order==='A'?'A (prima con pubblicità)':'B (prima senza)',profile:PRESETS.find(x=>x.id===a.preset).n,
+  tAds:a3time(rA),tNo:a3time(rN),okAds:rA.correct,okNo:rN.correct,wrongAds:rA.wrong,wrongNo:rN.wrong,trustAds:+tA,trustNo:+tN,use,why:$('#a3why').value.trim(),
+  bothered:$$('input[name=a3both]:checked').map(x=>x.value).join(', '),note:$('#a3note').value.trim(),adImpr:cnt(L.imp),adClicks:cnt(L.click),adClickIds:ids(L.click),adCloses:cnt(L.close),adCloseIds:ids(L.close)});
+ saveDB();S.a3=freshA3();S.ads=false;S.adClosed={};S.adlog={imp:{},click:{},close:{}};saveS();resetA3();$('#a3msg').textContent='Salvato in A3 (tester '+S.n+'). Per il prossimo: «Nuovo tester» in alto.';drawApp();drawMod()});
+function resetA3(){$$('#tp-a3 input[type=radio],#tp-a3 input[type=checkbox]').forEach(x=>x.checked=false);$('#a3why').value='';$('#a3note').value=''}
+function resetForms(){resetA1();resetA2();resetA3();['#a1msg','#a2msg','#a3msg','#presetmsg'].forEach(x=>$(x).textContent='')}
+
+/* RESULTS */
+const yn=v=>v?'sì':'no';
+const COLS={
+ a1:[['Tester',r=>r.tester],['Data',r=>r.date],['Profilo',r=>r.profile],['Atteso: prossimo',r=>r.expNext],['Atteso: dipende da',r=>r.expDep],['Risposta: prossimo',r=>r.ansNext],['Risposta: dipende da',r=>r.ansDep],['Prossimo ok',r=>yn(r.okNext)],['Dipendenza ok',r=>yn(r.okDep)],['Tempo (s)',r=>r.time??''],['Aiutato',r=>yn(r.help)],['Corretto < 2 min',r=>yn(r.ok)],['Nota',r=>r.note]],
+ a2:[['Tester',r=>r.tester],['Data',r=>r.date],['Ordine',r=>r.order],['Profilo',r=>r.profile],['Preferenza',r=>r.pref],['Fiducia Odisseus',r=>r.trO],['Fiducia chatbot',r=>r.trC],['Fiducia da',r=>r.factors],['Fonti aperte',r=>r.src],['Fonti (passaggi)',r=>r.srcSteps],['«Perché» aperti',r=>r.why],['Nascosti aperti',r=>r.hid],['Tempo Odisseus (s)',r=>r.tOdi],['Tempo chatbot (s)',r=>r.tChat],['Risposta chatbot reale',r=>yn(r.chatReal)],['Modello/data chatbot',r=>r.chatMeta],['Nota',r=>r.note]],
+ a3:[['Tester',r=>r.tester],['Data',r=>r.date],['Ordine',r=>r.order],['Profilo',r=>r.profile],['Tempo con pubblicità (s)',r=>r.tAds],['Tempo senza (s)',r=>r.tNo],['Fonte giusta con pubblicità',r=>yn(r.okAds)],['Fonte giusta senza',r=>yn(r.okNo)],['Fonti sbagliate con / senza',r=>r.wrongAds+' / '+r.wrongNo],['Fiducia con pubblicità',r=>r.trustAds],['Fiducia senza',r=>r.trustNo],['Userebbe gratis con pubblicità',r=>r.use],['Perché',r=>r.why],['Pubblicità fastidiose',r=>r.bothered],['Annunci visti',r=>r.adImpr],['Clic su annunci',r=>r.adClicks],['Annunci cliccati',r=>r.adClickIds],['Annunci chiusi',r=>r.adCloses],['Chiusi (quali)',r=>r.adCloseIds],['Note',r=>r.note]]};
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length):null;
+const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const stat=(ok,n)=>n?ok?'<span class="st-ok">raggiunto</span>':'<span class="st-no">non raggiunto</span>':'<span class="st-na">nessun dato</span>';
+const kpi=(v,l,s)=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="l">${s}</div></div>`;
+const verdict=(n,ok)=>`<div class="verdict ${n?ok?'ok':'no':'na'}">${n?(ok?'Per ora: criterio raggiunto':'Per ora: criterio non raggiunto')+' (n = '+n+')':'Nessun tester registrato. La tabella si riempie solo con test reali.'}</div>`;
+function summary(m){const R=DB[m],n=R.length;
+ if(m==='a1'){const c=R.filter(r=>r.ok).length,t=R.map(r=>r.time).filter(x=>x!=null),md=med(t),ok=n>0&&c/n>=0.8;
+  const wrong={};R.filter(r=>!r.okNext).forEach(r=>wrong[r.ansNext]=(wrong[r.ansNext]||0)+1);const w=Object.entries(wrong).sort((a,b)=>b[1]-a[1])[0];
+  return verdict(n,ok)+'<div class="kpis">'+kpi(`${c} di ${n}`,'corretti in < 2 min, senza aiuto',`obiettivo ≥ 4 di 5 (80%): ${stat(ok,n)}`)+kpi(md==null?'—':mmss(md*1000),'tempo mediano','')+kpi(`${R.filter(r=>r.help).length} di ${n}`,'aiutati dal moderatore','')+kpi(w?esc(w[0]):'—','errore più comune',w?w[1]+' volte':'')+'</div>'}
+ if(m==='a2'){const po=R.filter(r=>r.pref==='Odisseus').length,aO=avg(R.map(r=>r.trO)),aC=avg(R.map(r=>r.trC)),s=R.filter(r=>r.src>0).length,ok1=n>0&&po/n>=0.7,ok2=aO!=null&&aO>=4;
+  const fac={};R.forEach(r=>r.factors.split(', ').filter(Boolean).forEach(f=>fac[f]=(fac[f]||0)+1));
+  return verdict(n,ok1&&ok2)+'<div class="kpis">'+kpi(pct(po,n),`preferiscono Odisseus (${po} di ${n})`,`obiettivo ≥ 70%: ${stat(ok1,n)}`)+kpi(aO==null?'—':aO.toFixed(1).replace('.',',')+' / 5','fiducia media Odisseus',`obiettivo ≥ 4: ${stat(ok2,n)}`)+kpi(aC==null?'—':aC.toFixed(1).replace('.',',')+' / 5','fiducia media chatbot','per confronto')+kpi(`${s} di ${n}`,'hanno aperto una fonte ufficiale','')+'</div>'+(n?'<p class="muted">Fiducia creata da: '+(Object.entries(fac).map(([k,v])=>esc(k)+' '+v).join(' · ')||'—')+'</p>':'')+(R.some(r=>!r.chatReal)?'<p class="muted" style="color:var(--amber)">Attenzione: alcune righe sono state registrate con il segnaposto, non con una risposta reale di ChatGPT.</p>':'')}
+ const yes=R.filter(r=>r.use==='Sì').length,may=R.filter(r=>r.use==='Forse').length,aA=avg(R.map(r=>r.trustAds)),aN=avg(R.map(r=>r.trustNo)),drop=aA==null?null:aN-aA;
+ const mA=med(R.map(r=>r.tAds).filter(x=>x!=null)),mN=med(R.map(r=>r.tNo).filter(x=>x!=null)),diff=mA!=null&&mN?(mA/mN-1)*100:null,clk=R.filter(r=>r.adClicks>0).length;
+ const ok1=n>0&&yes/n>=0.7,ok2=drop!=null&&drop<=0.5,ok3=diff!=null&&diff<=20,f1=v=>v.toFixed(1).replace('.',',');
+ const bo={};R.forEach(r=>r.bothered.split(', ').filter(Boolean).forEach(x=>bo[x]=(bo[x]||0)+1));
+ return verdict(n,ok1&&ok2&&ok3)+'<div class="kpis">'+kpi(pct(yes,n),`userebbero la versione con pubblicità («Sì», ${yes} di ${n})`,`obiettivo ≥ 70%: ${stat(ok1,n)} · «Forse»: ${pct(may,n)}`)+
+ kpi(drop==null?'—':(drop>0?'−':drop<0?'+':'')+f1(Math.abs(drop)),`fiducia con pubblicità ${aA==null?'—':f1(aA)} vs senza ${aN==null?'—':f1(aN)}`,`obiettivo: calo ≤ 0,5: ${stat(ok2,n)}`)+
+ kpi(diff==null?'—':(diff>=0?'+':'')+Math.round(diff)+'%',`tempo mediano con pubblicità ${mA==null?'—':mmss(mA*1000)} vs senza ${mN==null?'—':mmss(mN*1000)}`,`obiettivo ≤ +20%: ${stat(ok3,n)}`)+
+ kpi(`${clk} di ${n}`,'hanno cliccato almeno un annuncio','')+'</div>'+(n?'<p class="muted">Pubblicità fastidiose: '+(Object.entries(bo).map(([k,v])=>esc(k)+' '+v).join(' · ')||'—')+'</p>':'')}
+function table(m){const C=COLS[m],R=DB[m];return '<thead><tr>'+C.map(c=>`<th scope="col">${c[0]}</th>`).join('')+'</tr></thead><tbody>'+(R.length?R.map(r=>'<tr>'+C.map(c=>`<td>${esc(c[1](r))}</td>`).join('')+'</tr>').join(''):`<tr><td class="empty" colspan="${C.length}">Ancora nessun risultato.</td></tr>`)+'</tbody>'}
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const m=b.dataset.copy,C=COLS[m],clean=v=>String(v??'').replace(/[\t\n\r]+/g,' ');
+ const t=[C.map(c=>c[0]).join('\t')].concat(DB[m].map(r=>C.map(c=>clean(c[1](r))).join('\t'))).join('\n');let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+ $('#rmsg-'+m).textContent=ok?`Copiate ${DB[m].length} righe: incollale nel foglio del team.`:'Copia non riuscita in questo browser.'}));
+$$('[data-clear]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.clear;if(!DB[m].length){$('#rmsg-'+m).textContent='La tabella è già vuota.';return}
+ twoStep(b,'Svuota '+m.toUpperCase(),`Conferma: cancella ${DB[m].length} righe`,()=>{DB[m]=[];saveDB();$('#rmsg-'+m).textContent='Tabella svuotata.';drawMod()})}));
+
+function drawMod(){
+ $('#sessst').innerHTML=S.active?`<b>Tester ${S.n}</b> in corso · <span id="dur">${mmss(Date.now()-S.t0)}</span>${S.setup!=null?' · onboarding in '+S.setup+' s':''}`:'Nessun tester in corso. Avvia prima di registrare.';
+ $('#newt').textContent=S.active?'Nuovo tester':'Avvia tester '+((DB.tester||0)+1);
+ tabs.forEach(m=>{$('#cnt-'+m).textContent=DB[m].length+(DB[m].length===1?' risultato':' risultati');$('#sum-'+m).innerHTML=summary(m);$('#tbl-'+m).innerHTML=table(m)});
+ $$('.preset').forEach(b=>b.setAttribute('aria-pressed',A().preset===PRESETS.find(p=>p.id===b.dataset.p).n));
+ // A1
+ const a1=S.a1;$('#tstart').disabled=!!(a1.t&&!a1.stop);$('#tstop').disabled=!(a1.t&&!a1.stop);
+ const ex=a1.exp||expect();$('#a1exp').textContent=ex.next?`Prossimo: ${byId(ex.next).t}. Dipende da: ${ex.dep.length?ex.dep.map(stepName).join(' o '):'nessun passaggio'}.${a1.exp?' (fotografato all\'avvio del timer)':' (stato attuale dell\'app)'}`:'Nessun prossimo passaggio: lista completata o onboarding non finito.';
+ tick();
+ // A2
+ const a2=S.a2,ph=isPh(DB.chat);$('#chatstate').className='chip '+(ph?'wait':'ok');$('#chatstate').textContent=ph?'Segnaposto in uso: incolla la risposta reale':'Risposta reale salvata';
+ const nextOrd=DB.a2.length%2===0?'A':'B',o=a2.order,f=o?ORD[o]:null;
+ let h='';
+ if(!a2.phase)h=`<p>Prossimo ordine: <b>${nextOrd==='A'?'A · prima il chatbot, poi Odisseus':'B · prima Odisseus, poi il chatbot'}</b> <span class="muted">(alterna in base ai risultati salvati)</span></p>${ph?'<p class="note">Stai ancora usando il segnaposto: incolla la risposta reale di ChatGPT prima del test.</p>':''}<div class="row" style="margin-top:8px"><button class="btn" type="button" data-f2="start">Avvia confronto</button></div>`;
+ else{const stepLbl=['',`1 · ${SCRN[f[0]]}`,`2 · ${SCRN[f[1]]}`,'3 · Valutazione'];
+  h=`<p style="margin:0">Ordine <b>${o==='A'?'A · prima chatbot':'B · prima Odisseus'}</b></p><div class="flow">${[1,2,3].map(i=>`<span class="${i===a2.phase?'cur':i<a2.phase?'past':''}">${stepLbl[i]}</span>`).join('')}</div>`;
+  if(a2.phase<3){const cur=S.screen;h+=`<p class="say">${cur==='chat'?'«Hai chiesto a un chatbot: “I am an Italian student moving to Munich, what bureaucracy do I need to do?”. Leggi la risposta come se fosse per te.»':'«Usa l\'app come faresti davvero, con le tue risposte. Cosa devi fare e quando?»'}</p>`}
+  h+='<div class="row">'+(a2.phase===1?`<button class="btn" type="button" data-f2="next">Mostra il prossimo: ${SCRN[f[1]]} →</button>${a2.base&&a2.t.odi+a2.t.chat<1?'':''}<button class="lnk" type="button" data-f2="flip">Inverti ordine</button>`:a2.phase===2?'<button class="btn" type="button" data-f2="rate">Fine: passa alla valutazione</button>':`<span class="muted" style="font-weight:700">Telefono:</span><span class="phswitch" role="group" aria-label="Schermata sul telefono"><button type="button" data-f2="odi" aria-pressed="${S.screen==='odi'}">Odisseus</button><button type="button" data-f2="chat" aria-pressed="${S.screen==='chat'}">Chatbot</button></span>`)+'<button class="lnk" type="button" data-f2="cancel">Annulla confronto</button></div>'}
+ $('#a2flow').innerHTML=h;$('#a2rate').hidden=a2.phase!==3;
+ const d=a2delta(),on=a2.phase>0;
+ $('#a2live').innerHTML=[['Fonti aperte',on?d.src:'—'],['«Perché» aperti',on?d.why:'—'],['Nascosti aperti',on?d.hid:'—'],['Sullo schermo',on?SCRN[S.screen]:'—']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
+ // A3
+ drawA3();
+}
+function tick(){const a1=S.a1,el=$('#timer');if(!a1.t){el.textContent='2:00';el.classList.remove('over')}else{const ms=(a1.stop||Date.now())-a1.t,rem=120000-ms;el.textContent=rem>=0?mmss(rem):'+'+mmss(-rem);el.classList.toggle('over',rem<0);if(a1.stop)$('#tinfo').textContent='Tempo di risposta: '+Math.round(ms/1000)+' s'}
+ if(!a1.t||!a1.stop)$('#tinfo').textContent=a1.t?'Timer in corso…':'Il timer fotografa la risposta corretta secondo la logica dell\'app nel momento in cui parte.';
+ const du=$('#dur');if(du&&S.active)du.textContent=mmss(Date.now()-S.t0)}
+setInterval(()=>{tick();a3tick()},500);
+
+setTab(tabs.includes(DB.tab)?DB.tab:'a1');drawApp();drawMod();
+})();
+</script>
+</body>
+</html>
