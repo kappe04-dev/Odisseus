@@ -121,7 +121,7 @@ main.dash{flex:1;outline:none;min-width:0}
   .tl-pane{overflow:auto;border-right:1px solid hsl(var(--border));scrollbar-width:thin}
   .detail-pane{overflow:auto;padding:48px 48px 64px}
 }
-@media(min-width:1280px){main.dash{grid-template-columns:420px minmax(0,1fr)}}
+@media(min-width:1280px){main.dash{grid-template-columns:420px minmax(0,1fr) auto}}
 
 /* ---------- Timeline (left pane) ---------- */
 .tlw{padding:24px 16px 24px 12px}
@@ -240,9 +240,21 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
 .ad-close:hover{background:hsl(var(--secondary));color:hsl(var(--foreground))}
 .ad-box{--h:var(--chart-1);display:flex;align-items:center;gap:12px;border:1px solid hsl(var(--h) / .22);border-radius:calc(var(--radius) - 2px);background:hsl(var(--h) / .05);padding:0 10px;overflow:hidden;cursor:pointer;transition:border-color .15s,background-color .15s}
 .ad-box:hover{border-color:hsl(var(--h) / .4);background:hsl(var(--h) / .08)}
-.ad-lb .ad-box{height:60px}
-.ad-art{flex:none;width:40px;height:40px;border-radius:8px;background:hsl(var(--h) / .14);display:grid;place-items:center;color:hsl(var(--h))}
-.ad-art svg{width:28px;height:28px}
+.ad-lb .ad-box{height:90px;padding:0 16px;gap:14px}
+.ad-art{flex:none;width:40px;height:40px;border-radius:8px;background:hsl(var(--h) / .14);overflow:hidden}
+.ad-art img{display:block;width:100%;height:100%;object-fit:cover}
+/* photo creatives: photo as background + dark gradient under the text (white text stays >= 4.5:1) */
+.ad-ph{position:relative;isolation:isolate;background:#1c1c1c;border-color:hsl(var(--h) / .45);color:#fff}
+.ad-ph:hover{background:#1c1c1c;border-color:hsl(var(--h) / .75)}
+.ad-ph>.ad-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ad-ph:hover>.ad-bg{transform:scale(1.04)}
+.ad-ph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0 / .84) 0%,rgb(0 0 0 / .74) 58%,rgb(0 0 0 / .18) 100%)}
+.ad-ph .ad-adv{color:#fff;display:flex;align-items:center;gap:6px;letter-spacing:.01em}
+.ad-ph .ad-head{color:#fff;font-weight:600}
+.ad-ph .ad-sub{color:rgb(255 255 255 / .9)}
+.ad-ph .btn.ad-cta{box-shadow:0 2px 10px rgb(0 0 0 / .35)}
+.ad-logo{flex:none;width:18px;height:18px;border-radius:5px;background:hsl(var(--h));color:#fff;display:inline-grid;place-items:center;font-size:9.5px;font-weight:700;box-shadow:0 0 0 1px rgb(255 255 255 / .35)}
+.ad-lb .ad-head{font-size:16px}
 .ad-txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .ad-adv{font-size:11.5px;font-weight:600;color:hsl(var(--h))}
 .ad-head{font-size:13.5px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -254,16 +266,29 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
 .ad-dots i.on{background:hsl(var(--muted-foreground))}
 .mpu-wrap{max-width:560px;margin:56px auto 0;padding-top:24px;border-top:1px solid hsl(var(--border))}
 .ad-mpu{width:300px;max-width:100%}
-.ad-mpu .ad-box{flex-direction:column;align-items:stretch;justify-content:space-between;width:300px;max-width:100%;height:250px;padding:16px;gap:8px}
-.ad-mpu .ad-art{width:100%;height:80px}
-.ad-mpu .ad-art svg{width:52px;height:52px}
+.ad-mpu .ad-box{flex-direction:column;align-items:stretch;justify-content:flex-end;width:300px;max-width:100%;height:250px;padding:16px;gap:10px}
+.ad-mpu .ad-txt,.ad-sky .ad-txt{flex:none}
+.ad-mpu .ad-ph::before{background:linear-gradient(0deg,rgb(0 0 0 / .88) 0%,rgb(0 0 0 / .76) 62%,rgb(0 0 0 / .05) 100%)}
+.ad-sky .ad-ph::before{background:linear-gradient(0deg,rgb(0 0 0 / .9) 0%,rgb(0 0 0 / .8) 44%,rgb(0 0 0 / .12) 72%,rgb(0 0 0 / 0) 100%)}
 .ad-mpu .ad-head{white-space:normal;font-size:15px;font-weight:600}
 .ad-mpu .btn.ad-cta{width:100%;height:34px}
+.ad-mpu .ad-sub{font-size:12.5px;line-height:1.4}
+/* skyscraper (160×600), right column on wide screens only */
+.sky-pane{display:none}
+@media(min-width:1280px){
+  .sky-pane{display:block;width:193px;overflow:auto;border-left:1px solid hsl(var(--border));padding:24px 16px;scrollbar-width:thin}
+  .sky-pane[hidden]{display:none}
+}
+.ad-sky{width:160px}
+.ad-sky .ad-box{flex-direction:column;align-items:stretch;justify-content:flex-end;width:160px;height:600px;padding:14px 12px;gap:10px}
+.ad-sky .ad-head{white-space:normal;font-size:18px;line-height:1.25}
+.ad-sky .ad-sub{font-size:12.5px;line-height:1.4}
+.ad-sky .btn.ad-cta{width:100%;height:34px}
+.ad-sky .ad-dots{justify-content:center;margin-top:6px}
 .mbar{display:none}
 @media(max-width:639px){
-  .ad-lb .ad-box{height:48px;gap:10px;padding:0 4px 0 8px}
-  .ad-lb .ad-art{width:32px;height:32px}.ad-lb .ad-art svg{width:22px;height:22px}
-  .ad-lb .ad-adv,.ad-dots{display:none}
+  .ad-lb .ad-box{height:56px;gap:10px;padding:0 4px 0 10px}
+    .ad-lb .ad-adv,.ad-dots{display:none}
   .ad-lb .ad-head{font-size:13px}
   .ad-lb .btn.ad-cta{min-height:36px;height:36px;padding:0 10px}
   .ad-close{width:44px;height:44px;margin-right:-10px}.ad-close::before{display:none}
@@ -274,7 +299,7 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:46;height:56px;align-items:center;gap:10px;padding:0 4px 0 12px;background:hsl(var(--background));border-top:1px solid hsl(var(--border));box-shadow:0 -4px 12px rgb(0 0 0 / .06)}
   .mbar[hidden]{display:none}
   .mbar .ad-tag{position:absolute;top:2px;left:12px;font-size:9px}
-  .mbar .ad-art{width:32px;height:32px;margin-top:8px}.mbar .ad-art svg{width:22px;height:22px}
+  .mbar .ad-art{width:36px;height:36px;margin-top:8px;border-radius:6px}
   .mbar .ad-txt{margin-top:8px;cursor:pointer}
   .mbar .ad-head{font-size:13px;display:block}
   .mbar .ad-adv{font-size:11px}
@@ -285,8 +310,8 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
 /* ---------- Ads: pop-up dialog + settings ---------- */
 .ad-dialog .ad-box{cursor:default;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;gap:14px}
 .ad-dialog .ad-box:hover{background:none}
-.ad-dialog .ad-art{width:100%;height:120px;border-radius:calc(var(--radius) - 2px)}
-.ad-dialog .ad-art svg{width:72px;height:72px}
+.ad-dialog .ad-art{width:100%;height:180px;border-radius:calc(var(--radius) - 2px)}
+@media(max-width:639px){.ad-dialog .ad-art{height:150px}}
 .ad-dialog .btn.ad-cta{height:36px;font-size:14px;padding:0 16px}
 .adv-row{display:flex;align-items:center;gap:10px}
 .adv-logo{width:32px;height:32px;border-radius:8px;background:hsl(var(--h));color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
@@ -355,6 +380,7 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
 <main id="main" class="dash" tabindex="-1">
   <section class="tl-pane" id="tlpane" aria-label="Your timeline"></section>
   <section class="detail-pane" id="detail" aria-label="Document details" aria-live="off"></section>
+  <div class="sky-pane" id="sky" hidden></div>
 </main>
 <aside class="mbar" id="mbar" aria-label="Advertisement" hidden></aside>
 <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
@@ -450,22 +476,16 @@ const firstTxt=s=>'Do '+waitFor(s).map(x=>x.sh).join(' and ')+' first';
 
 /* ---------- invented advertisers (no real brands, no real links) ---------- */
 const ADV={
- bank:{adv:'Example Bank',t:'Online account with an app in Italian',d:'Open your account from your phone in minutes, German IBAN included.',art:'card',h:'var(--chart-1)'},
- kv:{adv:'Demo Health Fund',t:'Health insurance with support in Italian',d:'For newly arrived students and workers.',art:'health',h:'var(--chart-2)'},
- anm:{adv:'EasyTranslate Demo',t:'We go with you to your Anmeldung appointment',d:'Italian–German interpreter, by booking.',art:'chat',h:'var(--chart-3)'},
- sim:{adv:'Test SIM',t:'Your German number in 5 minutes',d:'A SIM for new arrivals in Germany, activated online.',art:'sim',h:'var(--chart-4)'},
- move:{adv:'Demo Movers',t:'Ship your boxes from Italy',d:'Pickup from your home, delivery in Germany.',art:'box',h:'28 90% 33%'},
- de:{adv:'Demo German Course',t:'German for bureaucracy in 4 weeks',d:'Evening classes online, levels A1–B1.',art:'book',h:'var(--chart-5)'}
-};
-const ART={
- card:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="14" width="52" height="36" rx="6" fill="currentColor" fill-opacity=".15"/><path d="M6 24h52"/><rect x="13" y="32" width="10" height="8" rx="2" fill="currentColor"/><path d="M36 40h14"/></svg>',
- health:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="currentColor" fill-opacity=".15"/><path d="M32 26v14M25 33h14" stroke-linecap="round"/></svg>',
- chat:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 12h30v20H18l-8 7v-7H6z" fill="currentColor" fill-opacity=".15"/><path d="M28 30h30v20h-4v7l-8-7H28z" fill="currentColor" fill-opacity=".3"/><text x="13" y="27" font-size="11" font-family="sans-serif" font-weight="700" fill="currentColor" stroke="none">IT</text><text x="36" y="45" font-size="11" font-family="sans-serif" font-weight="700" fill="currentColor" stroke="none">DE</text></svg>',
- sim:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M16 6h22l12 12v38a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity=".15"/><rect x="22" y="26" width="20" height="22" rx="3" fill="currentColor" fill-opacity=".35"/><path d="M22 37h20M32 26v22"/></svg>',
- box:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 20 32 8l24 12v26L32 58 8 46z" fill="currentColor" fill-opacity=".15"/><path d="M8 20l24 12 24-12M32 32v26"/><path d="M20 14l24 12v8" stroke-linecap="round"/></svg>',
- book:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 12h18a6 6 0 0 1 6 6v36a5 5 0 0 0-5-5H8z" fill="currentColor" fill-opacity=".15"/><path d="M56 12H38a6 6 0 0 0-6 6v36a5 5 0 0 1 5-5h19z" fill="currentColor" fill-opacity=".3"/><text x="38" y="36" font-size="11" font-family="sans-serif" font-weight="700" fill="currentColor" stroke="none">DE</text></svg>'
+ bank:{adv:'Example Bank',t:'Online account with an app in Italian',d:'Open your account from your phone in minutes, German IBAN included.',img:'ad-images/bank-card-laptop.jpg',alt:'person holding a payment card next to a laptop',pos:'50% 20%',h:'var(--chart-1)'},
+ kv:{adv:'Demo Health Fund',t:'Health insurance with support in Italian',d:'For newly arrived students and workers.',img:'ad-images/health-doctor.jpg',alt:'doctor with a stethoscope sitting at his desk',pos:'center',h:'var(--chart-2)'},
+ anm:{adv:'EasyTranslate Demo',t:'We go with you to your Anmeldung appointment',d:'Italian–German interpreter, by booking.',img:'ad-images/translate-documents.jpg',alt:'two people reviewing documents together at a table',pos:'center',h:'var(--chart-3)'},
+ sim:{adv:'Test SIM',t:'Your German number in 5 minutes',d:'A SIM for new arrivals in Germany, activated online.',img:'ad-images/sim-phone-hand.jpg',alt:'hand holding a smartphone',pos:'35% center',h:'var(--chart-4)'},
+ move:{adv:'Demo Movers',t:'Ship your boxes from Italy',d:'Pickup from your home, delivery in Germany.',img:'ad-images/movers-boxes.jpg',alt:'moving boxes in a living room',pos:'center',h:'28 90% 33%'},
+ de:{adv:'Demo German Course',t:'German for bureaucracy in 4 weeks',d:'Evening classes online, levels A1–B1.',img:'ad-images/german-classroom.jpg',alt:'students reading textbooks in a classroom',pos:'center',h:'var(--chart-5)'}
 };
 const initials=s=>s.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const adImg=(k,cls='')=>{const a=ADV[k];return `<img${cls?` class="${cls}"`:''} src="${a.img}" alt="Advertisement image: ${esc(a.alt)}" loading="lazy" decoding="async" style="object-position:${a.pos}">`};
+const adAdv=a=>`<span class="ad-adv"><span class="ad-logo" aria-hidden="true">${initials(a.adv)}</span>${esc(a.adv)}</span>`;
 const TEST_NOTE='Test ad: this is a prototype, the advertiser does not exist.';
 
 /* ---------- banners: leaderboard, 300×250 rectangle, mobile sticky ---------- */
@@ -474,7 +494,7 @@ const closeBtn=(slot,k,sz=14)=>`<button class="ad-close" type="button" data-a="b
 const LB=Object.keys(ADV);let lbI=0,lbPause=false;
 function renderLB(){const el=$('#lb'),k=LB[lbI],a=ADV[k],on=adOK()&&!closedB.lb;
  el.innerHTML=on?`<aside class="ad-slot ad-lb" aria-label="Advertisement"><div class="ad-meta"><span class="ad-tag">Ad · ${esc(a.adv)}</span><span style="display:flex;align-items:center;gap:8px"><span class="ad-dots" aria-hidden="true">${LB.map((_,i)=>`<i class="${i===lbI?'on':''}"></i>`).join('')}</span>${closeBtn('lb',k)}</span></div>
- <div class="ad-box" style="--h:${a.h}" data-a="bopen" data-ad="${k}"><span class="ad-art" aria-hidden="true">${ART[a.art]}</span><span class="ad-txt"><span class="ad-adv">${esc(a.adv)}</span><span class="ad-head">${esc(a.t)}</span></span><button class="btn sm ad-cta" type="button" data-a="bopen" data-ad="${k}" aria-label="Learn more: ${esc(a.adv)} (ad)">Learn more</button></div></aside>`:'';
+ <div class="ad-box ad-ph" style="--h:${a.h}" data-a="bopen" data-ad="${k}">${adImg(k,'ad-bg')}<span class="ad-txt">${adAdv(a)}<span class="ad-head">${esc(a.t)}</span></span><button class="btn sm ad-cta" type="button" data-a="bopen" data-ad="${k}" aria-label="Learn more: ${esc(a.adv)} (ad)">Learn more</button></div></aside>`:'';
  el.hidden=!on}
 setInterval(()=>{if(lbPause||$('#lb').hidden||document.hidden)return;lbI=(lbI+1)%LB.length;renderLB()},8000);
 $('#lb').addEventListener('mouseenter',()=>lbPause=true);$('#lb').addEventListener('mouseleave',()=>lbPause=false);
@@ -482,10 +502,20 @@ $('#lb').addEventListener('focusin',()=>lbPause=true);$('#lb').addEventListener(
 const MPU_FOR={bank:'bank',kv:'kv',imm:'kv',anm:'anm',wgb:'move',emp:'de',tax:'de',rf:'sim',aire:'move'};
 function mpuHTML(s){if(!adOK()||closedB.mpu)return '';const k=MPU_FOR[s.id]||'de',a=ADV[k];
  return `<div class="mpu-wrap"><aside class="ad-slot ad-mpu" aria-label="Advertisement"><div class="ad-meta"><span class="ad-tag">Ad</span>${closeBtn('mpu',k)}</div>
- <div class="ad-box" style="--h:${a.h}" data-a="bopen" data-ad="${k}"><span class="ad-art" aria-hidden="true">${ART[a.art]}</span><span class="ad-txt"><span class="ad-adv">${esc(a.adv)}</span><span class="ad-head">${esc(a.t)}</span><span class="ad-sub">${esc(a.d)}</span></span><button class="btn sm ad-cta" type="button" data-a="bopen" data-ad="${k}" aria-label="Learn more: ${esc(a.adv)} (ad)">Learn more</button></div></aside></div>`}
+ <div class="ad-box ad-ph" style="--h:${a.h}" data-a="bopen" data-ad="${k}">${adImg(k,'ad-bg')}<span class="ad-txt" style="gap:4px">${adAdv(a)}<span class="ad-head">${esc(a.t)}</span><span class="ad-sub">${esc(a.d)}</span></span><button class="btn sm ad-cta" type="button" data-a="bopen" data-ad="${k}" aria-label="Learn more: ${esc(a.adv)} (ad)">Learn more</button></div></aside></div>`}
 function renderMbar(){const el=$('#mbar'),on=adOK()&&!closedB.mbar,a=ADV.sim;
  el.hidden=!on;document.body.classList.toggle('has-mbar',on);
- el.innerHTML=on?`<span class="ad-tag">Ad</span><span class="ad-art" style="--h:${a.h}" aria-hidden="true">${ART[a.art]}</span><span class="ad-txt" data-a="bopen" data-ad="sim"><span class="ad-adv" style="--h:${a.h}">${esc(a.adv)}</span><span class="ad-head">${esc(a.t)}</span></span><button class="btn sm ad-cta" style="--h:${a.h}" type="button" data-a="bopen" data-ad="sim" aria-label="Learn more: ${esc(a.adv)} (ad)">Learn more</button>${closeBtn('mbar','sim',16)}`:''}
+ el.innerHTML=on?`<span class="ad-tag">Ad</span><span class="ad-art" style="--h:${a.h}">${adImg('sim')}</span><span class="ad-txt" data-a="bopen" data-ad="sim"><span class="ad-adv" style="--h:${a.h}">${esc(a.adv)}</span><span class="ad-head">${esc(a.t)}</span></span><button class="btn sm ad-cta" style="--h:${a.h}" type="button" data-a="bopen" data-ad="sim" aria-label="Learn more: ${esc(a.adv)} (ad)">Learn more</button>${closeBtn('mbar','sim',16)}`:''}
+
+const SKY=['bank','de','move'];let skyI=0,skyPause=false;
+function renderSky(){const el=$('#sky'),k=SKY[skyI],a=ADV[k],on=adOK()&&!closedB.sky;
+ el.innerHTML=on?`<aside class="ad-slot ad-sky" aria-label="Advertisement"><div class="ad-meta"><span class="ad-tag">Ad</span>${closeBtn('sky',k)}</div>
+ <div class="ad-box ad-ph" style="--h:${a.h}" data-a="bopen" data-ad="${k}">${adImg(k,'ad-bg')}<span class="ad-txt" style="gap:6px">${adAdv(a)}<span class="ad-head">${esc(a.t)}</span><span class="ad-sub">${esc(a.d)}</span></span><button class="btn sm ad-cta" type="button" data-a="bopen" data-ad="${k}" aria-label="Learn more: ${esc(a.adv)} (ad)">Learn more</button></div>
+ <span class="ad-dots" aria-hidden="true">${SKY.map((_,i)=>`<i class="${i===skyI?'on':''}"></i>`).join('')}</span></aside>`:'';
+ el.hidden=!on}
+setInterval(()=>{const el=$('#sky');if(skyPause||el.hidden||!el.getClientRects().length||document.hidden)return;skyI=(skyI+1)%SKY.length;renderSky()},10000);
+$('#sky').addEventListener('mouseenter',()=>skyPause=true);$('#sky').addEventListener('mouseleave',()=>skyPause=false);
+$('#sky').addEventListener('focusin',()=>skyPause=true);$('#sky').addEventListener('focusout',()=>skyPause=false);
 
 /* ---------- header + profile popover ---------- */
 function renderHeader(){const b=$('#pbtn');
@@ -553,7 +583,7 @@ function render(opts={}){renderHeader();
  L.innerHTML=vTimeline();R.innerHTML=vDetail();
  L.scrollTop=ly;R.scrollTop=opts.top?0:ry;
  document.body.classList.toggle('m-open',ui.mOpen&&isMobile());
- renderLB();renderMbar();syncInert();
+ renderLB();renderSky();renderMbar();syncInert();
  if(lastK){const el=$(`[data-k="${lastK}"]`);if(el&&!stack.length)el.focus({preventScroll:true});lastK=null}
  if(opts.reveal&&!isMobile()){const r=$('.ti.is-sel');if(r){const rb=r.getBoundingClientRect(),bb=L.getBoundingClientRect();if(rb.top<bb.top||rb.bottom>bb.bottom)r.scrollIntoView({block:'nearest'})}}}
 
@@ -572,7 +602,7 @@ function closeTop(){const m=stack.pop();if(!m)return;m.onClose&&m.onClose();m.el
  if(!t||t.closest('[inert]'))t=ui.mOpen&&isMobile()?$('#docT'):$('#main');
  t&&t.focus({preventScroll:true})}
 function syncInert(){const any=stack.length>0,mo=ui.mOpen&&isMobile();
- ['.site-h','#lb','#tlpane'].forEach(s=>{const e=$(s);if(e)e.inert=any||mo});
+ ['.site-h','#lb','#tlpane','#sky'].forEach(s=>{const e=$(s);if(e)e.inert=any||mo});
  $('#mbar').inert=any;
  $('#detail').inert=any;
  stack.forEach((m,i)=>m.el.inert=i<stack.length-1);document.documentElement.classList.toggle('lock',any||mo)}
@@ -618,7 +648,7 @@ function maybeAd(ctx){if(!st.ads||stack.length||popOpen||Date.now()-lastAdAt<AD_
  lastAdAt=Date.now();openAd(adKeyFor(ctx),false);return true}
 function adBody(k,info){const a=ADV[k];
  if(info)return `<div class="ad-body" style="display:flex;flex-direction:column;gap:14px"><span class="info-ic">${ico('info',20)}</span><h2 class="dlg-t" id="adT">Test ad</h2><p class="dlg-d" id="adD">${TEST_NOTE}</p><p class="muted xs">“${esc(a.adv)}” is an invented name: this button doesn't lead anywhere.</p><div class="dlg-f"><button class="btn" type="button" data-a="close" data-k="adok">Back to the app</button></div></div>`;
- return `<div class="ad-body ad-box" style="--h:${a.h}"><div class="ad-art" aria-hidden="true">${ART[a.art]}</div>
+ return `<div class="ad-body ad-box" style="--h:${a.h}"><div class="ad-art">${adImg(k)}</div>
   <div class="adv-row"><span class="adv-logo" aria-hidden="true">${initials(a.adv)}</span><div><div class="adv-name">${esc(a.adv)}</div><div class="muted xs">Advertiser · sponsored</div></div></div>
   <div><h2 class="dlg-t" id="adT">${esc(a.t)}</h2><p class="dlg-d" id="adD" style="margin-top:4px">${esc(a.d)}</p></div>
   <div class="dlg-f"><button class="btn ad-cta" type="button" data-a="adinfo" data-ad="${k}" data-k="adcta">Learn more ${ico('arrow',16)}</button></div></div>`}
