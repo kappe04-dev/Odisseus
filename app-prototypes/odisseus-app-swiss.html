@@ -10,7 +10,6 @@
 <style>
 :root{
  --background:0 0% 100%;--foreground:240 10% 3.9%;
- --card:0 0% 100%;--card-foreground:240 10% 3.9%;
  --popover:0 0% 100%;--popover-foreground:240 10% 3.9%;
  --primary:240 5.9% 10%;--primary-foreground:0 0% 98%;
  --secondary:240 4.8% 95.9%;--secondary-foreground:240 5.9% 10%;
@@ -70,14 +69,6 @@ h1,h2,h3{letter-spacing:-.025em;font-weight:600;line-height:1.2}
 .badge-warning{background:hsl(var(--warning-bg));border-color:hsl(var(--warning-border));color:hsl(var(--warning))}
 .badge .i{width:12px;height:12px}
 
-/* card */
-.card{background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:calc(var(--radius) + 4px);box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.card-header{padding:24px 24px 0;display:flex;flex-direction:column;gap:6px}
-.card-title{font-size:18px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
-.card-desc{color:hsl(var(--muted-foreground));font-size:14px}
-.card-content{padding:20px 24px 24px}
-.card-footer{padding:0 24px 24px;display:flex;align-items:center;gap:8px}
-@media(max-width:640px){.card-header{padding:20px 16px 0}.card-content{padding:16px 16px 20px}.card-footer{padding:0 16px 20px}}
 
 /* progress */
 .progress{position:relative;height:8px;width:100%;overflow:hidden;border-radius:9999px;background:hsl(var(--secondary))}
@@ -89,8 +80,23 @@ h1,h2,h3{letter-spacing:-.025em;font-weight:600;line-height:1.2}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.02em;flex:none}
 .logo-mark{width:28px;height:28px;border-radius:calc(var(--radius) - 2px);background:hsl(var(--primary));color:hsl(var(--primary-foreground));display:grid;place-items:center}
 .hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px}
-@media(max-width:640px){.hdr{padding:0 16px;gap:8px}#hdr-prof{display:none!important}#redo .lbl{display:none}#redo{width:44px;padding:0}}
-@media(min-width:641px){#redo .i{display:none}}
+/* profile popover */
+.prof-wrap{position:relative}
+#prof-btn{gap:6px}
+#prof-btn .i{width:14px;height:14px}
+#prof-btn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.chev{transition:transform .15s}
+.pop{position:absolute;right:0;top:calc(100% + 8px);z-index:45;width:300px;padding:16px;background:hsl(var(--popover));color:hsl(var(--popover-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius);box-shadow:0 4px 12px rgba(0,0,0,.08);animation:bnfade .15s ease}
+.pop-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.pop-h h2{font-size:14px;font-weight:600}
+.pop .bn-x{position:static;transform:none}
+.pop-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pop-f>div{display:flex;flex-direction:column}
+.label{font-size:12.5px;font-weight:500;line-height:1.2;color:hsl(var(--muted-foreground))}
+.input{display:block;width:100%;height:36px;margin-top:6px;padding:0 10px;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:hsl(var(--background));font:inherit;font-size:14px;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.input:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
+@media(max-width:640px){.hdr{padding:0 16px;gap:8px}#prof-btn .lbl,#prof-btn .chev{display:none}#prof-btn{width:44px;padding:0}.pop{position:fixed;left:16px;right:16px;top:calc(var(--header-h) + 8px);width:auto}}
+@media(min-width:641px){#prof-btn .ico{display:none}}
 main{flex:1}
 
 /* timeline page */
@@ -140,25 +146,6 @@ a.tl-src:hover{color:hsl(var(--foreground));text-decoration:underline}
 .linkbtn:hover{color:hsl(var(--foreground))}
 @media(max-width:640px){.tlw{padding:28px 16px 40px}.tl-head{margin-bottom:28px}.tl-head h1{font-size:22px}.tl-prof{display:block}}
 
-/* onboarding */
-.onb{max-width:560px;margin:48px auto 64px;padding:0 16px}
-@media(max-width:640px){.onb{margin:24px auto 40px}}
-.onb .card-title{font-size:22px}
-.onb-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:12px 16px;border:1px solid hsl(var(--border));border-radius:var(--radius);text-align:left;transition:border-color .15s,background-color .15s}
-.opt:hover{background:hsl(var(--accent))}
-.opt[aria-checked=true]{border-color:hsl(var(--primary));box-shadow:0 0 0 1px hsl(var(--primary))}
-.opt:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
-.radio{width:16px;height:16px;border-radius:9999px;border:1px solid hsl(var(--primary));flex:none;display:grid;place-items:center}
-.opt[aria-checked=true] .radio::after{content:"";width:8px;height:8px;border-radius:9999px;background:hsl(var(--primary))}
-.opt-l{display:flex;flex-direction:column;font-weight:500}
-.opt-l small{font-size:13px;font-weight:400;color:hsl(var(--muted-foreground))}
-.label{font-size:14px;font-weight:500;line-height:1}
-.input{display:block;width:100%;height:40px;margin-top:8px;padding:0 12px;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:hsl(var(--background));font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.input:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
-.onb .card-footer{justify-content:space-between}
-.onb-disc{text-align:center;margin-top:16px}
 /* modal: overlay + dialog */
 .modal{position:fixed;inset:0;z-index:50}
 .overlay{position:absolute;inset:0;background:rgba(0,0,0,.8);opacity:0;transition:opacity .15s}
@@ -253,8 +240,17 @@ a.tl-src:hover{color:hsl(var(--foreground));text-decoration:underline}
  <div class="hdr">
   <span class="logo"><span class="logo-mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg></span>Odisseus</span>
   <div class="hdr-right">
-   <span class="badge badge-secondary" id="hdr-prof" hidden></span>
-   <button class="btn btn-outline btn-sm" id="redo" type="button" hidden aria-label="Change profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="lbl">Change profile</span></button>
+   <div class="prof-wrap"><button class="btn btn-secondary btn-sm" id="prof-btn" type="button" aria-expanded="false" aria-controls="prof-pop"><svg class="i ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="lbl" id="prof-lbl"></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="pop" id="prof-pop" role="group" aria-labelledby="pop-t" hidden>
+     <div class="pop-h"><h2 id="pop-t">Your profile</h2><button class="bn-x" type="button" id="pop-x" aria-label="Close profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+     <p class="xs muted">Your list updates as you change these.</p>
+     <div class="pop-f">
+      <div><label class="label" for="pf-who">Moving to</label><select class="input" id="pf-who"><option value="s">Study</option><option value="w">Work</option><option value="b">Both</option></select></div>
+      <div><label class="label" for="pf-city">City</label><select class="input" id="pf-city"><option value="mu">Munich</option><option value="be">Berlin</option><option value="xx">Another city</option></select></div>
+      <div><label class="label" for="pf-arr">Arrival date</label><input class="input" type="date" id="pf-arr"></div>
+      <div><label class="label" for="pf-long">Stay &gt; 12 months</label><select class="input" id="pf-long"><option value="y">Yes</option><option value="n">No</option></select></div>
+     </div>
+    </div></div>
    <button class="btn btn-ghost btn-icon" id="gear" type="button" aria-label="Settings" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
  </div>
 </header>
@@ -312,7 +308,6 @@ const IC={
  check:'<path d="M20 6 9 17l-5-5"/>',
  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
- arrowL:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
  arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
  ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
@@ -337,12 +332,6 @@ const STEPS=[
 ];
 const S=id=>STEPS.find(x=>x.id===id);
 const PROF={s:'Student',w:'Worker',b:'Student and worker'};
-const Q=[
- {k:'who',q:'Why are you moving to Germany?',o:[['s','To study'],['w','To work'],['b','Study and work']],h:'We only show you the steps that apply to you.'},
- {k:'city',q:'Which city will you live in?',o:[['mu','Munich'],['be','Berlin'],['xx','Another city']],h:'This tells us the right office and official source for you.'},
- {k:'arr',q:'When do you arrive (or when did you arrive)?',date:1,h:'Deadlines are calculated from this date.'},
- {k:'long',q:'Do you plan to stay more than 12 months?',o:[['y','Yes','AIRE registration required'],['n','No, less than a year']],h:'Some obligations depend on how long you stay.'}
-];
 /* document pop-up copy: derived from the step data; details always on the official source */
 const DOC={
  wgb:{what:'A short form in which your landlord (or main tenant) confirms in writing that you live at the address. The city will not register you without it.',
@@ -373,16 +362,17 @@ const unlocksOf=(p,id)=>mineOf(p).filter(s=>s.needs.includes(id));
 const levelOf=(s,p)=>{const m=mineOf(p).map(x=>x.id);const ns=s.needs.filter(n=>m.includes(n));return ns.length?1+Math.max(...ns.map(n=>levelOf(S(n),p))):0};
 
 /* ---------- state + persistence (user's own progress only) ---------- */
-const KEY='odisseus-zinc-state-en';
-const fresh=()=>({scr:'q',qi:0,p:{who:'',city:'',arr:today(),long:''},done:{}});
+const KEY='odisseus-zinc-state-v3';
+/* default profile: student in Munich, arriving today, staying more than 12 months; editable from the header */
+const fresh=()=>({p:{who:'s',city:'mu',arr:today(),long:'y'},done:{}});
+const PF={who:['s','w','b'],city:['mu','be','xx'],long:['y','n']};
+const validP=p=>{const f=fresh().p,o={...f,...(p||{})};Object.keys(PF).forEach(k=>{if(!PF[k].includes(o[k]))o[k]=f[k]});if(!/^\d{4}-\d{2}-\d{2}$/.test(o.arr))o.arr=f.arr;return o};
 let app=fresh(), settings={ads:true};
 const ui={doc:null};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');
- if(o&&o.app&&o.app.p){const f=fresh();app={scr:o.app.scr==='list'?'list':'q',qi:+o.app.qi||0,p:{...f.p,...o.app.p},done:o.app.done||{}}}
+ if(o&&o.app)app={p:validP(o.app.p),done:o.app.done||{}};
+ else{const old=JSON.parse(localStorage.getItem('odisseus-zinc-state-en')||'null');if(old&&old.app&&old.app.done)app.done=old.app.done} /* migrate ticks only */
  if(o&&o.settings)settings.ads=o.settings.ads!==false}catch(e){}
-const complete=p=>!!(p.who&&p.city&&p.arr&&p.long);
-if(app.scr==='list'&&!complete(app.p))app.scr='q';
-app.qi=Math.max(0,Math.min(Q.length-1,app.qi||0));
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({app,settings}))}catch(e){}};
 
 const city=()=>CITY[app.p.city]||CITY.xx;
@@ -413,16 +403,6 @@ function dueBadge(s){const n=daysLeft(s);
  return '<span class="badge badge-secondary">in '+plural(n,'day')+'</span>'}
 
 /* ---------- views ---------- */
-function vQ(){const q=Q[app.qi],v=app.p[q.k],pct=Math.round((app.qi+1)/Q.length*100);
- return '<div class="onb"><section class="card" aria-labelledby="qq">'+
- '<div class="card-header"><div class="onb-meta"><span class="xs muted mono">Question '+(app.qi+1)+' of '+Q.length+'</span><span class="xs muted mono">'+pct+'%</span></div>'+
- '<div class="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'+
- '<h1 class="card-title" id="qq" tabindex="-1" style="margin-top:16px">'+esc(q.q)+'</h1><p class="card-desc">'+esc(q.h)+'</p></div>'+
- '<div class="card-content">'+(q.date?'<label class="label" for="arr">Arrival date</label><input class="input" type="date" id="arr" value="'+esc(v)+'">':
- '<div class="opts" role="radiogroup" aria-labelledby="qq">'+q.o.map(o=>'<button class="opt" type="button" role="radio" data-o="'+o[0]+'" aria-checked="'+(v===o[0])+'" tabindex="'+((v?v===o[0]:o===q.o[0])?0:-1)+'"><span class="radio" aria-hidden="true"></span><span class="opt-l">'+esc(o[1])+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></button>').join('')+'</div>')+'</div>'+
- '<div class="card-footer">'+(app.qi?'<button class="btn btn-outline" id="qb" type="button">'+I('arrowL')+'Back</button>':'<span></span>')+
- '<button class="btn btn-default" id="qn" type="button" '+(v?'':'disabled')+'>'+(app.qi<Q.length-1?'Next':'Create my list')+I('arrowR')+'</button></div>'+
- '</section><p class="xs muted onb-disc">General information from official sources, not legal advice.</p></div>'}
 
 function vItem(s,nx,first){const st=statusOf(s,nx),D=st==='done',L=st==='lock',src=srcOf(s);
  return '<li class="tl-i is-'+st+'"><span class="tip-wrap"><button class="tl-node" type="button" role="checkbox" data-node="'+s.id+'" aria-checked="'+D+'" aria-label="'+esc(s.s)+' done"'+(L?' aria-disabled="true" aria-describedby="tip-'+s.id+'"':'')+'><span class="dot">'+(D?I('check'):L?I('lock'):'')+'</span></button>'+
@@ -458,8 +438,9 @@ function vDoc(id){const s=S(id),c=city(),nx=nextOf(app.p,app.done),st=statusOf(s
  '<button class="dialog-x" type="button" data-dismiss aria-label="Close">'+I('x')+'</button>'}
 
 /* ---------- render ---------- */
-function renderHeader(){const L=app.scr==='list',b=$('#hdr-prof');$('#redo').hidden=!L;b.hidden=!L;if(L)b.textContent=profText()}
-function render(){renderHeader();$('#main').innerHTML=app.scr==='q'?vQ():vTimeline();renderBanners()}
+function renderHeader(){$('#prof-lbl').textContent=profText();$('#prof-btn').setAttribute('aria-label','Your profile: '+profText());
+ ['who','city','arr','long'].forEach(k=>{const f=$('#pf-'+k);if(f.value!==app.p[k])f.value=app.p[k]})}
+function render(){renderHeader();$('#main').innerHTML=vTimeline();renderBanners()}
 function untick(id){app.done[id]=false;mine().filter(s=>s.needs.includes(id)&&app.done[s.id]).forEach(s=>untick(s.id))}
 function toggle(id){if(app.done[id]){untick(id);return false}if(!locked(S(id))){app.done[id]=true;return true}return null}
 function doToggle(id){const r=toggle(id);if(r===null){announce(firstText(S(id)));return}
@@ -517,7 +498,7 @@ const artSVG=id=>'<svg viewBox="0 0 160 90" aria-hidden="true" preserveAspectRat
 /* one small, non-blocking banner under the header; rotates between invented advertisers */
 const ROT=Object.keys(ADS);let adI=0,adTimer=0,toastTimer=0;
 let adClosed=false;try{adClosed=sessionStorage.getItem('odisseus-zinc-banner')==='closed'}catch(e){}
-const bnOn=()=>settings.ads&&app.scr==='list'&&!adClosed;
+const bnOn=()=>settings.ads&&!adClosed;
 function bnHTML(id){const a=ADS[id];
  return '<aside class="bn bn-fade" aria-label="Advertisement"><div class="bn-art">'+artSVG(id)+'</div><div class="bn-txt"><span class="bn-adv"><span class="bn-tag">Ad</span>'+esc(a.adv)+'</span><span class="bn-h">'+esc(a.h)+'</span></div>'+
  '<button class="btn btn-outline btn-sm" type="button" data-bnad="'+id+'">Learn more</button><button class="bn-x" type="button" id="bn-close" aria-label="Close ad from '+esc(a.adv)+'">'+I('x')+'</button></aside>'}
@@ -529,32 +510,31 @@ function showToast(id){const t=$('#toast');$('#toast-adv').textContent=ADS[id].a
 function hideToast(){clearTimeout(toastTimer);$('#toast').hidden=true}
 
 /* ---------- events ---------- */
-function goList(){app.scr='list';persist();render();$('#tl-h').focus({preventScroll:true});window.scrollTo(0,0)}
-function goQ(){app.scr='q';persist();render();$('#qq').focus();window.scrollTo(0,0)}
+const pop=()=>$('#prof-pop');
+function setPop(open,focus){pop().hidden=!open;$('#prof-btn').setAttribute('aria-expanded',open);if(open)$('#pf-who').focus();else if(focus)$('#prof-btn').focus()}
 document.addEventListener('click',e=>{
+ if(!pop().hidden&&!e.target.closest('.prof-wrap'))setPop(false);
  if(e.target.matches('[data-overlay]')){closeAny(e.target.closest('.modal').id);return}
  const b=e.target.closest('button,a');if(!b)return;
  if(b.hasAttribute('data-dismiss')){closeAny(b.closest('.modal').id)}
- else if(b.dataset.o){app.p[Q[app.qi].k]=b.dataset.o;persist();render();const f=$('[data-o="'+b.dataset.o+'"]');f&&f.focus()}
- else if(b.id==='qn'){if(app.qi<Q.length-1){app.qi++;goQ()}else goList()}
- else if(b.id==='qb'){app.qi--;goQ()}
+ else if(b.id==='prof-btn'){setPop(pop().hidden)}
+ else if(b.id==='pop-x'){setPop(false,true)}
  else if(b.dataset.node){const id=b.dataset.node;if(b.getAttribute('aria-disabled')==='true'){b.focus();announce(firstText(S(id)));return}
   doToggle(id);const n=$('#main [data-node="'+id+'"]');n&&n.focus({preventScroll:true})}
  else if(b.dataset.doc){openDoc(b.dataset.doc,b)}
  else if(b.id==='doc-tick'){doToggle(ui.doc);const t=$('#doc-tick');t&&t.focus()}
  else if(b.id==='hid-open'){$('#hid-list').innerHTML=hiddenSteps().map(s=>'<li>'+I('eyeOff')+'<div><div style="font-weight:500">'+esc(s.s)+'</div><div class="xs muted">'+whyHidden(s)+'</div></div></li>').join('');openModal('hidmodal',null,b)}
- else if(b.id==='redo'){app.qi=0;goQ()}
  else if(b.id==='gear'){openModal('setmodal','#ads-switch',b)}
  else if(b.id==='ads-switch'){settings.ads=!settings.ads;b.setAttribute('aria-checked',settings.ads);persist();renderBanners();announce(settings.ads?'Ads on':'Ads off')}
  else if(b.dataset.bnad){showToast(b.dataset.bnad)}
  else if(b.id==='toast-x'){hideToast();const l=$('#lead-slot [data-bnad]');l&&l.focus()}
  else if(b.id==='bn-close'){adClosed=true;try{sessionStorage.setItem('odisseus-zinc-banner','closed')}catch(e){}renderBanners();($('#tl-h')||$('#main')).focus({preventScroll:true});announce('Ad closed')}
 });
-document.addEventListener('change',e=>{if(e.target.id==='arr'){app.p.arr=e.target.value||today();persist();const q=$('#qn');if(q)q.disabled=!app.p.arr}});
-document.addEventListener('keydown',e=>{
- const o=e.target.closest&&e.target.closest('.opt');if(!o)return;
- const d=['ArrowDown','ArrowRight'].includes(e.key)?1:['ArrowUp','ArrowLeft'].includes(e.key)?-1:0;if(!d)return;e.preventDefault();
- const all=$$('.opt');all[(all.indexOf(o)+d+all.length)%all.length].click()});
+/* profile fields update the timeline live */
+const onProf=e=>{const m=/^pf-(who|city|arr|long)$/.exec(e.target.id);if(!m)return;const v=m[1]==='arr'?(e.target.value||today()):e.target.value;
+ if(app.p[m[1]]===v)return;app.p[m[1]]=v;persist();render();announce('List updated: '+plural(mine().length,'document'))};
+document.addEventListener('change',onProf);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop().hidden&&!stack.length){e.preventDefault();setPop(false,true)}});
 
 $('#ads-switch').setAttribute('aria-checked',settings.ads);
 render();

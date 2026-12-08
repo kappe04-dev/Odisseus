@@ -93,16 +93,6 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .badge.muted{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 
-/* ---------- Card ---------- */
-.card{background:hsl(var(--card));color:hsl(var(--card-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius);box-shadow:var(--shadow-sm)}
-.card-h{display:flex;flex-direction:column;gap:4px;padding:20px 20px 0}
-.card-t{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
-.card-t.sm{font-size:14px;display:flex;align-items:center;gap:8px}
-.card-d{color:hsl(var(--muted-foreground));font-size:13px}
-.card-c{padding:16px 20px 20px}
-.card-f{display:flex;align-items:center;gap:8px;padding:0 24px 24px}
-.card-f.between{justify-content:space-between}
-
 /* ---------- Progress ---------- */
 .progress{position:relative;height:8px;width:100%;overflow:hidden;border-radius:9999px;background:hsl(var(--primary) / .15)}
 .progress>i{display:block;height:100%;background:hsl(var(--primary));border-radius:inherit;transition:width .3s}
@@ -113,39 +103,24 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.02em;flex:none}
 .brand-mark{width:30px;height:30px;border-radius:calc(var(--radius) - 4px);background:hsl(var(--primary));color:hsl(var(--primary-foreground));display:grid;place-items:center}
 .h-right{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
-.prof-badge{max-width:300px;overflow:hidden;text-overflow:ellipsis;font-weight:500}
-.free-tag{color:hsl(var(--muted-foreground));font-size:12px}
-@media(max-width:639px){.prof-badge{display:none}}
+.pwrap{position:relative;min-width:0}
+.pbtn{max-width:340px;min-width:0}
+.pbtn .pt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pbtn .chev{transition:transform .15s}
+.pbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.ppop{position:absolute;top:calc(100% + 6px);right:0;z-index:40;width:300px;max-width:calc(100vw - 24px);background:hsl(var(--popover));color:hsl(var(--popover-foreground));border:1px solid hsl(var(--border));border-radius:calc(var(--radius) - 2px);box-shadow:var(--shadow-md);padding:14px;display:flex;flex-direction:column;gap:10px}
+.ppop[hidden]{display:none}
+.ppop-t{font-size:13px;font-weight:600}
+.ppop-d{font-size:12px;color:hsl(var(--muted-foreground));margin-top:-6px}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:8px;font-size:13px}
+.pf label{color:hsl(var(--muted-foreground));font-weight:500}
+.sel{width:100%;height:32px;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 4px);background:hsl(var(--background));color:hsl(var(--foreground));padding:0 8px;font:inherit;font-size:13px}
+.sel:focus-visible{border-color:hsl(var(--ring))}
+@media(max-width:639px){.pbtn .p-arr{display:none}.sel{height:40px;font-size:16px}.pf{grid-template-columns:minmax(0,1fr) 170px}}
 @media(max-width:639px){:root{--header-h:56px}}
 main{flex:1;padding-top:16px;padding-bottom:40px;outline:none}
 .site-f{border-top:1px solid hsl(var(--border));padding:16px 0;color:hsl(var(--muted-foreground));font-size:13px}
 .site-f .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
-
-/* ---------- Onboarding ---------- */
-.onb{max-width:560px;margin:24px auto 0}
-.onb-meta{display:flex;justify-content:space-between;color:hsl(var(--muted-foreground));margin-bottom:6px}
-.onb .progress{margin-bottom:18px}
-.onb .card-h{padding:24px 24px 0;gap:6px}
-.onb .card-c{padding:20px 24px 24px}
-.onb-t{font-size:24px;font-weight:600;letter-spacing:-.025em;outline:none}
-.onb-t:focus-visible,.iss-t:focus-visible{box-shadow:none}
-.onb-intro{text-align:center;margin-bottom:20px}
-.onb-intro h1{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
-.onb-intro p{color:hsl(var(--muted-foreground));margin-top:8px}
-.radio-group{display:grid;gap:10px}
-.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border:1px solid hsl(var(--border));border-radius:calc(var(--radius) - 2px);cursor:pointer;transition:border-color .15s,background-color .15s;font-weight:500}
-.opt:hover{background:hsl(var(--accent) / .6)}
-.opt input{position:absolute;opacity:0;width:1px;height:1px}
-.opt .radio{width:16px;height:16px;border-radius:50%;border:1px solid hsl(var(--primary));flex:none;display:grid;place-items:center}
-.opt .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:hsl(var(--primary));transform:scale(0);transition:transform .15s}
-.opt:has(input:checked){border-color:hsl(var(--primary));background:hsl(var(--accent))}
-.opt:has(input:checked) .radio::after{transform:scale(1)}
-.opt:has(input:focus-visible){box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
-.opt small{display:block;font-weight:400;color:hsl(var(--muted-foreground));font-size:13px}
-.label{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
-.input{display:block;width:100%;height:40px;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:hsl(var(--background));padding:0 12px;font-size:14px}
-.input:focus-visible{border-color:hsl(var(--ring))}
-@media(max-width:639px){.input{height:44px;font-size:16px}.onb .card-h{padding:18px 16px 0}.onb .card-c{padding:16px}.card-f{padding:0 16px 16px}}
 
 /* ---------- Timeline ---------- */
 .tlw{max-width:640px;margin:0 auto;padding:20px 0 8px}
@@ -238,7 +213,7 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
 .dlg-x[aria-disabled="true"]{cursor:default;border:1px solid hsl(var(--border));border-radius:50%}
 .dlg-x[aria-disabled="true"]:hover{background:none}
 .setting{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border:1px solid hsl(var(--border));border-radius:calc(var(--radius) - 2px);padding:14px 16px}
-.setting .label{margin-bottom:2px}
+.setting .label{display:block;font-size:14px;font-weight:500;margin-bottom:2px}
 .switch{flex:none;position:relative;width:44px;height:24px;border-radius:9999px;background:hsl(var(--input));transition:background-color .15s;margin-top:2px}
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:hsl(var(--background));box-shadow:0 1px 3px rgb(0 0 0 / .2);transition:transform .15s}
 .switch[aria-checked="true"]{background:hsl(var(--primary))}
@@ -292,7 +267,7 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.730l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.730l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
@@ -305,9 +280,17 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
   <div class="wrap h-in">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><svg class="i" width="18" height="18"><use href="#i-compass"/></svg></span>Odisseus</div>
     <div class="h-right">
-      <span class="badge secondary prof-badge" id="pbadge"></span>
-      <button class="btn outline sm" type="button" data-a="redo" data-k="redo" id="redo">Change profile</button>
-      <span class="free-tag" id="freetag">Free · no sign-up</span>
+      <div class="pwrap">
+        <button class="btn outline sm pbtn" type="button" id="pbtn" data-a="prof" data-k="pbtn" aria-expanded="false" aria-controls="ppop" aria-haspopup="true"></button>
+        <div class="ppop" id="ppop" role="group" aria-labelledby="ppopT" hidden>
+          <div class="ppop-t" id="ppopT">Your profile</div>
+          <p class="ppop-d">Changes update your timeline right away.</p>
+          <div class="pf"><label for="pf-who">Moving to</label><select class="sel" id="pf-who" data-p="who"><option value="s">Study</option><option value="w">Work</option><option value="b">Study and work</option></select></div>
+          <div class="pf"><label for="pf-city">City</label><select class="sel" id="pf-city" data-p="city"><option value="mu">Munich</option><option value="be">Berlin</option><option value="xx">Another city</option></select></div>
+          <div class="pf"><label for="pf-arr">Arrival date</label><input class="sel" type="date" id="pf-arr" data-p="arr"></div>
+          <div class="pf"><label for="pf-long">Stay &gt; 12 months</label><select class="sel" id="pf-long" data-p="long"><option value="y">Yes</option><option value="n">No</option></select></div>
+        </div>
+      </div>
       <button class="btn ghost icon" type="button" data-a="settings" data-k="settings" aria-label="Settings" aria-haspopup="dialog"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-gear"/></svg></button>
     </div>
   </div>
@@ -332,7 +315,7 @@ const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const ico=(id,s=16,c='')=>`<svg class="i${c?' '+c:''}" width="${s}" height="${s}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const KEY='odisseus-green-state-en', BKEY='odisseus-green-banners-en';
+const KEY='odisseus-green-state-v3', BKEY='odisseus-green-banners-v3', OLDKEY='odisseus-green-state-en';
 const isMobile=()=>matchMedia('(max-width:639px)').matches;
 
 /* ---------- DATA (facts unchanged) ---------- */
@@ -349,13 +332,8 @@ const STEPS=[
  {id:'aire',sh:'AIRE',t:'Register with AIRE (registry of Italians living abroad)',for:'swb',due:90,needs:['anm'],long:1,k:'gov',d:'Mandatory if you stay more than 12 months. Done online on the consulate\'s Fast It portal.',src:['Italian Ministry of Foreign Affairs','https://serviziconsolari.esteri.it']}
 ];
 const byId=id=>STEPS.find(s=>s.id===id);
-const Q=[
- {k:'who',q:'Why are you moving to Germany?',s:'We only show you the steps that apply to you.',o:[['s','To study'],['w','To work'],['b','Study and work']]},
- {k:'city',q:'Which city will you live in?',s:'Offices and links differ from city to city.',o:[['mu','Munich'],['be','Berlin'],['xx','Another city']]},
- {k:'arr',q:'When do you arrive (or when did you)?',s:'We calculate your deadlines from this date.',date:1},
- {k:'long',q:'Do you plan to stay more than 12 months?',s:'This decides whether you must register with AIRE.',o:[['y','Yes','more than 12 months'],['n','No, less than a year']]}
-];
-const ANS=(k,v)=>{const q=Q.find(x=>x.k===k);const o=q&&q.o&&q.o.find(x=>x[0]===v);return o?o[1]:v};
+const OPT={who:[['s','Study'],['w','Work'],['b','Study and work']],city:[['mu','Munich'],['be','Berlin'],['xx','Another city']],long:[['y','Yes'],['n','No']]};
+const ANS=(k,v)=>{const o=(OPT[k]||[]).find(x=>x[0]===v);return o?o[1]:v};
 const PROF={s:'Student',w:'Worker',b:'Student and worker'};
 
 /* ---------- document explanations (derived from the step data; general procedure only) ---------- */
@@ -399,9 +377,13 @@ const ART={
 };
 
 /* ---------- state (only the user's own profile, ticks, ad setting) ---------- */
-const fresh=()=>({scr:'q',qi:0,p:{who:'',city:'',arr:today(),long:''},done:{},at:{},ads:true});
+/* default profile: no onboarding; editable from the header popover */
+const fresh=()=>({p:{who:'s',city:'mu',arr:today(),long:'y'},done:{},at:{},ads:true});
 let st=fresh();
-try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.p){st=Object.assign(fresh(),x);st.p=Object.assign(fresh().p,x.p);st.done=x.done||{};st.at=x.at||{}}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(x&&x.p){st=Object.assign(fresh(),x);st.p=Object.assign(fresh().p,x.p);st.done=x.done||{};st.at=x.at||{}}
+ else{const o=JSON.parse(localStorage.getItem(OLDKEY)||'null');if(o&&o.done){st.done=o.done;st.at=o.at||{}}}/* migrate ticks only */
+}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let closedB={};try{closedB=JSON.parse(sessionStorage.getItem(BKEY)||'{}')}catch(e){}
 
@@ -416,9 +398,8 @@ const city=()=>CITY[st.p.city]||CITY.xx;
 const srcOf=s=>({label:s.src[0].replace('{city}',city().n),url:s.src[1]==='CITY'?city().url:s.src[1]});
 const fill=t=>t.replace('{office}',city().office);
 function hidReason(s){const p=st.p;
- if(!s.for.includes(p.who))return `Only applies to ${s.for==='sb'?'students':'workers'}, and you answered “${ANS('who',p.who)}”.`;
- return `Only needed if you stay more than 12 months, and you answered “${ANS('long',p.long)}”.`}
-const profShort=()=>`${PROF[st.p.who]||''} · ${cap(city().n)} · arriving ${fmt(parse(st.p.arr))}`;
+ if(!s.for.includes(p.who))return `Only applies to ${s.for==='sb'?'students':'workers'}, and your profile says “${ANS('who',p.who)}”.`;
+ return `Only needed if you stay more than 12 months, and your profile says you're staying less.`}
 const profLong=()=>`${PROF[st.p.who]} · ${cap(city().n)} · arriving ${fmt(parse(st.p.arr))} · ${st.p.long==='y'?'more than 12 months':'less than 12 months'}`;
 const status=s=>st.done[s.id]?'done':locked(s)?'lock':s===nextStep()?'next':'todo';
 const ST={done:'Done',lock:'Blocked',next:'Next',todo:'To do'};
@@ -430,7 +411,7 @@ const ans=v=>`<span class="ans">${esc(v)}</span>`;
 const firstTxt=s=>'Do '+waitFor(s).map(x=>x.sh).join(' and ')+' first';
 
 /* ---------- one small top banner (non-blocking; no pop-up ads) ---------- */
-const adOK=()=>st.ads&&st.scr==='list';
+const adOK=()=>st.ads;
 const LB=Object.keys(ADV);let lbI=0,lbPause=false;
 function renderLB(){const el=$('#lb'),k=LB[lbI],a=ADV[k],on=adOK()&&!closedB.lb;
  el.innerHTML=on?`<aside class="ad-slot" aria-label="Advertisement"><div class="ad-meta"><span class="ad-tag">Ad · ${esc(a.adv)}</span><span style="display:flex;align-items:center;gap:8px"><span class="ad-dots" aria-hidden="true">${LB.map((_,i)=>`<i class="${i===lbI?'on':''}"></i>`).join('')}</span><button class="ad-close" type="button" data-a="bclose" aria-label="Close the ad banner">${ico('x',14)}</button></span></div>
@@ -440,33 +421,18 @@ setInterval(()=>{if(lbPause||$('#lb').hidden||document.hidden)return;lbI=(lbI+1)
 $('#lb').addEventListener('mouseenter',()=>lbPause=true);$('#lb').addEventListener('mouseleave',()=>lbPause=false);
 $('#lb').addEventListener('focusin',()=>lbPause=true);$('#lb').addEventListener('focusout',()=>lbPause=false);
 
-/* ---------- header ---------- */
-function renderHeader(){const L=st.scr==='list';
- $('#redo').hidden=!L;$('#freetag').hidden=L;
- $('#pbadge').hidden=!L;$('#pbadge').innerHTML=L?`${ico('user',12)} ${esc(profShort())}`:'';$('#pbadge').title=L?profLong():''}
+/* ---------- header + profile popover ---------- */
+function renderHeader(){const b=$('#pbtn');
+ b.innerHTML=`${ico('user',14)}<span class="pt">${esc(PROF[st.p.who])} · ${esc(cap(city().n))}<span class="p-arr"> · arriving ${fmt(parse(st.p.arr))}</span></span>${ico('chev',14,'chev')}`;
+ b.title=profLong();b.setAttribute('aria-label','Profile: '+profLong()+'. Edit profile')}
+let popOpen=false;
+function setPop(on,focusBtn){popOpen=on;const p=$('#ppop'),b=$('#pbtn');p.hidden=!on;b.setAttribute('aria-expanded',on);
+ if(on){$$('[data-p]',p).forEach(el=>el.value=st.p[el.dataset.p]);$('#pf-who').focus()}else if(focusBtn)b.focus()}
 
-/* ---------- onboarding ---------- */
-function vQ(){const q=Q[st.qi],v=st.p[q.k],n=Q.length,pct=Math.round((st.qi+1)/n*100);
- return `<section class="onb">
- ${st.qi===0?'<div class="onb-intro"><h1>Your German paperwork, in order.</h1><p>Answer four questions and get your personal checklist, with official sources and deadlines.</p></div>':''}
- <div class="card">
-  <div class="card-h">
-   <div class="onb-meta"><span class="mono">Question ${st.qi+1} of ${n}</span><span class="mono">${pct}%</span></div>
-   <div class="progress" role="progressbar" aria-label="Profile progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${st.qi+1}"><i style="width:${pct}%"></i></div>
-   <h2 class="onb-t" id="qq" tabindex="-1" data-k="qq">${esc(q.q)}</h2><p class="card-d" style="font-size:14px">${esc(q.s)}</p>
-  </div>
-  <div class="card-c">${q.date?`<label class="label" for="arr">Arrival date</label><input class="input" type="date" id="arr" data-k="arr" value="${esc(v)}">`:
-  `<div class="radio-group" role="radiogroup" aria-labelledby="qq">${q.o.map(o=>`<label class="opt"><input type="radio" name="q-${q.k}" value="${o[0]}" data-k="opt-${o[0]}" ${v===o[0]?'checked':''}><span class="radio" aria-hidden="true"></span><span>${esc(o[1])}${o[2]?`<small>${esc(o[2])}</small>`:''}</span></label>`).join('')}</div>`}</div>
-  <div class="card-f between">
-   <button class="btn outline" type="button" data-a="qb" data-k="qb" ${st.qi?'':'disabled'}>${ico('left',16)} Back</button>
-   <button class="btn" type="button" data-a="qn" data-k="qn" ${v?'':'disabled'}>${st.qi<n-1?'Next':'Create my checklist'} ${ico('arrow',16)}</button>
-  </div>
- </div></section>`}
-
-/* ---------- why this applies to you (tied to the user's answers) ---------- */
+/* ---------- why this applies to you (tied to the user's profile) ---------- */
 function whyHTML(s){const p=st.p,who={s:'a student',w:'working',b:'studying and working'}[p.who]||'';
  let h=`<p>You're ${ans(who)} in ${ans(cap(city().n))}, staying ${ans(p.long==='y'?'more than 12 months':'less than 12 months')}.</p>`;
- h+='<p>'+(s.for==='swb'?'This applies to everyone who moves to Germany, so to you too.':`This applies to ${s.for==='sb'?'students':'workers'}, and you answered ${ans(ANS('who',p.who))}.`)+'</p>';
+ h+='<p>'+(s.for==='swb'?'This applies to everyone who moves to Germany, so to you too.':`This applies to ${s.for==='sb'?'students':'workers'}, and your profile says ${ans(ANS('who',p.who))}.`)+'</p>';
  if(s.long)h+=`<p>You plan to stay more than 12 months: beyond 12 months AIRE registration is mandatory.</p>`;
  if(s.src[1]==='CITY')h+=p.city==='xx'?`<p>You chose ${ans('Another city')}: the link is the federal portal, look up your city's Bürgeramt there.</p>`:`<p>The office and link are for ${esc(city().n)} because you chose ${ans(city().n)}.</p>`;
  h+=`<p>Deadline calculated from your arrival date ${ans(fmt(parse(p.arr)))}${s.due?' + '+s.due+' days':' (to be done before you arrive)'}.</p>`;
@@ -496,9 +462,9 @@ function vTimeline(){const m=mine(),dn=m.filter(s=>st.done[s.id]).length,pct=m.l
 /* ---------- render ---------- */
 let lastK=null;
 function render(){renderHeader();const M=$('#main');
- M.innerHTML=st.scr==='q'?vQ():vTimeline();
+ M.innerHTML=vTimeline();
  renderLB();syncInert();
- if(lastK){const el=$(`[data-k="${lastK}"]`);if(el&&!el.disabled&&!stack.length)el.focus({preventScroll:!/^(qq|listT)$/.test(lastK)});lastK=null}
+ if(lastK){const el=$(`[data-k="${lastK}"]`);if(el&&!el.disabled&&!stack.length)el.focus({preventScroll:lastK!=='listT'});lastK=null}
  }
 
 /* ---------- modal stack: Dialogs (focus trap, Esc, overlay click, focus return) ---------- */
@@ -544,7 +510,7 @@ function openDoc(id,focusK){const s=byId(id);if(!s)return;
  openModal('doc',`<div class="dialog doc-dialog" role="dialog" aria-modal="true" aria-labelledby="docT" aria-describedby="docD" tabindex="-1">${docHTML(s)}</div>`,'#docT',()=>{docId=null})}
 function openHidden(){const h=hidden();
  openModal('hid',`<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="hidT" aria-describedby="hidD" tabindex="-1">
- <div class="dlg-top" style="align-items:flex-start"><div><h2 class="dlg-t" id="hidT">Not relevant to you</h2><p class="dlg-d" id="hidD">Based on your answers, you can skip these.</p></div><button class="dlg-x" type="button" data-a="close" aria-label="Close">${ico('x',16)}</button></div>
+ <div class="dlg-top" style="align-items:flex-start"><div><h2 class="dlg-t" id="hidT">Not relevant to you</h2><p class="dlg-d" id="hidD">Based on your profile, you can skip these.</p></div><button class="dlg-x" type="button" data-a="close" aria-label="Close">${ico('x',16)}</button></div>
  <ul class="hlist">${h.map(s=>`<li><b>${esc(s.t)}</b><span>${esc(hidReason(s))}</span></li>`).join('')}</ul>
  <div class="dlg-f"><button class="btn" type="button" data-a="close">Close</button></div></div>`,'.dlg-x')}
 
@@ -570,13 +536,12 @@ function openSettings(){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-close]');if(c){closeTop();return}
+ if(popOpen&&!e.target.closest('.pwrap'))setPop(false);
  const b=e.target.closest('[data-a]');if(!b)return;const act=b.dataset.a,id=b.dataset.s;
  if(b.getAttribute('aria-disabled')==='true'){if(act==='tick')showTip(b);return}
  switch(act){
-  case 'qn':if(!st.p[Q[st.qi].k])return;if(st.qi<Q.length-1){st.qi++;lastK='qq'}else{st.scr='list';lastK='listT';window.scrollTo(0,0)}save();render();break;
-  case 'qb':if(st.qi>0){st.qi--;lastK='qq';save();render()}break;
-  case 'redo':st.scr='q';st.qi=0;lastK='qq';save();window.scrollTo(0,0);render();break;
-  case 'settings':openSettings();break;
+  case 'prof':setPop(!popOpen);break;
+  case 'settings':setPop(false);openSettings();break;
   case 'tick':doTick(id,b.dataset.k);break;
   case 'dtick':doTick(id,null);break;
   case 'doc':openDoc(id);break;
@@ -588,11 +553,12 @@ document.addEventListener('click',e=>{
   case 'toggleAds':st.ads=!st.ads;save();b.setAttribute('aria-checked',st.ads);
    render();break;
  }});
-document.addEventListener('change',e=>{const t=e.target;
- if(t.id==='arr'){st.p.arr=t.value||today();save();const q=$('[data-a=qn]');q&&(q.disabled=!t.value);return}
- if(t.type==='radio'&&t.name.startsWith('q-')){st.p[t.name.slice(2)]=t.value;save();$('[data-a=qn]').disabled=false}});
-document.addEventListener('keydown',e=>{if(stack.length)return;const t=e.target;
- if(e.key==='Enter'&&st.scr==='q'&&t.matches('input')){const q=$('[data-a=qn]');if(q&&!q.disabled){e.preventDefault();q.click()}}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.p)return;
+ st.p[t.dataset.p]=t.value||(t.dataset.p==='arr'?today():st.p[t.dataset.p]);if(!t.value&&t.dataset.p==='arr')t.value=st.p.arr;
+ save();render()});
+document.addEventListener('keydown',e=>{if(stack.length||!popOpen)return;
+ if(e.key==='Escape'){e.preventDefault();setPop(false,true)}});
+document.addEventListener('focusin',e=>{if(popOpen&&!e.target.closest('.pwrap')&&!stack.length)setPop(false)});
 
 render();
 </script>
