@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odisseus — Prototipi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#09090b;--muted:#71717a;--border:#e4e4e7;--card:#fff;--soft:#f4f4f5;--radius:.75rem}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:56px 24px 40px}
+.badge{display:inline-block;font:500 12px "Geist Mono",monospace;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--muted)}
+h1{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.03em;line-height:1.1;margin:16px 0 10px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 1px 2px rgb(0 0 0/.04);transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover{border-color:#a1a1aa;box-shadow:0 6px 20px -8px rgb(0 0 0/.18);transform:translateY(-2px)}
+a.card:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.swatch{height:120px;display:grid;grid-template-columns:38% 1fr;gap:8px;padding:14px}
+.swatch i{border-radius:8px;display:block}
+.swatch .col{display:grid;gap:6px;align-content:start}
+.swatch .col i{height:14px}
+.body{padding:16px 18px 18px;border-top:1px solid var(--border)}
+.body h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+.body p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.go{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;height:36px;padding:0 14px;border-radius:8px;background:var(--fg);color:#fff}
+.zinc{background:#f4f4f5}.zinc .a{background:#fff;border:1px solid #e4e4e7}.zinc .b{background:#18181b}.zinc .c{background:#d4d4d8}
+.green{background:#f0fdf4}.green .a{background:#fff;border:1px solid #e7e5e4}.green .b{background:#15803d}.green .c{background:#bbf7d0}
+.violet{background:#030712}.violet .a{background:#111827;border:1px solid #1f2937}.violet .b{background:#7c3aed}.violet .c{background:#374151}
+.note{margin-top:36px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--soft);color:var(--muted);font-size:13.5px}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="badge">Team Berlin · Startup Launchpad · Modulo 4</span>
+  <h1>Odisseus — prototipi da provare</h1>
+  <p class="lead">La tua checklist personale per trasferirti in Germania: rispondi a 4 domande e ricevi i passaggi burocratici nell'ordine giusto, con scadenze e fonti ufficiali. Tre versioni dello stesso prototipo, con stili diversi. Scegline una.</p>
+
+  <div class="grid">
+    <a class="card" href="app-prototypes/odisseus-app-swiss.html">
+      <div class="swatch zinc"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
+      <div class="body"><h2>Zinc</h2><p>Chiaro, bianco e nero, minimale.</p><span class="go">Apri il prototipo →</span></div>
+    </a>
+    <a class="card" href="app-prototypes/odisseus-app-teal.html">
+      <div class="swatch green"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
+      <div class="body"><h2>Green</h2><p>Chiaro, con accenti verdi.</p><span class="go">Apri il prototipo →</span></div>
+    </a>
+    <a class="card" href="app-prototypes/odisseus-app-dark.html">
+      <div class="swatch violet"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
+      <div class="body"><h2>Violet</h2><p>Scuro, con accenti viola.</p><span class="go">Apri il prototipo →</span></div>
+    </a>
+  </div>
+
+  <p class="note">Questo è un prototipo. Le pubblicità sono di prova: gli inserzionisti non esistono e nessun clic porta a siti reali. I tuoi dati restano solo nel tuo browser.</p>
+  <footer>Informazioni generali da fonti ufficiali, non consulenza legale.</footer>
+</main>
+</body>
+</html>
