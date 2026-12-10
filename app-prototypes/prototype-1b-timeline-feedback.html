@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odisseus — Prototype 1b · Timeline (after testing)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --background:0 0% 100%;--foreground:240 10% 3.9%;
+ --popover:0 0% 100%;--popover-foreground:240 10% 3.9%;
+ --primary:240 5.9% 10%;--primary-foreground:0 0% 98%;
+ --secondary:240 4.8% 95.9%;--secondary-foreground:240 5.9% 10%;
+ --muted:240 4.8% 95.9%;--muted-foreground:240 3.8% 46.1%;
+ --accent:240 4.8% 95.9%;--accent-foreground:240 5.9% 10%;
+ --destructive:0 72.2% 50.6%;--destructive-foreground:0 0% 98%;
+ --border:240 5.9% 90%;--input:240 5.9% 90%;--ring:240 5% 64.9%;
+ --success:161 94% 30%;--success-bg:152 81% 96%;--success-border:149 80% 90%;
+ --warning:26 90% 37%;--warning-bg:48 100% 96%;--warning-border:48 97% 77%;
+ --danger-bg:0 86% 97%;--danger-border:0 93% 94%;
+ --chart-1:240 5.9% 10%;--chart-2:240 5% 64.9%;--chart-3:240 5.9% 90%;
+ --radius:.625rem;
+ --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+ --header-h:56px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{background:hsl(var(--background));color:hsl(var(--foreground));font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+h1,h2,h3{letter-spacing:-.025em;font-weight:600;line-height:1.2}
+.mono{font-family:var(--mono);font-feature-settings:"tnum"}
+.muted{color:hsl(var(--muted-foreground))}
+.xs{font-size:12px;line-height:1.35}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+@media(max-width:640px){.container{padding:0 16px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:calc(var(--radius) - 2px);font-size:14px;font-weight:500;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s,opacity .15s;border:1px solid transparent;text-decoration:none;user-select:none}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.btn-default{background:hsl(var(--primary));color:hsl(var(--primary-foreground));box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.btn-default:hover:not(:disabled){background:hsl(var(--primary)/.9)}
+.btn-secondary{background:hsl(var(--secondary));color:hsl(var(--secondary-foreground))}
+.btn-secondary:hover:not(:disabled){background:hsl(var(--secondary)/.8)}
+.btn-outline{background:hsl(var(--background));border-color:hsl(var(--input));box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.btn-outline:hover:not(:disabled){background:hsl(var(--accent))}
+.btn-ghost:hover:not(:disabled){background:hsl(var(--accent))}
+.btn-sm{height:32px;padding:0 12px;font-size:13px}
+.btn-icon{width:36px;padding:0}
+.btn .i{width:16px;height:16px}
+
+/* badge */
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:9999px;border:1px solid transparent;padding:1px 10px;font-size:12px;font-weight:500;line-height:18px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.badge-default{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.badge-secondary{background:hsl(var(--secondary));color:hsl(var(--secondary-foreground))}
+.badge-outline{border-color:hsl(var(--border));color:hsl(var(--foreground))}
+.badge-destructive{background:hsl(var(--danger-bg));border-color:hsl(var(--danger-border));color:hsl(var(--destructive))}
+.badge-success{background:hsl(var(--success-bg));border-color:hsl(var(--success-border));color:hsl(var(--success))}
+.badge-warning{background:hsl(var(--warning-bg));border-color:hsl(var(--warning-border));color:hsl(var(--warning))}
+.badge .i{width:12px;height:12px}
+
+
+/* progress */
+.progress{position:relative;height:8px;width:100%;overflow:hidden;border-radius:9999px;background:hsl(var(--secondary))}
+.progress>i{display:block;height:100%;background:hsl(var(--primary));border-radius:inherit;transition:width .3s ease}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:40;background:hsl(var(--background)/.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid hsl(var(--border))}
+.hdr{height:var(--header-h);display:flex;align-items:center;gap:12px;padding:0 24px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.02em;flex:none}
+.logo-mark{width:28px;height:28px;border-radius:calc(var(--radius) - 2px);background:hsl(var(--primary));color:hsl(var(--primary-foreground));display:grid;place-items:center}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+/* profile popover */
+.prof-wrap{position:relative}
+#prof-btn{gap:6px}
+#prof-btn .i{width:14px;height:14px}
+#prof-btn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.chev{transition:transform .15s}
+.pop{position:absolute;right:0;top:calc(100% + 8px);z-index:45;width:300px;padding:16px;background:hsl(var(--popover));color:hsl(var(--popover-foreground));border:1px solid hsl(var(--border));border-radius:var(--radius);box-shadow:0 4px 12px rgba(0,0,0,.08);animation:bnfade .15s ease}
+.pop-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.pop-h h2{font-size:14px;font-weight:600}
+.pop .x-btn{position:static;transform:none}
+.pop-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pop-f>div{display:flex;flex-direction:column}
+.label{font-size:12.5px;font-weight:500;line-height:1.2;color:hsl(var(--muted-foreground))}
+.input{display:block;width:100%;height:36px;margin-top:6px;padding:0 10px;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:hsl(var(--background));font:inherit;font-size:14px;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.input:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
+@media(max-width:640px){.hdr{padding:0 16px;gap:8px}#prof-btn .lbl,#prof-btn .chev{display:none}#prof-btn{width:44px;padding:0}.pop{position:fixed;left:16px;right:16px;top:calc(var(--header-h) + 8px);width:auto}}
+@media(min-width:641px){#prof-btn .ico{display:none}}
+main{flex:1}
+
+/* timeline page */
+.tlw{max-width:640px;margin:0 auto;padding:48px 24px 56px}
+.tl-head{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;margin-bottom:36px}
+.tl-head h1{font-size:28px;letter-spacing:-.03em}
+.tl-head h1:focus{outline:none}
+.tl-prof{display:none}
+.progress-thin{height:4px;max-width:240px;margin-top:8px}
+/* legend */
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:16px;font-size:12px;color:hsl(var(--muted-foreground))}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+.lg-dot{width:14px;height:14px;border-radius:9999px;border:1.5px solid hsl(var(--ring));display:grid;place-items:center;background:hsl(var(--background))}
+.lg-dot .i{width:8px;height:8px}
+.lg-done{background:hsl(var(--primary));border-color:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.lg-done .i{stroke-width:3.5}
+.lg-now{border:2px solid hsl(var(--primary))}
+.lg-wait{border-style:dashed}
+.legend .i{width:14px;height:14px}
+.lg-hint{font-size:11.5px;color:hsl(var(--muted-foreground));margin-top:2px}
+@media(hover:none){.lg-hint{display:none}}
+/* dependency timeline */
+.tl-wrap{position:relative;padding-left:28px}
+.dep-svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:2}
+.tl,.tl-g{list-style:none}
+.tl-stage{position:relative}
+.st-h{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:2px 0 8px}
+.stage-n{justify-self:center;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11.5px;font-weight:600;background:hsl(var(--muted));color:hsl(var(--foreground));border:1px solid hsl(var(--border))}
+.stage-n.ok{background:hsl(var(--primary));border-color:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.stage-n .i{width:12px;height:12px;stroke-width:3}
+.st-l{font-size:14px;font-weight:600;line-height:22px;letter-spacing:-.01em}
+.st-l .muted{font-weight:400}
+.st-h .tag{margin-top:4px}
+.tl-g{position:relative}
+.tl-g.par{padding-right:20px}
+.tl-g.par::after{content:"";position:absolute;right:0;top:4px;bottom:12px;width:10px;border:1.5px solid hsl(var(--ring));border-left:0;border-radius:0 8px 8px 0}
+.st-conn{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;height:40px;margin:0 0 10px;font-size:12px;color:hsl(var(--muted-foreground))}
+.st-conn svg{justify-self:center;width:16px;height:40px;fill:none;stroke:hsl(var(--ring));stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tl-i{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:2px 10px 12px 0;border-radius:var(--radius);transition:background-color .15s,box-shadow .15s,opacity .15s}
+.tl.dim .tl-i:not(.hl-self):not(.hl-pre):not(.hl-next){opacity:.4}
+.tl-i.hl-self{background:hsl(var(--accent))}
+.tl-i.hl-pre,.tl-i.hl-next{box-shadow:inset 0 0 0 1.5px hsl(var(--primary)/.55)}
+.tl-i[data-hl]::after{content:attr(data-hl);position:absolute;right:10px;top:-9px;padding:0 7px;border-radius:9999px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-size:11px;font-weight:500;line-height:18px;pointer-events:none}
+.tl-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:9999px;border:1px solid hsl(var(--border));padding:0 8px;font-size:11.5px;font-weight:500;line-height:20px;color:hsl(var(--muted-foreground));background:hsl(var(--background));overflow-wrap:anywhere}
+.tag .i{width:11px;height:11px;stroke-width:2.25}
+.tag b{font-weight:600;color:hsl(var(--foreground))}
+.tag-first{background:hsl(var(--primary));border-color:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.tag-wait{border-style:dashed;color:hsl(var(--foreground))}
+.tag-ready{background:hsl(var(--success-bg));border-color:hsl(var(--success-border));color:hsl(var(--success))}
+.tag-ready b{color:inherit}
+.tag-par{background:hsl(var(--secondary));border-color:transparent;color:hsl(var(--secondary-foreground))}
+@media(max-width:640px){.tl-wrap{padding-left:18px}.tl-g.par{padding-right:14px}}
+.tip-wrap{position:relative;display:inline-flex;align-self:start}
+.tl-node{width:44px;height:44px;display:grid;place-items:center;border-radius:9999px}
+.tl-node[aria-disabled=true]{cursor:not-allowed}
+.tl-node:focus-visible{outline:none}
+.dot{position:relative;width:24px;height:24px;border-radius:9999px;border:1.5px solid hsl(var(--ring));background:hsl(var(--background));color:hsl(var(--muted-foreground));display:grid;place-items:center;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.dot .i{width:12px;height:12px}
+.is-todo .dot{border:2px solid hsl(var(--primary))}
+.tl-node:hover:not([aria-disabled=true]) .dot{background:hsl(var(--accent))}
+.tl-node:focus-visible .dot{box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
+.is-done .dot,.is-done .tl-node:hover .dot{background:hsl(var(--primary));border-color:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.is-done .dot .i{stroke-width:3}
+.is-next .dot{border:2px solid hsl(var(--primary));box-shadow:0 0 0 4px hsl(var(--primary)/.08)}
+.is-lock .dot{border-style:dashed}
+.tip{position:absolute;left:0;bottom:calc(100% + 2px);z-index:20;width:max-content;max-width:240px;padding:6px 10px;border-radius:calc(var(--radius) - 2px);background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-size:12px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .15s}
+.tip-wrap:hover .tip,.tip-wrap:focus-within .tip{opacity:1}
+.tl-body{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-top:10px;min-width:0}
+.tl-title{font-size:15px;font-weight:500;line-height:1.35;text-align:left;text-underline-offset:4px;border-radius:4px}
+.tl-title:hover{text-decoration:underline}
+.is-next .tl-title{font-weight:600}
+.is-done .tl-title{color:hsl(var(--muted-foreground))}
+.tl-src{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:hsl(var(--muted-foreground));text-decoration:none;text-underline-offset:3px;overflow-wrap:anywhere}
+a.tl-src:hover{color:hsl(var(--foreground));text-decoration:underline}
+.tl-src .i{width:12px;height:12px}
+.tl-foot{text-align:center;margin-top:12px}
+.linkbtn{min-height:32px;font-size:13px;color:hsl(var(--muted-foreground));text-decoration:underline;text-underline-offset:4px}
+.linkbtn:hover{color:hsl(var(--foreground))}
+@media(max-width:640px){.tlw{padding:28px 16px 40px}.tl-head{margin-bottom:28px}.tl-head h1{font-size:22px}.tl-prof{display:block}}
+
+/* modal: overlay + dialog */
+.modal{position:fixed;inset:0;z-index:50}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.8);opacity:0;transition:opacity .15s}
+.modal.is-open .overlay{opacity:1}
+.dialog{position:absolute;left:50%;top:50%;width:calc(100% - 32px);max-width:440px;max-height:calc(100vh - 32px);overflow:auto;transform:translate(-50%,-48%) scale(.97);opacity:0;transition:opacity .15s,transform .15s;background:hsl(var(--popover));color:hsl(var(--popover-foreground));border:1px solid hsl(var(--border));border-radius:calc(var(--radius) + 2px);box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);padding:24px}
+.modal.is-open .dialog{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.dialog:focus{outline:none}
+.dialog-title{font-size:18px;font-weight:600}
+.dialog-desc{color:hsl(var(--muted-foreground));margin-top:6px}
+.dialog-x{position:absolute;right:12px;top:12px;width:32px;height:32px;display:grid;place-items:center;border-radius:calc(var(--radius) - 2px);color:hsl(var(--muted-foreground));opacity:.8;transition:opacity .15s,background-color .15s}
+.dialog-x:hover{opacity:1;background:hsl(var(--accent));color:hsl(var(--foreground))}
+.dialog-x:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--ring))}
+.dialog-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+
+/* document dialog */
+.dialog-doc{max-width:480px}
+.doc-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding-right:32px}
+.doc-top:focus{outline:none}
+.doc-sec{margin-top:18px}
+.doc-sec h3{font-size:13px;font-weight:600;margin-bottom:6px}
+.doc-sec h3.dh{display:flex;align-items:center;gap:6px}
+.doc-sec h3.dh .i{width:14px;height:14px}
+.ichip .after{color:hsl(var(--muted-foreground))}
+.doc-sec p{line-height:1.6}
+.doc-steps{padding-left:20px;display:flex;flex-direction:column;gap:4px;line-height:1.5}
+.doc-steps li::marker{color:hsl(var(--muted-foreground));font-family:var(--mono);font-size:12px}
+.doc-needs{display:flex;flex-wrap:wrap;gap:6px}
+.ichip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border:1px solid hsl(var(--border));border-radius:calc(var(--radius) - 2px);font-size:13px;font-weight:500;background:hsl(var(--background))}
+.ichip:hover{background:hsl(var(--accent))}
+.ichip .i{width:14px;height:14px}
+.ichip.done{color:hsl(var(--muted-foreground))}
+.doc-due{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.doc-lock{display:flex;align-items:center;gap:6px;margin-top:16px}
+.doc-lock .i{width:14px;height:14px}
+.doc-foot{flex-wrap:wrap;align-items:center}
+.doc-foot .src-l{margin-right:auto}
+.hid-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.hid-list li{display:flex;gap:10px}
+.hid-list .i{margin-top:3px;color:hsl(var(--muted-foreground));width:14px;height:14px}
+@media(max-width:640px){.doc-foot .btn{flex:1}.doc-foot .src-l{width:100%}}
+
+@media(max-width:640px){
+ .dialog{top:auto;bottom:0;left:0;width:100%;max-width:none;border-radius:16px 16px 0 0;transform:translateY(100%);padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+ .modal.is-open .dialog{transform:none}
+}
+/* small close button (profile popover) */
+.x-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center;border-radius:6px;color:hsl(var(--muted-foreground))}
+.x-btn:hover{background:hsl(var(--background));color:hsl(var(--foreground))}
+.x-btn .i{width:14px;height:14px}
+/* footer */
+.site-footer{border-top:1px solid hsl(var(--border));padding:20px 0 28px;color:hsl(var(--muted-foreground));font-size:13px;text-align:center}
+@media(max-width:640px){
+ .btn{min-height:44px;height:auto}.btn-sm{min-height:40px}.btn-icon{width:44px}
+ .dialog-x{width:44px;height:44px;right:6px;top:6px}
+ .input{height:44px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-header">
+ <div class="hdr">
+  <span class="logo"><span class="logo-mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg></span>Odisseus</span>
+  <div class="hdr-right">
+   <div class="prof-wrap"><button class="btn btn-secondary btn-sm" id="prof-btn" type="button" aria-expanded="false" aria-controls="prof-pop"><svg class="i ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="lbl" id="prof-lbl"></span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="pop" id="prof-pop" role="group" aria-labelledby="pop-t" hidden>
+     <div class="pop-h"><h2 id="pop-t">Your profile</h2><button class="x-btn" type="button" id="pop-x" aria-label="Close profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+     <p class="xs muted">Your list updates as you change these.</p>
+     <div class="pop-f">
+      <div><label class="label" for="pf-who">Moving to</label><select class="input" id="pf-who"><option value="s">Study</option><option value="w">Work</option><option value="b">Both</option></select></div>
+      <div><label class="label" for="pf-city">City</label><select class="input" id="pf-city"><option value="mu">Munich</option><option value="be">Berlin</option><option value="xx">Another city</option></select></div>
+      <div><label class="label" for="pf-arr">Arrival date</label><input class="input" type="date" id="pf-arr"></div>
+      <div><label class="label" for="pf-long">Stay &gt; 12 months</label><select class="input" id="pf-long"><option value="y">Yes</option><option value="n">No</option></select></div>
+     </div>
+    </div></div>
+ </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="site-footer"><div class="container">General information from official sources, not legal advice.</div></footer>
+<div class="sr-only" aria-live="polite" id="live"></div>
+
+<!-- document dialog -->
+<div class="modal" id="docmodal" hidden>
+ <div class="overlay" data-overlay></div>
+ <div class="dialog dialog-doc" role="dialog" aria-modal="true" aria-labelledby="doc-title" aria-describedby="doc-desc" tabindex="-1" id="docdialog"></div>
+</div>
+<!-- not relevant dialog -->
+<div class="modal" id="hidmodal" hidden>
+ <div class="overlay" data-overlay></div>
+ <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="hid-title" tabindex="-1">
+  <h2 class="dialog-title" id="hid-title">Not relevant to you</h2>
+  <p class="dialog-desc">Based on your profile, these steps are not on your list.</p>
+  <ul class="hid-list" id="hid-list"></ul>
+  <button class="dialog-x" type="button" data-dismiss aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+ </div>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const sod=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- icons (lucide) ---------- */
+const IC={
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+ cornerR:'<path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/>',
+ split:'<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>',
+ play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+ arrowD:'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+ eyeOff:'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>'
+};
+const I=(n,c='')=>'<svg class="i '+c+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
+
+/* ---------- data (facts unchanged; "s" = short label) ---------- */
+const CITY={mu:{n:'Munich',office:'Bürgerbüro (KVR)',url:'https://stadt.muenchen.de/service/info/meldewesen/1063408/'},be:{n:'Berlin',office:'Bürgeramt',url:'https://service.berlin.de/dienstleistung/120686/'},xx:{n:'another city',office:'your city\'s Bürgeramt',url:'https://www.bundesportal.de'}};
+const STEPS=[
+ {id:'wgb',s:'Wohnungsgeberbestätigung',t:'Get the Wohnungsgeberbestätigung signed',for:'swb',due:0,needs:[],form:1,d:'Your landlord confirms in writing that you live there. Without this form the city won\'t register you.',src:['City form','CITY']},
+ {id:'anm',s:'Anmeldung',t:'Anmeldung: register your address',for:'swb',due:14,needs:['wgb'],form:1,d:'Book an appointment online at the {office}. Bring your ID card and the Wohnungsgeberbestätigung. You leave with the Meldebescheinigung (registration certificate).',src:['City of {city}','CITY']},
+ {id:'kv',s:'Health insurance',t:'Choose your health insurance',for:'swb',due:7,needs:[],d:'Students: a public insurer, or your EHIC (TEAM) card + confirmation from a public insurer. Workers: the insurer you give to your employer.',src:['DAAD','https://www.daad.de/en/study-and-research-in-germany/plan-your-studies/health-insurance/']},
+ {id:'imm',s:'Enrolment',t:'Complete your university enrolment',for:'sb',due:21,needs:['kv'],d:'Upload your insurance confirmation to the university portal. Without it, your enrolment stays on hold.',src:['Your university\'s admissions office',null]},
+ {id:'bank',s:'Bank account',t:'Open a bank account',for:'swb',due:21,needs:['anm'],d:'Many banks ask for the Meldebescheinigung. You need it for rent, salary and insurance.',src:['The bank\'s terms',null]},
+ {id:'tax',s:'Steuer-ID',t:'Receive your Steuer-ID (tax ID) by post',for:'wb',due:35,needs:['anm'],d:'It arrives automatically 2–4 weeks after the Anmeldung. Put your name on your letterbox.',src:['Bundeszentralamt für Steuern','https://www.bzst.de']},
+ {id:'emp',s:'Details for employer',t:'Give your Steuer-ID and social security number to your employer',for:'wb',due:42,needs:['tax','kv'],form:1,d:'Without a Steuer-ID your salary is taxed at the highest rate. The social security number arrives after you join a health insurer.',src:['Deutsche Rentenversicherung','https://www.deutsche-rentenversicherung.de']},
+ {id:'rf',s:'Rundfunkbeitrag',t:'Reply to the Rundfunkbeitrag letter',for:'swb',due:45,needs:['anm'],form:1,d:'One broadcasting fee per household, about €18 a month. In a shared flat (WG) only one person pays: tell them who.',src:['ARD ZDF Deutschlandradio Beitragsservice','https://www.rundfunkbeitrag.de']},
+ {id:'aire',s:'AIRE',t:'Register with AIRE (registry of Italians living abroad)',for:'swb',due:90,needs:['anm'],long:1,d:'Mandatory if you stay more than 12 months. Done online on the consulate\'s Fast It portal.',src:['Italian Ministry of Foreign Affairs','https://serviziconsolari.esteri.it']}
+];
+const S=id=>STEPS.find(x=>x.id===id);
+const PROF={s:'Student',w:'Worker',b:'Student and worker'};
+/* document pop-up copy: derived from the step data; details always on the official source */
+const DOC={
+ wgb:{what:'A short form in which your landlord (or main tenant) confirms in writing that you live at the address. The city will not register you without it.',
+  how:['Ask your landlord or main tenant for the Wohnungsgeberbestätigung when you move in.','They fill in and sign the form (the city provides a template).','Keep it: you bring it to your Anmeldung appointment.']},
+ anm:{what:'Registering your address with the city. You receive the Meldebescheinigung (registration certificate), which banks and other offices ask for.',
+  how:['Book an appointment online at the {office}.','Bring your ID card or passport and the signed Wohnungsgeberbestätigung.','At the appointment you receive the Meldebescheinigung.']},
+ kv:{what:'Health insurance is mandatory in Germany. Students: a public insurer, or your EHIC (TEAM) card plus confirmation from a public insurer. Workers: the insurer you give to your employer.',
+  how:['Choose a public health insurer (students: check whether your EHIC is accepted).','Apply online or at a branch.','Ask for the insurance confirmation for your university or employer.']},
+ imm:{what:'Enrolment at your university. It stays on hold until the university has your health insurance confirmation.',
+  how:['Get the insurance confirmation from your health insurer.','Upload it in your university\'s enrolment portal.','Check the details with your university\'s admissions office.']},
+ bank:{what:'A German bank account, needed for rent, salary and insurance. Many banks ask for the Meldebescheinigung.',
+  how:['Choose a bank and check its terms.','Apply online or at a branch with your ID and Meldebescheinigung.']},
+ tax:{what:'Your Steuer-ID is your personal tax identification number. You don\'t apply for it: it arrives by post 2–4 weeks after the Anmeldung.',
+  how:['Complete your Anmeldung.','Put your name on your letterbox.','Wait for the letter from the Bundeszentralamt für Steuern. If it doesn\'t arrive, check the official source.']},
+ emp:{what:'Your employer needs your Steuer-ID and social security number for payroll. Without a Steuer-ID your salary is taxed at the highest rate.',
+  how:['Wait for your Steuer-ID letter.','The social security number arrives after you join a health insurer.','Give both numbers to your employer.']},
+ rf:{what:'The Rundfunkbeitrag is the broadcasting fee: one per household, about €18 a month. In a shared flat (WG) only one person pays.',
+  how:['Reply to the letter from the Beitragsservice.','In a shared flat, agree who pays and tell the Beitragsservice.','Check the details on the official source.']},
+ aire:{what:'AIRE is the registry of Italians living abroad. Registering is mandatory if you stay more than 12 months.',
+  how:['Complete your Anmeldung first.','Register online on the consulate\'s Fast It portal.','Check the details on the official source.']}
+};
+
+/* ---------- pure logic ---------- */
+const mineOf=p=>STEPS.filter(s=>s.for.includes(p.who)&&(!s.long||p.long==='y'));
+const lockedIn=(s,done)=>s.needs.some(n=>!done[n]);
+const nextOf=(p,done)=>mineOf(p).find(s=>!done[s.id]&&!lockedIn(s,done))||null;
+const unlocksOf=(p,id)=>mineOf(p).filter(s=>s.needs.includes(id));
+const levelOf=(s,p)=>{const m=mineOf(p).map(x=>x.id);const ns=s.needs.filter(n=>m.includes(n));return ns.length?1+Math.max(...ns.map(n=>levelOf(S(n),p))):0};
+
+/* ---------- state + persistence (user's own progress only) ---------- */
+const KEY='odisseus-p1b-state';
+/* default profile: student in Munich, arriving today, staying more than 12 months; editable from the header */
+const fresh=()=>({p:{who:'s',city:'mu',arr:today(),long:'y'},done:{}});
+const PF={who:['s','w','b'],city:['mu','be','xx'],long:['y','n']};
+const validP=p=>{const f=fresh().p,o={...f,...(p||{})};Object.keys(PF).forEach(k=>{if(!PF[k].includes(o[k]))o[k]=f[k]});if(!/^\d{4}-\d{2}-\d{2}$/.test(o.arr))o.arr=f.arr;return o};
+let app=fresh();
+const ui={doc:null,hl:null};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(o&&o.app)app={p:validP(o.app.p),done:o.app.done||{}};
+ else{const old=JSON.parse(localStorage.getItem('odisseus-zinc-state-v3')||'null');if(old&&old.app&&old.app.done)app.done=old.app.done} /* migrate ticks only */
+}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({app}))}catch(e){}};
+
+const city=()=>CITY[app.p.city]||CITY.xx;
+const mine=()=>mineOf(app.p);
+const locked=s=>lockedIn(s,app.done);
+const due=s=>{const d=parse(app.p.arr);d.setDate(d.getDate()+s.due);return d};
+const daysLeft=s=>Math.round((due(s)-sod())/864e5);
+const srcOf=s=>{const c=city();return{label:s.src[0].replace('{city}',c.n),url:s.src[1]==='CITY'?c.url:s.src[1]}};
+const hiddenSteps=()=>STEPS.filter(s=>!mine().includes(s));
+const whyHidden=s=>!s.for.includes(app.p.who)?(s.for==='sb'?'Only for students':'Only for workers'):'Only if you stay more than 12 months';
+const firstText=s=>'Do '+s.needs.filter(n=>!app.done[n]).map(n=>S(n).s).join(' and ')+' first';
+const announce=t=>{const l=$('#live');l.textContent='';setTimeout(()=>l.textContent=t,30)};
+const YOU={s:'a student',w:'a worker',b:'a student and a worker'};
+function whyApplies(s){const c=city(),who=YOU[app.p.who];
+ let t=s.for==='swb'?'Everyone who moves to Germany does this, and you\'re '+who+' moving to '+c.n+'.':'You\'re '+who+', and this step is for everyone who '+(s.for==='sb'?'studies':'works')+' in Germany.';
+ if(s.long)t+=' You plan to stay more than 12 months, which makes it mandatory.';
+ if(s.src[1]==='CITY')t+=app.p.city==='xx'?' It\'s handled by your city\'s Bürgeramt.':' In '+c.n+' it\'s handled by the '+c.office+'.';
+ return t}
+const profText=()=>PROF[app.p.who]+' · '+city().n+' · arriving '+fmt(parse(app.p.arr));
+/* status: done | next | lock | todo */
+const statusOf=(s,nx)=>app.done[s.id]?'done':s===nx?'next':locked(s)?'lock':'todo';
+const ST={done:['Done','badge-success'],next:['Next','badge-default'],lock:['Blocked','badge-outline'],todo:['To do','badge-secondary']};
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+function dueBadge(s){const n=daysLeft(s);
+ if(app.done[s.id])return '<span class="badge badge-success">'+I('check')+'done</span>';
+ if(n<0)return '<span class="badge badge-destructive">overdue by '+plural(-n,'day')+'</span>';
+ if(n<=7)return '<span class="badge badge-warning">'+(n===0?'today':'in '+plural(n,'day'))+'</span>';
+ return '<span class="badge badge-secondary">in '+plural(n,'day')+'</span>'}
+
+/* ---------- views ---------- */
+
+const needsOf=s=>{const m=mine().map(x=>x.id);return s.needs.filter(n=>m.includes(n))};
+const names=ids=>ids.map(n=>esc(S(n).s)).join(' + ');
+/* one-line dependency labels: Do first / Needs: X first / Ready — X done / Unlocks: Y */
+function tagsOf(s,D){const nd=needsOf(s),open=nd.filter(n=>!app.done[n]),un=unlocksOf(app.p,s.id);let t='';
+ if(!D){if(!nd.length)t+='<span class="tag tag-first">'+I('play')+'Do first</span>';
+  else if(open.length)t+='<span class="tag tag-wait">'+I('lock')+'Needs:&nbsp;<b>'+names(open)+'</b>&nbsp;first</span>';
+  else t+='<span class="tag tag-ready">'+I('check')+'Ready — <b>'+names(nd)+'</b>&nbsp;done</span>';}
+ if(un.length)t+='<span class="tag tag-un">'+I('arrowR')+'Unlocks: '+un.map(u=>esc(u.s)).join(', ')+'</span>';
+ return t?'<span class="tl-tags">'+t+'</span>':''}
+
+function vItem(s,nx){const st=statusOf(s,nx),D=st==='done',L=st==='lock',src=srcOf(s);
+ return '<li class="tl-i is-'+st+'" data-id="'+s.id+'"><span class="tip-wrap"><button class="tl-node" type="button" role="checkbox" data-node="'+s.id+'" aria-checked="'+D+'" aria-label="'+esc(s.s)+' done"'+(L?' aria-disabled="true" aria-describedby="tip-'+s.id+'"':'')+'><span class="dot">'+(D?I('check'):L?I('lock'):'')+'</span></button>'+
+ (L?'<span class="tip" role="tooltip" id="tip-'+s.id+'">'+esc(firstText(s))+'</span>':'')+'</span>'+
+ '<div class="tl-body"><button class="tl-title" type="button" data-doc="'+s.id+'" aria-haspopup="dialog"'+(st==='next'?' aria-description="Next step"':'')+'>'+esc(s.s)+'</button>'+
+ (src.url?'<a class="tl-src" href="'+esc(src.url)+'" target="_blank" rel="noopener">'+esc(src.label)+I('ext')+'<span class="sr-only"> (opens in a new tab)</span></a>':'<span class="tl-src">'+esc(src.label)+'</span>')+
+ tagsOf(s,D)+'</div></li>'}
+
+/* group steps into stages: each stage holds steps that can be done at the same time */
+function stages(m){const g=[];m.forEach(s=>{const l=levelOf(s,app.p);(g[l]=g[l]||[]).push(s)});return g.filter(Boolean)}
+
+function vTimeline(){const m=mine(),g=stages(m),nx=nextOf(app.p,app.done),dn=m.filter(s=>app.done[s.id]).length,pct=m.length?Math.round(dn/m.length*100):0,hn=hiddenSteps().length;
+ return '<div class="tlw"><div class="tl-head"><h1 id="tl-h" tabindex="-1">Your move to Germany</h1>'+
+ '<p class="xs muted tl-prof">'+esc(profText())+'</p>'+
+ '<p class="muted">'+plural(m.length,'document')+' · '+dn+' done</p>'+
+ '<div class="progress progress-thin" role="progressbar" aria-label="Documents done" aria-valuemin="0" aria-valuemax="'+m.length+'" aria-valuenow="'+dn+'"><i style="width:'+pct+'%"></i></div>'+
+ '<div class="legend" aria-label="Legend"><span><span class="lg-dot lg-done">'+I('check')+'</span>Done</span><span><span class="lg-dot lg-now"></span>Do now</span><span><span class="lg-dot lg-wait"></span>Waiting for another step</span><span>'+I('split')+'Can be done in parallel</span></div>'+
+ '<p class="lg-hint">Point at a step to see what comes before and after it.</p></div>'+
+ '<div class="tl-wrap" id="tl-wrap"><svg class="dep-svg" id="dep-svg" aria-hidden="true"></svg><ol class="tl" id="tl" aria-label="Your documents, step by step">'+g.map((grp,i)=>{const all=grp.every(s=>app.done[s.id]),par=grp.length>1;
+  return '<li class="tl-stage"><div class="st-h"><span class="stage-n mono'+(all?' ok':'')+'" aria-hidden="true">'+(all?I('check'):i+1)+'</span><div><h2 class="st-l">Step '+(i+1)+' · '+(i===0?(par?'Do these now':'Do this now'):'After step '+i)+(par?' <span class="muted">(in any order)</span>':'')+'</h2>'+
+  (par?'<span class="tag tag-par">'+I('split')+'Can be done at the same time</span>':'')+'</div></div>'+
+  '<ul class="tl-g'+(par?' par':'')+'">'+grp.map(s=>vItem(s,nx)).join('')+'</ul>'+
+  (i<g.length-1?'<div class="st-conn" aria-hidden="true"><svg viewBox="0 0 16 40"><path d="M8 2v35"/><path d="m3 31 5 6 5-6"/></svg><span>Then step '+(i+2)+'</span></div>':'')+'</li>'}).join('')+'</ol></div>'+
+ (hn?'<div class="tl-foot"><button class="linkbtn" type="button" id="hid-open" aria-haspopup="dialog">Not relevant to you ('+hn+')</button></div>':'')+'</div>'}
+
+function vDoc(id){const s=S(id),c=city(),nx=nextOf(app.p,app.done),st=statusOf(s,nx),D=st==='done',L=st==='lock',src=srcOf(s),d=DOC[id],un=unlocksOf(app.p,id);
+ return '<div class="doc-top" id="doc-top" tabindex="-1"><h2 class="dialog-title" id="doc-title">'+esc(s.s)+'</h2><span class="badge sbadge '+ST[st][1]+'">'+(D?I('check'):L?I('lock'):'')+ST[st][0]+'</span></div>'+
+ '<p class="dialog-desc" id="doc-desc">'+esc(s.t)+'</p>'+
+ '<section class="doc-sec"><h3>What it is</h3><p>'+esc(d.what)+'</p></section>'+
+ '<section class="doc-sec"><h3>Why this applies to you</h3><p>'+esc(whyApplies(s))+'</p></section>'+
+ '<section class="doc-sec"><h3>How to request it</h3><ol class="doc-steps">'+d.how.map(h=>'<li>'+esc(h.replace('{office}',c.office))+'</li>').join('')+'</ol></section>'+
+ '<section class="doc-sec"><h3 class="dh">'+I('arrowD')+'Do this first</h3>'+(needsOf(s).length?'<div class="doc-needs">'+needsOf(s).map(n=>'<button class="ichip'+(app.done[n]?' done':'')+'" type="button" data-doc="'+n+'">'+(app.done[n]?I('check'):I('lock'))+esc(S(n).s)+'<span class="after">'+I('arrowR')+'</span>'+(app.done[n]?'<span class="sr-only"> (done)</span>':'<span class="sr-only"> (not done yet)</span>')+'</button>').join('')+'</div>':'<p class="xs muted">Nothing — you can start this now.</p>')+'</section>'+
+ (un.length?'<section class="doc-sec"><h3 class="dh">'+I('arrowR')+'This unlocks</h3><div class="doc-needs">'+un.map(u=>'<button class="ichip'+(app.done[u.id]?' done':'')+'" type="button" data-doc="'+u.id+'">'+I(app.done[u.id]?'check':'arrowR')+esc(u.s)+(app.done[u.id]?'<span class="sr-only"> (done)</span>':'')+'</button>').join('')+'</div></section>':'')+
+ '<section class="doc-sec"><h3>Deadline</h3><p class="doc-due"><span class="mono">'+fmt(due(s))+'</span>'+dueBadge(s)+'</p></section>'+
+ (L?'<p class="xs muted doc-lock" id="doc-lock">'+I('lock')+esc(firstText(s))+'.</p>':'')+
+ '<div class="dialog-footer doc-foot">'+(src.url?'<a class="btn btn-outline" href="'+esc(src.url)+'" target="_blank" rel="noopener">'+I('ext')+'Official source<span class="sr-only">: '+esc(src.label)+' (opens in a new tab)</span></a>':'<span class="xs muted src-l">Source: '+esc(src.label)+'</span>')+
+ '<button class="btn '+(D?'btn-outline':'btn-default')+'" type="button" id="doc-tick"'+(L?' disabled aria-describedby="doc-lock"':'')+'>'+(D?'Mark as not done':I('check')+'Mark as done')+'</button></div>'+
+ '<button class="dialog-x" type="button" data-dismiss aria-label="Close">'+I('x')+'</button>'}
+
+/* ---------- render ---------- */
+function renderHeader(){$('#prof-lbl').textContent=profText();$('#prof-btn').setAttribute('aria-label','Your profile: '+profText());
+ ['who','city','arr','long'].forEach(k=>{const f=$('#pf-'+k);if(f.value!==app.p[k])f.value=app.p[k]})}
+function render(){renderHeader();ui.hl=null;$('#main').innerHTML=vTimeline()}
+
+/* ---------- dependency highlight + arrows (hover / focus) ---------- */
+const liOf=id=>$('#main .tl-i[data-id="'+id+'"]');
+function clearHl(){const tl=$('#tl');ui.hl=null;if(!tl)return;tl.classList.remove('dim');
+ $$('.tl-i',tl).forEach(li=>{li.classList.remove('hl-self','hl-pre','hl-next');delete li.dataset.hl});$('#dep-svg').innerHTML=''}
+function showHl(id){if(ui.hl===id||!liOf(id))return;clearHl();ui.hl=id;
+ const pre=needsOf(S(id)),un=unlocksOf(app.p,id).map(u=>u.id);
+ if(!pre.length&&!un.length)return;
+ $('#tl').classList.add('dim');liOf(id).classList.add('hl-self');
+ pre.forEach(p=>{const e=liOf(p);e.classList.add('hl-pre');e.dataset.hl='Do this first'});
+ un.forEach(u=>{const e=liOf(u);e.classList.add('hl-next');e.dataset.hl='Unlocked by this'});
+ drawArrows(pre.map(p=>[p,id]).concat(un.map(u=>[id,u])))}
+function drawArrows(pairs){const w=$('#tl-wrap'),sv=$('#dep-svg'),r0=w.getBoundingClientRect(),C='hsl(240 5.9% 10%)';
+ sv.setAttribute('width',r0.width);sv.setAttribute('height',r0.height);sv.setAttribute('viewBox','0 0 '+r0.width+' '+r0.height);
+ const pt=id=>{const r=$('#main [data-node="'+id+'"] .dot').getBoundingClientRect();return{x:r.left-r0.left,y:r.top-r0.top+r.height/2}};
+ let h='<defs><marker id="dep-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="'+C+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>';
+ pairs.forEach(([a,b])=>{const p=pt(a),q=pt(b),sx=p.x-2,tx=q.x-2,cx=Math.max(2,Math.min(sx,tx)-12-Math.min(16,Math.abs(q.y-p.y)/25));
+  h+='<circle cx="'+sx+'" cy="'+p.y+'" r="2.5" fill="'+C+'"/><path d="M'+sx+' '+p.y+' C'+cx+' '+p.y+' '+cx+' '+q.y+' '+tx+' '+q.y+'" fill="none" stroke="'+C+'" stroke-width="1.5" marker-end="url(#dep-ah)"/>'});
+ sv.innerHTML=h}
+const main=$('#main');
+main.addEventListener('mouseover',e=>{const li=e.target.closest('.tl-i');if(li)showHl(li.dataset.id)});
+main.addEventListener('mouseout',e=>{const li=e.target.closest('.tl-i');if(!li||(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.tl-i')))return;
+ const f=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#main .tl-i');f?showHl(f.dataset.id):clearHl()});
+main.addEventListener('focusin',e=>{const li=e.target.closest('.tl-i');li?showHl(li.dataset.id):clearHl()});
+main.addEventListener('focusout',e=>{if(!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#main .tl-i'))&&!$('#main .tl-i:hover'))clearHl()});
+addEventListener('resize',()=>{const id=ui.hl;if(id){ui.hl=null;showHl(id)}});
+function untick(id){app.done[id]=false;mine().filter(s=>s.needs.includes(id)&&app.done[s.id]).forEach(s=>untick(s.id))}
+function toggle(id){if(app.done[id]){untick(id);return false}if(!locked(S(id))){app.done[id]=true;return true}return null}
+function doToggle(id){const r=toggle(id);if(r===null){announce(firstText(S(id)));return}
+ persist();render();if(isOpen('docmodal'))$('#docdialog').innerHTML=vDoc(ui.doc);
+ const nx=nextOf(app.p,app.done);announce(S(id).s+(r?': done':': not done')+(r&&nx?'. Next: '+nx.s:''));}
+
+/* ---------- modal manager (focus trap + return) ---------- */
+const stack=[];
+const FOC='a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])';
+const focusables=el=>$$(FOC,el).filter(x=>x.offsetParent!==null||x===document.activeElement);
+const keyOf=el=>!el?null:el.dataset&&el.dataset.doc?'#main [data-doc="'+el.dataset.doc+'"]':el.dataset&&el.dataset.node?'#main [data-node="'+el.dataset.node+'"]':el.id?'#'+el.id:null;
+const isOpen=id=>stack.some(x=>x.m.id===id);
+function openModal(id,initial,opener){const m=$('#'+id);if(isOpen(id))return;const ret=opener||document.activeElement;stack.push({m,ret,key:keyOf(ret)});
+ m.hidden=false;void m.offsetWidth;m.classList.add('is-open');document.documentElement.classList.add('lock');
+ const f=initial?$(initial,m):null;(f||$('[role=dialog]',m)).focus({preventScroll:true})}
+function closeModal(id){const i=stack.findIndex(x=>x.m.id===id);if(i<0)return;const[e]=stack.splice(i,1);
+ e.m.classList.remove('is-open');setTimeout(()=>{if(!e.m.classList.contains('is-open'))e.m.hidden=true},reduceMotion?0:200);
+ if(!stack.length)document.documentElement.classList.remove('lock');
+ let r=e.ret&&e.ret.isConnected?e.ret:(e.key?$(e.key):null);
+ const top=stack[stack.length-1];
+ if(top&&(!r||!top.m.contains(r)))r=$('[role=dialog]',top.m);
+ if(!r||r===document.body)r=$('#tl-h')||$('#main');
+ r&&r.focus({preventScroll:true})}
+function openDoc(id,opener){ui.doc=id;$('#docdialog').innerHTML=vDoc(id);
+ if(isOpen('docmodal')){$('#doc-top').focus();$('#docdialog').scrollTop=0;return}
+ openModal('docmodal','#doc-top',opener)}
+function closeDoc(){ui.doc=null;closeModal('docmodal')}
+function closeAny(id){if(id==='docmodal')closeDoc();else closeModal(id)}
+document.addEventListener('keydown',e=>{
+ const t=stack[stack.length-1];if(!t)return;
+ if(e.key==='Escape'){e.preventDefault();closeAny(t.m.id)}
+ else if(e.key==='Tab'){const f=focusables(t.m);if(!f.length){e.preventDefault();return}const a=f[0],z=f[f.length-1];
+  if(!t.m.contains(document.activeElement)){e.preventDefault();a.focus()}
+  else if(e.shiftKey&&(document.activeElement===a||document.activeElement.getAttribute('role')==='dialog'||document.activeElement.id==='doc-top')){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+
+/* ---------- events ---------- */
+const pop=()=>$('#prof-pop');
+function setPop(open,focus){pop().hidden=!open;$('#prof-btn').setAttribute('aria-expanded',open);if(open)$('#pf-who').focus();else if(focus)$('#prof-btn').focus()}
+document.addEventListener('click',e=>{
+ if(!pop().hidden&&!e.target.closest('.prof-wrap'))setPop(false);
+ if(e.target.matches('[data-overlay]')){closeAny(e.target.closest('.modal').id);return}
+ const b=e.target.closest('button,a');if(!b)return;
+ if(b.hasAttribute('data-dismiss')){closeAny(b.closest('.modal').id)}
+ else if(b.id==='prof-btn'){setPop(pop().hidden)}
+ else if(b.id==='pop-x'){setPop(false,true)}
+ else if(b.dataset.node){const id=b.dataset.node;if(b.getAttribute('aria-disabled')==='true'){b.focus();announce(firstText(S(id)));return}
+  doToggle(id);const n=$('#main [data-node="'+id+'"]');n&&n.focus({preventScroll:true})}
+ else if(b.dataset.doc){openDoc(b.dataset.doc,b)}
+ else if(b.id==='doc-tick'){doToggle(ui.doc);const t=$('#doc-tick');t&&t.focus()}
+ else if(b.id==='hid-open'){$('#hid-list').innerHTML=hiddenSteps().map(s=>'<li>'+I('eyeOff')+'<div><div style="font-weight:500">'+esc(s.s)+'</div><div class="xs muted">'+whyHidden(s)+'</div></div></li>').join('');openModal('hidmodal',null,b)}
+});
+/* profile fields update the timeline live */
+const onProf=e=>{const m=/^pf-(who|city|arr|long)$/.exec(e.target.id);if(!m)return;const v=m[1]==='arr'?(e.target.value||today()):e.target.value;
+ if(app.p[m[1]]===v)return;app.p[m[1]]=v;persist();render();announce('List updated: '+plural(mine().length,'document'))};
+document.addEventListener('change',onProf);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop().hidden&&!stack.length){e.preventDefault();setPop(false,true)}});
+
+render();
+})();
+</script>
+</body>
+</html>

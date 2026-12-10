@@ -30,6 +30,12 @@ a.card:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .zinc{background:#f4f4f5}.zinc .a{background:#fff;border:1px solid #e4e4e7}.zinc .b{background:#18181b}.zinc .c{background:#d4d4d8}
 .green{background:#f0fdf4}.green .a{background:#fff;border:1px solid #e7e5e4}.green .b{background:#15803d}.green .c{background:#bbf7d0}
 .violet{background:#030712}.violet .a{background:#111827;border:1px solid #1f2937}.violet .b{background:#7c3aed}.violet .c{background:#374151}
+.stack{display:flex;flex-direction:column;gap:12px}
+.tag{display:inline-block;font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:2px 8px;margin-bottom:8px;background:#18181b;color:#fff}
+.tag-o{background:transparent;color:var(--muted);border:1px solid var(--border)}
+a.card.after{border-color:#a1a1aa}
+.learn{font-size:13px!important;color:#3f3f46!important;background:var(--soft);border-radius:8px;padding:8px 10px}
+.learn b{font-weight:600}
 .note{margin-top:36px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--soft);color:var(--muted);font-size:13.5px}
 footer{margin-top:28px;color:var(--muted);font-size:13px}
 </style>
@@ -38,24 +44,42 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
 <main class="wrap">
   <span class="badge">Team Berlin · Startup Launchpad · Module 4</span>
   <h1>Odisseus — prototypes to try</h1>
-  <p class="lead">Your personal checklist for moving to Germany: the bureaucratic steps in the right order, with deadlines and official sources. Three prototypes to compare: a minimal timeline, a timeline with details, and the same with ads.</p>
+  <p class="lead">Your personal checklist for moving to Germany: the bureaucratic steps in the right order, with deadlines and official sources. Three prototypes to compare: a minimal timeline, a timeline with details, and the same with ads. Under each one you find the improved version we built after user testing.</p>
 
   <div class="grid">
-    <a class="card" href="app-prototypes/prototype-1-timeline.html">
-      <div class="swatch zinc"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
-      <div class="body"><h2>Prototype 1 · Timeline</h2><p>A minimal timeline of your documents. Click a document for a short explanation and how to request it.</p><span class="go">Open prototype 1 →</span></div>
-    </a>
-    <a class="card" href="app-prototypes/prototype-2-timeline-details.html">
-      <div class="swatch green"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
-      <div class="body"><h2>Prototype 2 · Timeline + details</h2><p>The timeline on the left; click a document to see all its details on the right.</p><span class="go">Open prototype 2 →</span></div>
-    </a>
-    <a class="card" href="app-prototypes/prototype-3-with-ads.html">
-      <div class="swatch green"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
-      <div class="body"><h2>Prototype 3 · With ads</h2><p>Same as prototype 2, free with ads: banners and pop-ups.</p><span class="go">Open prototype 3 →</span></div>
-    </a>
+    <div class="stack">
+      <a class="card" href="app-prototypes/prototype-1-timeline.html">
+        <div class="swatch zinc"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
+        <div class="body"><span class="tag tag-o">Tested version</span><h2>Prototype 1 · Timeline</h2><p>A minimal timeline of your documents. Click a document for a short explanation and how to request it.</p><span class="go">Open prototype 1 →</span></div>
+      </a>
+      <a class="card after" href="app-prototypes/prototype-1b-timeline-feedback.html">
+        <div class="swatch zinc"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
+        <div class="body"><span class="tag">After testing</span><h2>Prototype 1b · Timeline</h2><p>The same timeline after testing.</p><p class="learn"><b>What we changed:</b> Dependencies made explicit: “Do first” / “Needs … first” labels, arrows between steps and clear “in any order” stages, because testers were unsure which tasks can run in parallel.</p><span class="go">Open prototype 1b →</span></div>
+      </a>
+    </div>
+    <div class="stack">
+      <a class="card" href="app-prototypes/prototype-2-timeline-details.html">
+        <div class="swatch green"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
+        <div class="body"><span class="tag tag-o">Tested version</span><h2>Prototype 2 · Timeline + details</h2><p>The timeline on the left; click a document to see all its details on the right.</p><span class="go">Open prototype 2 →</span></div>
+      </a>
+      <a class="card after" href="app-prototypes/prototype-2b-details-feedback.html">
+        <div class="swatch green"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
+        <div class="body"><span class="tag">After testing</span><h2>Prototype 2b · Timeline + details</h2><p>The same layout after testing.</p><p class="learn"><b>What we changed:</b> Official sources highlighted on every step and a personal “why this applies to you”, because trust came from traceable sources and testers wanted to know why a step concerns them.</p><span class="go">Open prototype 2b →</span></div>
+      </a>
+    </div>
+    <div class="stack">
+      <a class="card" href="app-prototypes/prototype-3-with-ads.html">
+        <div class="swatch green"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
+        <div class="body"><span class="tag tag-o">Tested version</span><h2>Prototype 3 · With ads</h2><p>Same as prototype 2, free with ads: banners and pop-ups.</p><span class="go">Open prototype 3 →</span></div>
+      </a>
+      <a class="card after" href="app-prototypes/prototype-3b-ads-feedback.html">
+        <div class="swatch green"><i class="a"></i><div class="col"><i class="b"></i><i class="c"></i><i class="c" style="width:70%"></i></div></div>
+        <div class="body"><span class="tag">After testing</span><h2>Prototype 3b · With ads</h2><p>The ad-supported version after testing.</p><p class="learn"><b>What we changed:</b> Pop-ups and side banners removed; one small, clearly separated banner at the top; example partner organisations as an alternative to ads, because testers found the ads intrusive.</p><span class="go">Open prototype 3b →</span></div>
+      </a>
+    </div>
   </div>
 
-  <p class="note">This is a prototype. The ads in prototype 3 are test ads: the advertisers do not exist and no click leads to a real website. Your data stays in your browser only.</p>
+  <p class="note">This is a prototype. The ads in prototypes 3 and 3b are test ads and the partners in 3b are examples: the advertisers do not exist and no click leads to a real website. Your data stays in your browser only.</p>
   <footer>General information from official sources, not legal advice.</footer>
 </main>
 </body>
