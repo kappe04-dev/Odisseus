@@ -161,6 +161,12 @@ main.dash{flex:1;outline:none;min-width:0}
 a.ti-src{text-decoration:underline;text-decoration-color:hsl(var(--muted-foreground) / .4);text-underline-offset:3px}
 a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
 @media(max-width:639px){.ti-src{min-height:28px}}
+.ti-why{width:100%;font-size:13px;line-height:1.45;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob{display:inline-flex;align-items:center;gap:3px;font-weight:600;white-space:nowrap;vertical-align:bottom;color:hsl(var(--success-foreground))}
+a.ti-src{display:inline;line-height:1.5}
+a.ti-src>svg{vertical-align:-1px;margin-left:2px}
+.trust{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.45;color:hsl(var(--muted-foreground));margin-top:6px}
+.trust svg{color:hsl(var(--primary));margin-top:1px}
 .hid-l{margin:28px 0 0 64px}
 .disc{margin:16px 0 0 64px}
 .lnk{color:hsl(var(--accent-foreground));text-decoration:underline;text-underline-offset:3px;text-align:left;font-weight:500;border-radius:4px}
@@ -172,7 +178,7 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
 .tip[data-tip]:hover::after,.tip[data-tip]:focus-within::after,.tip.show::after{opacity:1}
 
 /* ---------- Document details (right pane) ---------- */
-.doc{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.doc{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
 .doc-h{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .doc-t{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.25;overflow-wrap:anywhere;outline:none}
 .doc-t:focus-visible{box-shadow:none}
@@ -180,7 +186,20 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
 .lock-r{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:hsl(var(--muted-foreground))}
 .dsec h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground));margin-bottom:8px}
 .dsec p{font-size:15px;line-height:1.6}
-.why{border-left:2px solid hsl(var(--primary));padding-left:14px}
+.why{border-left:2px solid hsl(var(--primary));padding-left:14px;display:flex;flex-direction:column;gap:10px}
+.why p{font-size:16px;line-height:1.55}
+.pchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px}
+.pchip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:9999px;background:hsl(var(--accent));color:hsl(var(--accent-foreground));font-size:12px;font-weight:500;border:1px solid hsl(var(--primary) / .2)}
+.srcc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px 14px;padding:14px 16px;border:1px solid hsl(var(--border));border-radius:var(--radius);background:hsl(var(--card))}
+.srcc.off{border-color:hsl(var(--primary) / .3);background:hsl(var(--accent) / .5)}
+.srcc-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.srcc.off .srcc-ic{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.srcc-k{font-size:12px;font-weight:600;color:hsl(var(--muted-foreground))}
+.srcc.off .srcc-k{color:hsl(var(--success-foreground))}
+.srcc-n{font-size:14.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.srcc-d{font-family:var(--mono);font-size:12px;color:hsl(var(--muted-foreground));overflow-wrap:anywhere}
+.srcc-x{font-size:13px;color:hsl(var(--muted-foreground));line-height:1.45}
+@media(max-width:639px){.srcc{grid-template-columns:auto minmax(0,1fr)}.srcc .btn{grid-column:1/-1}}
 .steps{list-style:decimal;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.55}
 .steps li::marker{color:hsl(var(--muted-foreground));font-family:var(--mono);font-size:12.5px}
 .meta{display:flex;flex-direction:column;gap:10px;font-size:13.5px}
@@ -298,6 +317,7 @@ a.ti-src:hover{color:hsl(var(--foreground));text-decoration-color:currentColor}
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
 </svg>
@@ -345,13 +365,13 @@ const KEY='odisseus-p3b-state', BKEY='odisseus-p3b-banners';
 const isMobile=()=>matchMedia('(max-width:899px)').matches;
 
 /* ---------- DATA (facts unchanged) ---------- */
-const CITY={mu:{n:'Munich',office:'Bürgerbüro (KVR)',url:'https://stadt.muenchen.de/service/info/meldewesen/1063408/'},be:{n:'Berlin',office:'Bürgeramt',url:'https://service.berlin.de/dienstleistung/120686/'},xx:{n:'another city',office:'your city\'s Bürgeramt',url:'https://www.bundesportal.de'}};
+const CITY={mu:{n:'Munich',iss:'City of Munich',office:'Bürgerbüro (KVR)',url:'https://stadt.muenchen.de/service/info/meldewesen/1063408/'},be:{n:'Berlin',iss:'City of Berlin',office:'Bürgeramt',url:'https://service.berlin.de/dienstleistung/120686/'},xx:{n:'another city',iss:'German federal portal (Bundesportal)',office:'your city\'s Bürgeramt',url:'https://www.bundesportal.de'}};
 const STEPS=[
  {id:'wgb',sh:'Wohnungsgeberbestätigung',t:'Get your Wohnungsgeberbestätigung signed',for:'swb',due:0,needs:[],k:'gov',d:'Your landlord confirms in writing that you live there. Without this form the city won\'t register you.',src:['City form','CITY']},
  {id:'anm',sh:'Anmeldung',t:'Anmeldung: register your address',for:'swb',due:14,needs:['wgb'],k:'gov',d:'Book an appointment online at the {office}. Bring your ID card and the Wohnungsgeberbestätigung. You leave with the Meldebescheinigung (proof of registration).',src:['City of {city}','CITY']},
  {id:'kv',sh:'health insurance',t:'Choose your health insurance',for:'swb',due:7,needs:[],k:'inst',d:'Students: a public insurer, or your EHIC (TEAM card) + confirmation from a public insurer. Workers: the insurer you give to your employer.',src:['DAAD','https://www.daad.de/en/study-and-research-in-germany/plan-your-studies/health-insurance/']},
- {id:'imm',sh:'enrolment',t:'Complete your university enrolment',for:'sb',due:21,needs:['kv'],k:'inst',d:'Upload your insurance confirmation to the university portal. Without it, your enrolment stays on hold.',src:['Your university\'s admissions office',null]},
- {id:'bank',sh:'bank account',t:'Open a bank account',for:'swb',due:21,needs:['anm'],k:'self',d:'Many banks ask for the Meldebescheinigung. You need the account for rent, salary and insurance.',src:['The bank\'s terms',null]},
+ {id:'imm',sh:'enrolment',t:'Complete your university enrolment',for:'sb',due:21,needs:['kv'],k:'inst',d:'Upload your insurance confirmation to the university portal. Without it, your enrolment stays on hold.',src:['Your university\'s admissions office',null,'your university']},
+ {id:'bank',sh:'bank account',t:'Open a bank account',for:'swb',due:21,needs:['anm'],k:'self',d:'Many banks ask for the Meldebescheinigung. You need the account for rent, salary and insurance.',src:['The bank\'s terms',null,'your bank']},
  {id:'tax',sh:'Steuer-ID',t:'Receive your Steuer-ID (tax ID) by post',for:'wb',due:35,needs:['anm'],k:'gov',d:'It arrives automatically 2–4 weeks after the Anmeldung. Put your name on your letterbox.',src:['Bundeszentralamt für Steuern','https://www.bzst.de']},
  {id:'emp',sh:'details for your employer',t:'Give your employer your Steuer-ID and social security number',for:'wb',due:42,needs:['tax','kv'],k:'gov',d:'Without a Steuer-ID your salary is taxed at the highest rate. The social security number arrives after you join a health insurer.',src:['Deutsche Rentenversicherung','https://www.deutsche-rentenversicherung.de']},
  {id:'rf',sh:'Rundfunkbeitrag',t:'Reply to the Rundfunkbeitrag (broadcasting fee) letter',for:'swb',due:45,needs:['anm'],k:'gov',d:'One fee per household, about €18 a month. In a shared flat (WG) only one person pays: tell them who.',src:['ARD ZDF Deutschlandradio Beitragsservice','https://www.rundfunkbeitrag.de']},
@@ -403,7 +423,10 @@ const selStep=()=>mine().find(s=>s.id===st.sel)||nextStep();
 const due=s=>{const d=parse(st.p.arr);d.setDate(d.getDate()+s.due);return d};
 const daysTo=s=>Math.round((due(s)-new Date(new Date().toDateString()))/864e5);
 const city=()=>CITY[st.p.city]||CITY.xx;
-const srcOf=s=>({label:s.src[0].replace('{city}',city().n),url:s.src[1]==='CITY'?city().url:s.src[1]});
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+/* a source is "official" only when it links to an official page; others are shown as plain sources */
+const srcOf=s=>{const c=s.src[1]==='CITY',url=c?city().url:s.src[1];
+ return {label:c?city().iss:s.src[0],url,official:!!url,host:url?host(url):'',short:s.src[2]||s.src[0]}};
 const fill=t=>t.replace('{office}',city().office);
 function hidReason(s){const p=st.p;
  if(!s.for.includes(p.who))return `Only applies to ${s.for==='sb'?'students':'workers'}, and your profile says “${ANS('who',p.who)}”.`;
@@ -471,11 +494,28 @@ let popOpen=false;
 function setPop(on,focusBtn){popOpen=on;const p=$('#ppop'),b=$('#pbtn');p.hidden=!on;b.setAttribute('aria-expanded',on);
  if(on){$$('[data-p]',p).forEach(el=>el.value=st.p[el.dataset.p]);$('#pf-who').focus()}else if(focusBtn)b.focus()}
 
-/* ---------- why this applies to you (one sentence, tied to the profile) ---------- */
-function whyLine(s){const p=st.p,who={s:'a student',w:'working',b:'studying and working'}[p.who]||'';
- if(s.long)return `You plan to stay more than 12 months, and beyond 12 months AIRE registration is mandatory.`;
- if(s.for==='swb')return `You're ${who} in ${cap(city().n)}, and this applies to everyone who moves to Germany.`;
- return `Your profile says “${ANS('who',p.who)}”, and this applies to ${s.for==='sb'?'students':'workers'}.`}
+/* ---------- why this applies to you (built from the profile answers) ---------- */
+const WHO={s:'a student',w:'a worker',b:'a student and worker'};
+const WHY={
+ wgb:{n:()=>`get your landlord's signed confirmation first: without it the city won't register your address.`,s:()=>`The city won't register you without it`},
+ anm:{n:()=>`register your address at the ${city().office}. Banks and other offices ask for the Meldebescheinigung you get there.`,s:()=>`Banks and offices ask for your Meldebescheinigung`},
+ kv:{n:p=>`have health insurance: it's mandatory in Germany, and ${{s:'your university needs the confirmation to enrol you',w:'your employer needs to know your insurer',b:'you need it to enrol and your employer needs to know your insurer'}[p.who]}.`,
+  s:p=>({s:'Mandatory, and you need it to enrol',w:'Mandatory, and your employer needs your insurer',b:'Mandatory, for enrolment and your employer'}[p.who])},
+ imm:{n:()=>`upload your health insurance confirmation, or your enrolment stays on hold.`,s:()=>`Your enrolment stays on hold without it`},
+ bank:{n:p=>`open a German bank account for rent${p.who==='s'?'':', salary'} and insurance payments.`,s:p=>`For rent${p.who==='s'?'':', salary'} and insurance payments`},
+ tax:{n:()=>`receive your Steuer-ID: your employer needs it, and it arrives by post after your Anmeldung.`,s:()=>`Your employer needs it to pay you`},
+ emp:{n:()=>`give your employer both numbers: without the Steuer-ID your salary is taxed at the highest rate.`,s:()=>`Without it your salary is taxed at the highest rate`},
+ rf:{n:()=>`reply to the broadcasting fee letter: one fee per household, and in a shared flat only one person pays.`,s:()=>`One fee per household, about €18 a month`},
+ aire:{n:()=>`register with AIRE: it's mandatory if you stay abroad more than 12 months.`,s:()=>`Mandatory beyond 12 months abroad`}
+};
+const cityPhrase=()=>st.p.city==='xx'?'Germany':cap(city().n);
+function whyFull(s){const p=st.p;
+ return `Because you're ${WHO[p.who]} moving to ${cityPhrase()}${s.long?' and staying more than 12 months':''}, you need to ${WHY[s.id].n(p)}`}
+const whyShort=s=>WHY[s.id].s(st.p);
+/* profile answers that put this step on your list */
+function triggers(s){const p=st.p,t=[{s:'Student',w:'Worker',b:'Student and worker'}[p.who]];
+ if(s.src[1]==='CITY')t.push(p.city==='xx'?'Another city':cap(city().n));
+ if(s.long)t.push('12+ months');return t}
 
 /* ---------- left pane: timeline ---------- */
 function item(s,cur){const k=status(s),src=srcOf(s),tip=k==='lock'?firstTxt(s):'',sel=s===cur;
@@ -483,7 +523,8 @@ function item(s,cur){const k=status(s),src=srcOf(s),tip=k==='lock'?firstTxt(s):'
  return `<li class="ti s-${k}${sel?' is-sel':''}">
   <span class="tip"${tip?` data-tip="${esc(tip)}"`:''}><button class="node" type="button" role="checkbox" aria-checked="${k==='done'}" ${k==='lock'?'aria-disabled="true"':''} aria-label="${esc(lbl)}" data-a="tick" data-s="${s.id}" data-k="node-${s.id}"><span class="dot">${k==='done'?ico('check',14):k==='lock'?ico('lock',12):''}</span></button></span>
   <div class="ti-b"><button class="ti-t" type="button" data-a="sel" data-s="${s.id}" data-k="sel-${s.id}" aria-controls="detail"${sel?' aria-current="true"':''}>${esc(s.t)}<span class="sr">, ${ST[k]}</span></button>
-  ${src.url?`<a class="ti-src" href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.label)} ${ico('ext',12)}<span class="sr"> (opens in a new tab)</span></a>`:`<span class="ti-src">${esc(src.label)}</span>`}</div></li>`}
+  <span class="ti-why" title="${esc(whyShort(s))}">${esc(whyShort(s))}</span>
+  ${src.official?`<a class="ti-src" href="${esc(src.url)}" target="_blank" rel="noopener" data-src="official"><span class="ob">${ico('shield',13)}Official</span> · ${esc(src.label)} ${ico('ext',12)}<span class="sr"> (opens in a new tab)</span></a>`:`<span class="ti-src" data-src="other">Source: ${esc(src.short)}</span>`}</div></li>`}
 function phases(m,cur){const P=[];m.forEach(s=>{const d=depth(s);(P[d]=P[d]||[]).push(s)});
  return P.filter(Boolean).map((g,n)=>{const par=g.length>1;
   return `<li class="phase${par?' par':''}"><div class="ph-h"><span class="ph-n">${n+1}</span><span class="ph-t">${n===0?'Start here':'Stage '+(n+1)}${par?' <span>· '+g.length+' at the same time</span>':''}</span></div>
@@ -491,10 +532,11 @@ function phases(m,cur){const P=[];m.forEach(s=>{const d=depth(s);(P[d]=P[d]||[])
 function vTimeline(){const m=mine(),dn=m.filter(s=>st.done[s.id]).length,pct=m.length?Math.round(dn/m.length*100):0,h=hidden(),cur=selStep();
  return `<div class="tlw">
  <div class="tl-head"><h1 id="listT" tabindex="-1" data-k="listT">Your move to Germany</h1><p class="muted">${m.length} documents · ${dn} done</p>
- <div class="progress" role="progressbar" aria-label="Documents done" aria-valuemin="0" aria-valuemax="${m.length}" aria-valuenow="${dn}" aria-valuetext="${dn} of ${m.length} done"><i style="width:${pct}%"></i></div></div>
+ <div class="progress" role="progressbar" aria-label="Documents done" aria-valuemin="0" aria-valuemax="${m.length}" aria-valuenow="${dn}" aria-valuetext="${dn} of ${m.length} done"><i style="width:${pct}%"></i></div>
+ <p class="trust">${ico('shield',14)}<span>Every step shows the source it comes from. Official sources are marked and link straight to the page.</span></p></div>
  <ol class="tline" aria-label="Your documents, in order">${phases(m,cur)}</ol>
  ${h.length?`<p class="hid-l"><button class="lnk muted" type="button" data-a="hid" data-k="hid" aria-haspopup="dialog">Not relevant to you (${h.length})</button></p>`:''}
- <p class="disc muted xs">General information from official sources, not legal advice.</p>
+ <p class="disc muted xs">General information from the sources shown, not legal advice.</p>
  ${vPartners()}
  </div>`}
 
@@ -511,16 +553,20 @@ function vDetail(){const s=selStep();
  <div class="doc-h">
   <span class="badge ${bc}">${D?ico('check',12):L?ico('lock',12):''}${ST[k]}</span>
   <h2 class="doc-t" id="docT" tabindex="-1" data-k="docT">${esc(s.t)}</h2>
+ </div>
+ ${src.official?`<div class="srcc off" data-src="official"><span class="srcc-ic">${ico('shield',18)}</span><div><div class="srcc-k">Official source</div><div class="srcc-n">${esc(src.label)}</div><div class="srcc-d">${esc(src.host)}</div></div><a class="btn outline sm" href="${esc(src.url)}" target="_blank" rel="noopener">${ico('ext',14)} Open official page<span class="sr"> (opens in a new tab)</span></a></div>`
+ :`<div class="srcc" data-src="other"><span class="srcc-ic">${ico('info',18)}</span><div><div class="srcc-k">Source</div><div class="srcc-n">${esc(src.label)}</div><div class="srcc-x">No official government page for this step. Check the details with ${esc(src.short)}.</div></div></div>`}
+ <section class="dsec"><h3>Why this applies to you</h3><div class="why"><p data-why>${esc(whyFull(s))}</p>
+  <div class="pchips"><span class="muted">Based on your profile:</span>${triggers(s).map(x=>`<span class="pchip">${esc(x)}</span>`).join('')}</div></div></section>
+ <div>
   <div class="doc-acts"><button class="btn${D?' outline':''}" type="button" data-a="dtick" data-s="${s.id}" data-k="dtick" ${L?'aria-disabled="true" aria-describedby="lockR"':''}>${ico(L?'lock':'check',14)} ${D?'Mark as not done':'Mark as done'}</button>${L?`<span class="lock-r" id="lockR">${esc(firstTxt(s))}</span>`:''}</div>
  </div>
  <section class="dsec"><h3>What it is</h3><p>${esc(fill(info.what))}</p></section>
- <section class="dsec"><h3>Why this applies to you</h3><p class="why">${esc(whyLine(s))}</p></section>
  <section class="dsec"><h3>How to request it</h3><ol class="steps">${info.how.slice(0,3).map(x=>`<li>${esc(fill(x))}</li>`).join('')}</ol></section>
  <div class="meta">
   <div class="rel"><span class="muted">Needs:</span>${s.needs.length?s.needs.map(id=>chip(byId(id))).join(''):'<span class="muted">nothing</span>'}<span class="sep" aria-hidden="true">·</span><span class="muted">Unlocks:</span>${un.length?un.map(chip).join(''):'<span class="muted">nothing</span>'}</div>
   <p class="muted">Deadline: ${fmt(due(s))}${s.due===0?', before you arrive':''} (<span class="${dc}">${D?'completed':rel(n)}</span>)</p>
  </div>
- <div>${src.url?`<a class="btn outline" href="${esc(src.url)}" target="_blank" rel="noopener">${ico('ext',14)} Official source: ${esc(src.label)}<span class="sr"> (opens in a new tab)</span></a>`:`<p class="muted xs">Official source: ${esc(src.label)}</p>`}</div>
  ${pk?`<p class="p-hint"><span class="badge muted">Partner</span><button class="lnk muted" type="button" data-a="partner" data-pk="${pk}" data-k="partner">Help available from a partner</button></p>`:''}
  </article>`}
 
